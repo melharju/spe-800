@@ -1,0 +1,26 @@
+[
+  {
+    "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\NG Syllabus -91926.pdf",
+    "copy": "evidence/spe_800CourseSyllabus.pdf",
+    "sha256": "dc2b84c67c33645b5c1cb3d425599abc9bc0b4e04f713408102fe8357860f8fd",
+    "authority": "Intended evidence confirmed by requester; not an approved project baseline"
+  },
+  {
+    "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\sldSPE800Week01-1.pdf",
+    "copy": "evidence/spe_800WeekOne.pdf",
+    "sha256": "387a1153e44ff69ac61a884d6ed28cf24006921cd4fabd8cf734af697c8dc65a",
+    "authority": "Intended evidence confirmed by requester; not an approved project baseline"
+  },
+  {
+    "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\mseManual-V1.24.pdf",
+    "copy": "evidence/spe_800ModelingManual.pdf",
+    "sha256": "12a4e321b30c4b68c12fc538b800054e54522282d58b548dd7c4347a233be622",
+    "authority": "Intended evidence confirmed by requester; not an approved project baseline"
+  },
+  {
+    "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\simple_sensor_architecture.png",
+    "copy": "evidence/spe_800SensorReference.png",
+    "sha256": "b849e049bb84c1778913d7c70d5bce11f7cb97672d0e3edbf492c9d01619591a",
+    "authority": "Intended evidence confirmed by requester; not an approved project baseline"
+  }
+]

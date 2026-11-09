@@ -1,0 +1,36 @@
+This is BibTeX, Version 0.99d
+Capacity: max_strings=35307, hash_size=35307, hash_prime=30011
+The top-level auxiliary file: spe_800Manual.aux
+A level-1 auxiliary file: spe_800Prologue.aux
+A level-1 auxiliary file: spe_800Introduction.aux
+A level-1 auxiliary file: spe_800DevelopmentPlan.aux
+A level-1 auxiliary file: spe_800SystemContext.aux
+A level-1 auxiliary file: spe_800UserStories.aux
+A level-1 auxiliary file: spe_800Requirements.aux
+A level-1 auxiliary file: spe_800UseCases.aux
+A level-1 auxiliary file: spe_800ArchitectureOverview.aux
+A level-1 auxiliary file: spe_800UserInterfaceDesign.aux
+A level-1 auxiliary file: spe_800LogicalView.aux
+A level-1 auxiliary file: spe_800ProcessView.aux
+A level-1 auxiliary file: spe_800DevelopmentView.aux
+A level-1 auxiliary file: spe_800PhysicalView.aux
+A level-1 auxiliary file: spe_800Implementation.aux
+A level-1 auxiliary file: spe_800Tests.aux
+A level-1 auxiliary file: spe_800Traceability.aux
+A level-1 auxiliary file: spe_800Verification.aux
+A level-1 auxiliary file: spe_800Validation.aux
+A level-1 auxiliary file: spe_800Release.aux
+A level-1 auxiliary file: spe_800DocumentGuide.aux
+A level-1 auxiliary file: spe_800EmbeddedSystemsProfile.aux
+A level-1 auxiliary file: spe_800AIAgentGuide.aux
+A level-1 auxiliary file: spe_800AIImplementationWorkflow.aux
+A level-1 auxiliary file: spe_800AIPromptLog.aux
+A level-1 auxiliary file: spe_800TestEvidence.aux
+A level-1 auxiliary file: spe_800DocumentHistory.aux
+The style file: IEEEtran.bst
+Database file #1: spe_800References.bib
+-- IEEEtran.bst version 1.10 (2002/09/27) by Michael Shell.
+-- http://www.ctan.org/tex-archive/macros/latex/contrib/supported/IEEEtran/
+-- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
+
+Done.

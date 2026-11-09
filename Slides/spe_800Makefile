@@ -1,0 +1,17 @@
+MAIN := spe_800SlidesArchitectureTemplates
+TEX := $(MAIN).tex
+PDF := $(MAIN).pdf
+INSTRUCTOR_TEX := $(MAIN)Instructor.tex
+INSTRUCTOR_PDF := $(MAIN)Instructor.pdf
+CHAPTER_TIKZ := ../TikZ/spe_800Introduction/spe_800VModel.tex ../TikZ/spe_800Introduction/spe_800MaintainedSourceComparison.tex ../TikZ/spe_800Introduction/spe_800ArchitectureUpdateFeedback.tex
+
+.PHONY: all instructor clean
+all: $(PDF)
+$(PDF): $(TEX) spe_800BeamerThemeSlides.sty spe_800TemplateVersion.tex $(wildcard slides/*.tex) $(wildcard assets/*) $(CHAPTER_TIKZ)
+	latexmk -pdf -interaction=nonstopmode -halt-on-error $(TEX)
+instructor: $(INSTRUCTOR_PDF)
+$(INSTRUCTOR_PDF): $(INSTRUCTOR_TEX) $(TEX) spe_800BeamerThemeSlides.sty spe_800TemplateVersion.tex $(wildcard slides/*.tex) $(wildcard assets/*) $(CHAPTER_TIKZ)
+	latexmk -pdf -interaction=nonstopmode -halt-on-error $(INSTRUCTOR_TEX)
+clean:
+	latexmk -C $(TEX)
+	latexmk -C $(INSTRUCTOR_TEX)

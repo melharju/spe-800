@@ -1,0 +1,148 @@
+\begin{theindex}
+\item acceptance criterion, \hyperpage{12}
+\item AGENTS.md, \hyperpage{68}
+\item AI
+\subitem architecture as maintained input, \hyperpage{3}
+\item AI agent, \hyperpage{66}
+\subitem agent-count decision, \hyperpage{91}
+\subitem aiaCoordinator, \hyperpage{92}
+\subitem aiaDeveloper, \hyperpage{92}
+\subitem aiaReviewer, \hyperpage{92}
+\subitem architecture workflow, \hyperpage{5}, \hyperpage{47}
+\subitem completion checklist, \hyperpage{85}
+\subitem consistency rules, \hyperpage{76}
+\subitem context pack, \hyperpage{74}
+\subitem context routing, \hyperpage{66}
+\subitem embedded systems tailoring, \hyperpage{63}
+\subitem example prompts, \hyperpage{66}, \hyperpage{82}
+\subitem execution workflow, \hyperpage{87}
+\subitem guide activity, \hyperpage{70}
+\subitem human review, \hyperpage{66}, \hyperpage{84}
+\subitem independent review, \hyperpage{87}
+\subitem LaTeX installation prompt, \hyperpage{47}
+\subitem linked references, \hyperpage{67}
+\subitem parallel delegation, \hyperpage{87}
+\subitem project initialization, \hyperpage{3}
+\subitem quick start, \hyperpage{67}
+\subitem repository bootstrap, \hyperpage{68}
+\subitem skill selection, \hyperpage{70}
+\subitem task steps, \hyperpage{77}
+\subitem terminology consistency, \hyperpage{67}
+\subitem TikZ requirement, \hyperpage{66}
+\item Appendix
+\subitem AI Agent Usage Guide, \hyperpage{66}
+\subitem Document Authoring Guide, \hyperpage{47}
+\item architecture
+\subitem AI-assisted design, \hyperpage{3}
+\indexspace
+\item build tools, \hyperpage{47}
+\indexspace
+\item Chapter
+\subitem Introduction, \hyperpage{1}
+\item CLAUDE.md, \hyperpage{68}
+\indexspace
+\item diagram
+\subitem TikZ source, \hyperpage{51}
+\item document conventions, \hyperpage{47}
+\item document history, \hyperpage{100}
+\item domain tailoring profile, \hyperpage{4}
+\subitem embedded systems, \hyperpage{57}
+\indexspace
+\item embedded systems, \hyperpage{57}
+\indexspace
+\item hardware--software co-design, \hyperpage{57}
+\indexspace
+\item introduction, \hyperpage{1}
+\indexspace
+\item LaTeX, \hyperpage{47}
+\indexspace
+\item Muresan, Darian, \hyperpage{iii}
+\indexspace
+\item normative language, \hyperpage{1}
+\indexspace
+\item priority, \hyperpage{1}, \hyperpage{14}
+\indexspace
+\item Requirement
+\subitem REQ-B-001, \hyperpage{22}
+\subitem REQ-C-001, \hyperpage{25}
+\subitem REQ-D-001, \hyperpage{25}
+\subitem REQ-F-001, \hyperpage{23}
+\subitem REQ-F-002, \hyperpage{23}
+\subitem REQ-F-003, \hyperpage{23}
+\subitem REQ-I-001, \hyperpage{24}
+\subitem REQ-Q-001, \hyperpage{23}
+\subitem REQ-S-001, \hyperpage{24}
+\item requirement, \hyperpage{14}
+\subitem business, \hyperpage{22}
+\subitem category catalog, \hyperpage{17}
+\subitem constraint, \hyperpage{25}
+\subitem data, \hyperpage{25}
+\subitem domain profile, \hyperpage{17}
+\subitem family code, \hyperpage{14}
+\subitem functional, \hyperpage{16}
+\subitem identifier convention, \hyperpage{14}
+\subitem implementation version, \hyperpage{14}
+\subitem interface, \hyperpage{24}
+\subitem quality, \hyperpage{16}
+\subitem scope qualifier, \hyperpage{14}
+\subitem security, \hyperpage{24}
+\subitem status, \hyperpage{16}
+\item requirements traceability matrix, \hyperpage{40}
+\indexspace
+\item SKILL.md, \hyperpage{68}
+\item source of truth, \hyperpage{1}, \hyperpage{66}
+\item status
+\subitem Done, \hyperpage{16}
+\subitem In Progress, \hyperpage{16}
+\subitem Open, \hyperpage{16}
+\subitem Retired, \hyperpage{16}
+\indexspace
+\item template
+\subitem project initialization, \hyperpage{3}
+\subitem tailoring, \hyperpage{4}
+\item template attribution, \hyperpage{iii}
+\item template provenance, \hyperpage{47}
+\item TestCase
+\subitem TC-001, \hyperpage{39}
+\subitem TC-002, \hyperpage{39}
+\subitem TC-003, \hyperpage{39}
+\subitem TC-004, \hyperpage{39}
+\subitem TC-005, \hyperpage{39}
+\subitem TC-006, \hyperpage{39}
+\subitem TC-007, \hyperpage{39}
+\subitem TC-008, \hyperpage{39}
+\subitem TC-009, \hyperpage{39}
+\item TikZ, \hyperpage{47}
+\item traceability, \hyperpage{40}
+\indexspace
+\item use case diagram, \hyperpage{26}
+\item UseCase
+\subitem UC-001, \hyperpage{27}
+\subitem UC-002, \hyperpage{27}
+\subitem UC-003, \hyperpage{28}
+\item user story, \hyperpage{12}
+\item UserStory
+\subitem US-001, \hyperpage{13}
+\subitem US-002, \hyperpage{13}
+\subitem US-003, \hyperpage{13}
+\indexspace
+\item V-model, \hyperpage{1}
+\item Validation
+\subitem VAL-001, \hyperpage{45}
+\subitem VAL-002, \hyperpage{45}
+\subitem VAL-003, \hyperpage{45}
+\item validation, \hyperpage{44}
+\item validation scenario, \hyperpage{44}
+\item Verification
+\subitem VER-001, \hyperpage{42}
+\subitem VER-002, \hyperpage{43}
+\subitem VER-003, \hyperpage{43}
+\subitem VER-004, \hyperpage{43}
+\subitem VER-005, \hyperpage{43}
+\subitem VER-006, \hyperpage{43}
+\subitem VER-007, \hyperpage{43}
+\subitem VER-008, \hyperpage{43}
+\subitem VER-009, \hyperpage{43}
+\item verification, \hyperpage{42}
+\item verification method, \hyperpage{42}
+\end{theindex}

@@ -1,0 +1,229 @@
+\contentsline {chapter}{Template Attribution}{iii}{chapter*.2}%
+\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Chapter Responsibility}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}How to Use This Chapter}{1}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Project Initialization Status}{1}{section.1.3}%
+\contentsline {paragraph}{Evidence boundary.}{1}{section*.6}%
+\contentsline {section}{\numberline {1.4}Purpose}{2}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Scope}{2}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Audience}{2}{section.1.6}%
+\contentsline {section}{\numberline {1.7}Normative Language and Priority}{2}{section.1.7}%
+\contentsline {section}{\numberline {1.8}Document as Source of Truth}{2}{section.1.8}%
+\contentsline {section}{\numberline {1.9}Architecture as Maintained Input for AI Design}{3}{section.1.9}%
+\contentsline {section}{\numberline {1.10}Initializing a New Project from This Template}{3}{section.1.10}%
+\contentsline {section}{\numberline {1.11}Template Tailoring and Domain Profiles}{4}{section.1.11}%
+\contentsline {section}{\numberline {1.12}Using This Template with AI Agents}{5}{section.1.12}%
+\contentsline {section}{\numberline {1.13}V-Model Organization}{5}{section.1.13}%
+\contentsline {chapter}{\numberline {2}Development Plan}{7}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Chapter Responsibility}{7}{section.2.1}%
+\contentsline {section}{\numberline {2.2}How to Use This Chapter}{7}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Domain Profile Selection}{7}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Example}{7}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Reviewed Initialization Gaps}{8}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Execution and Review Plan}{9}{section.2.6}%
+\contentsline {section}{\numberline {2.7}File Provenance and Naming Exceptions}{9}{section.2.7}%
+\contentsline {chapter}{\numberline {3}System Context}{10}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Chapter Responsibility}{10}{section.3.1}%
+\contentsline {section}{\numberline {3.2}How to Use This Chapter}{10}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Example}{10}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Project Context and Evidence}{10}{section.3.4}%
+\contentsline {paragraph}{Source control.}{11}{section*.55}%
+\contentsline {chapter}{\numberline {4}User Stories}{12}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Chapter Responsibility}{12}{section.4.1}%
+\contentsline {section}{\numberline {4.2}How to Use This Chapter}{12}{section.4.2}%
+\contentsline {section}{\numberline {4.3}User Story Register}{12}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Review Rules}{13}{section.4.4}%
+\contentsline {chapter}{\numberline {5}Requirements}{14}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Chapter Responsibility}{14}{section.5.1}%
+\contentsline {section}{\numberline {5.2}How to Use This Chapter}{14}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Requirement Identifier Naming Convention}{14}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Functional and Quality Requirements}{16}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Requirement Status Model}{16}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Requirement Category Catalog}{17}{section.5.6}%
+\contentsline {section}{\numberline {5.7}Domain Profile Impact on Requirements}{17}{section.5.7}%
+\contentsline {section}{\numberline {5.8}Creating a Project-Specific Category}{20}{section.5.8}%
+\contentsline {section}{\numberline {5.9}Review Rules}{21}{section.5.9}%
+\contentsline {section}{\numberline {5.10}Category-Specific Requirement Registers}{22}{section.5.10}%
+\contentsline {subsection}{\numberline {5.10.1}Business Requirements}{22}{subsection.5.10.1}%
+\contentsline {subsection}{\numberline {5.10.2}Functional Requirements}{23}{subsection.5.10.2}%
+\contentsline {subsection}{\numberline {5.10.3}Quality Requirements}{23}{subsection.5.10.3}%
+\contentsline {subsection}{\numberline {5.10.4}Interface Requirements}{24}{subsection.5.10.4}%
+\contentsline {subsection}{\numberline {5.10.5}Security Requirements}{24}{subsection.5.10.5}%
+\contentsline {subsection}{\numberline {5.10.6}Data Requirements}{25}{subsection.5.10.6}%
+\contentsline {subsection}{\numberline {5.10.7}Constraint Requirements}{25}{subsection.5.10.7}%
+\contentsline {chapter}{\numberline {6}Use Cases}{26}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Chapter Responsibility}{26}{section.6.1}%
+\contentsline {section}{\numberline {6.2}How to Use This Chapter}{26}{section.6.2}%
+\contentsline {section}{\numberline {6.3}High-Level Use Case Diagram}{26}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Submit a Service Request}{26}{section.6.4}%
+\contentsline {section}{\numberline {6.5}View Request Status}{27}{section.6.5}%
+\contentsline {section}{\numberline {6.6}Export Request History}{28}{section.6.6}%
+\contentsline {chapter}{\numberline {7}Architecture Overview}{29}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Chapter Responsibility}{29}{section.7.1}%
+\contentsline {section}{\numberline {7.2}How to Use This Chapter}{29}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Decision Template and Example}{29}{section.7.3}%
+\contentsline {chapter}{\numberline {8}User Interface Design}{30}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Chapter Responsibility}{30}{section.8.1}%
+\contentsline {section}{\numberline {8.2}How to Use This Chapter}{30}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Example}{30}{section.8.3}%
+\contentsline {chapter}{\numberline {9}Logical View}{31}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Chapter Responsibility}{31}{section.9.1}%
+\contentsline {section}{\numberline {9.2}How to Use This Chapter}{31}{section.9.2}%
+\contentsline {section}{\numberline {9.3}Example}{31}{section.9.3}%
+\contentsline {chapter}{\numberline {10}Process View}{33}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Chapter Responsibility}{33}{section.10.1}%
+\contentsline {section}{\numberline {10.2}How to Use This Chapter}{33}{section.10.2}%
+\contentsline {section}{\numberline {10.3}Example State Model}{33}{section.10.3}%
+\contentsline {chapter}{\numberline {11}Development View}{34}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Chapter Responsibility}{34}{section.11.1}%
+\contentsline {section}{\numberline {11.2}How to Use This Chapter}{34}{section.11.2}%
+\contentsline {section}{\numberline {11.3}Example}{34}{section.11.3}%
+\contentsline {chapter}{\numberline {12}Physical View}{35}{chapter.12}%
+\contentsline {section}{\numberline {12.1}Chapter Responsibility}{35}{section.12.1}%
+\contentsline {section}{\numberline {12.2}How to Use This Chapter}{35}{section.12.2}%
+\contentsline {section}{\numberline {12.3}Example}{35}{section.12.3}%
+\contentsline {chapter}{\numberline {13}Implementation}{36}{chapter.13}%
+\contentsline {section}{\numberline {13.1}Chapter Responsibility}{36}{section.13.1}%
+\contentsline {section}{\numberline {13.2}How to Use This Chapter}{36}{section.13.2}%
+\contentsline {section}{\numberline {13.3}Example}{36}{section.13.3}%
+\contentsline {section}{\numberline {13.4}Document Build Execution Record}{37}{section.13.4}%
+\contentsline {chapter}{\numberline {14}Tests}{38}{chapter.14}%
+\contentsline {section}{\numberline {14.1}Chapter Responsibility}{38}{section.14.1}%
+\contentsline {section}{\numberline {14.2}How to Use This Chapter}{38}{section.14.2}%
+\contentsline {section}{\numberline {14.3}Example Test Cases}{38}{section.14.3}%
+\contentsline {chapter}{\numberline {15}Traceability}{40}{chapter.15}%
+\contentsline {section}{\numberline {15.1}Chapter Responsibility}{40}{section.15.1}%
+\contentsline {section}{\numberline {15.2}How to Use This Chapter}{40}{section.15.2}%
+\contentsline {section}{\numberline {15.3}Traceability Register}{40}{section.15.3}%
+\contentsline {chapter}{\numberline {16}Verification}{42}{chapter.16}%
+\contentsline {section}{\numberline {16.1}Chapter Responsibility}{42}{section.16.1}%
+\contentsline {section}{\numberline {16.2}How to Use This Chapter}{42}{section.16.2}%
+\contentsline {section}{\numberline {16.3}Verification Register}{42}{section.16.3}%
+\contentsline {chapter}{\numberline {17}Validation}{44}{chapter.17}%
+\contentsline {section}{\numberline {17.1}Chapter Responsibility}{44}{section.17.1}%
+\contentsline {section}{\numberline {17.2}How to Use This Chapter}{44}{section.17.2}%
+\contentsline {section}{\numberline {17.3}Validation Register}{44}{section.17.3}%
+\contentsline {chapter}{\numberline {18}Release}{46}{chapter.18}%
+\contentsline {section}{\numberline {18.1}Chapter Responsibility}{46}{section.18.1}%
+\contentsline {section}{\numberline {18.2}How to Use This Chapter}{46}{section.18.2}%
+\contentsline {section}{\numberline {18.3}Example Checklist}{46}{section.18.3}%
+\contentsline {chapter}{\numberline {A}Document Authoring Guide}{47}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Chapter Responsibility}{47}{section.A.1}%
+\contentsline {section}{\numberline {A.2}How to Use This Appendix}{47}{section.A.2}%
+\contentsline {section}{\numberline {A.3}Template Provenance}{47}{section.A.3}%
+\contentsline {section}{\numberline {A.4}AI-Assisted Authoring}{47}{section.A.4}%
+\contentsline {section}{\numberline {A.5}File Naming}{48}{section.A.5}%
+\contentsline {subsection}{\numberline {A.5.1}Document-Authoring Requirements}{48}{subsection.A.5.1}%
+\contentsline {section}{\numberline {A.6}One Responsibility per Chapter}{50}{section.A.6}%
+\contentsline {section}{\numberline {A.7}Adding a Chapter}{50}{section.A.7}%
+\contentsline {section}{\numberline {A.8}Diagram Authoring with TikZ}{51}{section.A.8}%
+\contentsline {section}{\numberline {A.9}Building the PDF}{51}{section.A.9}%
+\contentsline {subsection}{\numberline {A.9.1}Installing the Tools on macOS}{52}{subsection.A.9.1}%
+\contentsline {subsection}{\numberline {A.9.2}Installing the Tools on Windows}{52}{subsection.A.9.2}%
+\contentsline {subsection}{\numberline {A.9.3}Installing the Tools on Ubuntu or Debian Linux}{53}{subsection.A.9.3}%
+\contentsline {subsection}{\numberline {A.9.4}AI-Agent Installation}{53}{subsection.A.9.4}%
+\contentsline {subsection}{\numberline {A.9.5}Building on macOS and Linux}{54}{subsection.A.9.5}%
+\contentsline {subsection}{\numberline {A.9.6}Building with Windows PowerShell}{54}{subsection.A.9.6}%
+\contentsline {subsection}{\numberline {A.9.7}Manual Build Sequence}{54}{subsection.A.9.7}%
+\contentsline {subsection}{\numberline {A.9.8}Revised Windows Document Build}{54}{subsection.A.9.8}%
+\contentsline {subsection}{\numberline {A.9.9}Build Verification and Troubleshooting}{55}{subsection.A.9.9}%
+\contentsline {section}{\numberline {A.10}Authoring Rules}{55}{section.A.10}%
+\contentsline {section}{\numberline {A.11}Citations and Bibliography}{56}{section.A.11}%
+\contentsline {section}{\numberline {A.12}Selective Builds}{56}{section.A.12}%
+\contentsline {chapter}{\numberline {B}Embedded Systems Tailoring Profile}{57}{appendix.B}%
+\contentsline {section}{\numberline {B.1}Chapter Responsibility}{57}{section.B.1}%
+\contentsline {section}{\numberline {B.2}How to Use This Appendix}{57}{section.B.2}%
+\contentsline {section}{\numberline {B.3}Applicability}{57}{section.B.3}%
+\contentsline {section}{\numberline {B.4}Core-Chapter Tailoring Map}{58}{section.B.4}%
+\contentsline {section}{\numberline {B.5}Hardware--Software Boundary and Allocation}{59}{section.B.5}%
+\contentsline {section}{\numberline {B.6}Embedded Requirement Categories}{59}{section.B.6}%
+\contentsline {section}{\numberline {B.7}Required Architecture Views}{60}{section.B.7}%
+\contentsline {section}{\numberline {B.8}Interfaces and Protocols}{61}{section.B.8}%
+\contentsline {section}{\numberline {B.9}Resource Budgets}{62}{section.B.9}%
+\contentsline {section}{\numberline {B.10}Safety, Reliability, and Fault Management}{62}{section.B.10}%
+\contentsline {section}{\numberline {B.11}Embedded Security}{63}{section.B.11}%
+\contentsline {section}{\numberline {B.12}Toolchain and Configuration Control}{63}{section.B.12}%
+\contentsline {section}{\numberline {B.13}Embedded Verification and Validation}{63}{section.B.13}%
+\contentsline {section}{\numberline {B.14}AI Tailoring Instructions}{63}{section.B.14}%
+\contentsline {section}{\numberline {B.15}Embedded-Profile Completion Checklist}{64}{section.B.15}%
+\contentsline {chapter}{\numberline {C}AI Agent Usage Guide}{66}{appendix.C}%
+\contentsline {section}{\numberline {C.1}Chapter Responsibility}{66}{section.C.1}%
+\contentsline {section}{\numberline {C.2}How to Use This Appendix}{66}{section.C.2}%
+\contentsline {section}{\numberline {C.3}Governing Principles}{66}{section.C.3}%
+\contentsline {paragraph}{Consistent terminology.}{67}{section*.188}%
+\contentsline {paragraph}{Linked architecture references.}{67}{section*.189}%
+\contentsline {section}{\numberline {C.4}AI Quick Start}{67}{section.C.4}%
+\contentsline {section}{\numberline {C.5}Repository AI Bootstrap}{68}{section.C.5}%
+\contentsline {paragraph}{AI Skills and tasks.}{69}{section*.190}%
+\contentsline {section}{\numberline {C.6}Guide Activity}{70}{section.C.6}%
+\contentsline {section}{\numberline {C.7}AI Skills Register}{70}{section.C.7}%
+\contentsline {section}{\numberline {C.8}Task-Specific Context Packs}{74}{section.C.8}%
+\contentsline {subsection}{\numberline {C.8.1}Planning and Estimation Context}{74}{subsection.C.8.1}%
+\contentsline {subsection}{\numberline {C.8.2}Domain-Profile Context}{74}{subsection.C.8.2}%
+\contentsline {subsection}{\numberline {C.8.3}User-Story Context}{74}{subsection.C.8.3}%
+\contentsline {subsection}{\numberline {C.8.4}Requirements Context}{75}{subsection.C.8.4}%
+\contentsline {subsection}{\numberline {C.8.5}Use-Case Context}{75}{subsection.C.8.5}%
+\contentsline {subsection}{\numberline {C.8.6}Architecture Context}{75}{subsection.C.8.6}%
+\contentsline {subsection}{\numberline {C.8.7}Testing and Evidence Context}{75}{subsection.C.8.7}%
+\contentsline {subsection}{\numberline {C.8.8}Release Context}{75}{subsection.C.8.8}%
+\contentsline {subsection}{\numberline {C.8.9}Document-Authoring Context}{76}{subsection.C.8.9}%
+\contentsline {section}{\numberline {C.9}Mandatory Consistency Rules}{76}{section.C.9}%
+\contentsline {section}{\numberline {C.10}Skill-Specific Steps and Acceptance}{77}{section.C.10}%
+\contentsline {subsection}{\numberline {C.10.1}Estimate AI Work}{77}{subsection.C.10.1}%
+\contentsline {subsection}{\numberline {C.10.2}Initialize a Project}{78}{subsection.C.10.2}%
+\contentsline {subsection}{\numberline {C.10.3}Tailor an Embedded System}{78}{subsection.C.10.3}%
+\contentsline {subsection}{\numberline {C.10.4}Create Repository AI Bootstrap Files}{78}{subsection.C.10.4}%
+\contentsline {subsection}{\numberline {C.10.5}Develop User Stories}{79}{subsection.C.10.5}%
+\contentsline {subsection}{\numberline {C.10.6}Add or Change a Requirement}{79}{subsection.C.10.6}%
+\contentsline {subsection}{\numberline {C.10.7}Add or Change a Use Case}{79}{subsection.C.10.7}%
+\contentsline {subsection}{\numberline {C.10.8}Develop or Change Architecture}{80}{subsection.C.10.8}%
+\contentsline {subsection}{\numberline {C.10.9}Add Tests or Evidence}{80}{subsection.C.10.9}%
+\contentsline {subsection}{\numberline {C.10.10}Perform Verification}{80}{subsection.C.10.10}%
+\contentsline {subsection}{\numberline {C.10.11}Perform Validation}{81}{subsection.C.10.11}%
+\contentsline {subsection}{\numberline {C.10.12}Review and Prepare a Release}{81}{subsection.C.10.12}%
+\contentsline {subsection}{\numberline {C.10.13}Review Consistency}{81}{subsection.C.10.13}%
+\contentsline {subsection}{\numberline {C.10.14}Compile or Troubleshoot}{82}{subsection.C.10.14}%
+\contentsline {section}{\numberline {C.11}Example AI Requests and Prompts}{82}{section.C.11}%
+\contentsline {paragraph}{Prompt formatting.}{82}{section*.261}%
+\contentsline {subsection}{\numberline {C.11.1}Initialize the Architecture Book}{82}{subsection.C.11.1}%
+\contentsline {subsection}{\numberline {C.11.2}Tailor an Embedded System}{83}{subsection.C.11.2}%
+\contentsline {subsection}{\numberline {C.11.3}Create Repository AI Bootstrap Files}{83}{subsection.C.11.3}%
+\contentsline {subsection}{\numberline {C.11.4}Develop Requirements}{83}{subsection.C.11.4}%
+\contentsline {subsection}{\numberline {C.11.5}Develop Use Cases}{83}{subsection.C.11.5}%
+\contentsline {subsection}{\numberline {C.11.6}Develop an Architecture Decision}{84}{subsection.C.11.6}%
+\contentsline {subsection}{\numberline {C.11.7}Develop Tests and Traceability}{84}{subsection.C.11.7}%
+\contentsline {subsection}{\numberline {C.11.8}Review Release Readiness}{84}{subsection.C.11.8}%
+\contentsline {section}{\numberline {C.12}Human Decisions and Information Boundaries}{84}{section.C.12}%
+\contentsline {section}{\numberline {C.13}Completion Checklist}{85}{section.C.13}%
+\contentsline {chapter}{\numberline {D}AI-Assisted Execution Workflow}{87}{appendix.D}%
+\contentsline {section}{\numberline {D.1}Chapter Responsibility}{87}{section.D.1}%
+\contentsline {section}{\numberline {D.2}Purpose and Scope}{87}{section.D.2}%
+\contentsline {section}{\numberline {D.3}Starting the Workflow in an AI Chat}{88}{section.D.3}%
+\contentsline {subsection}{\numberline {D.3.1}Start Any Selected AI Skill}{89}{subsection.D.3.1}%
+\contentsline {subsection}{\numberline {D.3.2}Develop an Approved Change}{89}{subsection.D.3.2}%
+\contentsline {subsection}{\numberline {D.3.3}Prepare a Requirements Package}{90}{subsection.D.3.3}%
+\contentsline {subsection}{\numberline {D.3.4}Other AI Tools}{90}{subsection.D.3.4}%
+\contentsline {section}{\numberline {D.4}Plan the Selected Tasks}{91}{section.D.4}%
+\contentsline {section}{\numberline {D.5}Choose and Invoke Agents}{91}{section.D.5}%
+\contentsline {section}{\numberline {D.6}Responsibilities and Handoffs}{92}{section.D.6}%
+\contentsline {section}{\numberline {D.7}Develop, Integrate, and Verify}{93}{section.D.7}%
+\contentsline {section}{\numberline {D.8}Validate with Stakeholders}{93}{section.D.8}%
+\contentsline {section}{\numberline {D.9}Project Tailoring Checklist}{94}{section.D.9}%
+\contentsline {chapter}{\numberline {E}AI Prompt Log}{97}{appendix.E}%
+\contentsline {section}{\numberline {E.1}Chapter Responsibility}{97}{section.E.1}%
+\contentsline {section}{\numberline {E.2}How to Use This Appendix}{97}{section.E.2}%
+\contentsline {section}{\numberline {E.3}Example Record}{97}{section.E.3}%
+\contentsline {section}{\numberline {E.4}Requirement Scope or Family Extension Record}{97}{section.E.4}%
+\contentsline {section}{\numberline {E.5}Initialization Interaction}{97}{section.E.5}%
+\contentsline {section}{\numberline {E.6}Revised Build Interaction}{98}{section.E.6}%
+\contentsline {chapter}{\numberline {F}Test Evidence}{99}{appendix.F}%
+\contentsline {section}{\numberline {F.1}Chapter Responsibility}{99}{section.F.1}%
+\contentsline {section}{\numberline {F.2}How to Use This Appendix}{99}{section.F.2}%
+\contentsline {section}{\numberline {F.3}Example Evidence Record}{99}{section.F.3}%
+\contentsline {chapter}{\numberline {G}Document History}{100}{appendix.G}%
+\contentsline {section}{\numberline {G.1}Chapter Responsibility}{100}{section.G.1}%
+\contentsline {section}{\numberline {G.2}How to Use This Appendix}{100}{section.G.2}%
+\contentsline {chapter}{Glossary}{109}{section*.262}%
+\contentsline {chapter}{Acronyms}{110}{section*.264}%
+\contentsline {chapter}{Bibliography}{111}{appendix*.266}%
+\contentsline {chapter}{Index}{113}{section*.267}%

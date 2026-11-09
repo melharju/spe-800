@@ -1,0 +1,61 @@
+\chapter{Implementation}
+\ChapterLabel{Implementation}
+
+\begin{dsnNote}[Project status: pending definition]
+No project-specific artifact or result is established in this chapter.
+The following retained template guidance and examples are instructional only.
+Example IDs, priorities, statuses, implementation versions, PASS markings and
+results are not claims about \ProjectName. No project approval, implementation,
+test execution, verification, validation, or release is implied.
+See \hyperref[Table:InitializationGaps]{the reviewed gaps} and
+\hyperref[Section:ProjectExecutionPlan]{the dependency order}.
+\end{dsnNote}
+
+\section{Chapter Responsibility}
+\label{Section:ImplementationResponsibility}
+Make the architecture reproducible through concrete implementation guidance.
+
+\noindent\textbf{Expected result:} A repeatable path from design to a working implementation.
+
+\section{How to Use This Chapter}
+Document the selected technology baseline, build and run instructions, coding conventions that enforce architecture, configuration, and definition of done. Keep design rationale in Architecture Overview.
+\section{Example}
+The implementation uses [language], [framework], and [database]. Build with \texttt{[command]}; run with \texttt{[command]}. Configuration comes from [approved source]; credentials are never stored in source control. Completion requires passing tests, reviewed traceability, and approved evidence.
+
+
+\section{Document Build Execution Record}
+\label{Section:ProjectBuildExecution}
+The initial native TeX Live engine launchers failed during Windows path
+resolution before reading the document. Directory-access and staging corrections
+did not resolve that failure; the initial build plan was paused as required by
+\ChapterRef{AIImplementationWorkflow}. The human requester then explicitly
+authorized a revised build plan while retaining unresolved project decisions as TBD.
+
+The revised document build uses Tectonic 0.17.0 with its integrated BibTeX
+engine \cite{TectonicDocumentation}. This document build tool does not select
+the product's hardware, compiler, operating system or implementation toolchain.
+The native MakeIndex executable also encountered the path failure. The authored
+\path|spe_800IndexBuilder.py| regenerates the index, glossary and acronym list
+from the current LaTeX-generated inputs. It checks the supported entry grammar,
+rejects unsupported entries, deduplicates references, sorts entries and pages,
+and preserves page hyperlinks. It is a project-specific fallback, not a general
+replacement for MakeIndex. See \hyperref[Section:RevisedDocumentBuild]{the revised build command}.
+
+The complete source compiled successfully, including all 26 include entries.
+The final LaTeX log contained no errors, undefined references or citations,
+duplicate labels, missing files, overfull/underfull boxes, or float-size warnings.
+The main bibliography engine log completed without errors. Index input hashes
+stabilized after regeneration and subsequent TeX passes. Rendered-page review
+covered the complete PDF overview and detailed checks of changed tables,
+diagrams, glossary, acronym list, bibliography and index. Internal PDF
+destinations were checked programmatically; no broken target was found.
+
+Initialization corrections restored LaTeX's standard abstract environment and
+updated the bibliography filename. Scoped layout corrections widened appendix
+subsection numbers in the contents, wrapped long authoring text, resized the
+workflow figure and adjusted history-table columns. Stable artifact IDs and
+TBD project decisions were preserved. Build commands, return codes and hashes
+are retained in \path|build-evidence/spe_800BuildResult.json|; the final review
+metrics are in \path|spe_800SourceAudit.json|. This is document-build evidence
+and AI self-review. It does not establish implementation verification,
+stakeholder validation, independent review, a project baseline or release approval.

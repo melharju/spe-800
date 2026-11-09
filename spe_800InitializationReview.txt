@@ -1,0 +1,83 @@
+spe_800_project - revised document build review
+Date: November 8, 2026
+
+RESULT
+Complete PDF compiled successfully: 127 pages.
+Repository: C:\Users\Melanie\Documents\NG_CLASS\spe_800_repo
+Entry point: spe_800Manual.tex
+Namespace: spe_800
+Document version, owner and organization remain TBD.
+
+REVISED BUILD PLAN AND RESOLUTION
+The human requester authorized a revised plan after the earlier native TeX
+path failures. Tectonic 0.17.0 starts and compiles in the requested repository
+without relocating it. Its integrated BibTeX engine generates the bibliography.
+The authored spe_800IndexBuilder.py regenerates the index, glossary and acronym
+list, checking the current entry grammar and rejecting unsupported constructs.
+This scoped sorter avoids the same path failure in native MakeIndex. It is
+not a general MakeIndex implementation. Native TeX Live path failures remain
+an environment limitation; the alternative document build route succeeds.
+
+BUILD COMMAND USED
+"C:\Users\Melanie\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe" "C:\Users\Melanie\Documents\NG_CLASS\spe_800_repo\spe_800BuildTectonic.py" --tectonic "C:\Users\Melanie\Documents\Codex\2026-11-08\i-b\work\spe_800Tectonic\tectonic.exe" --cache-dir "C:\Users\Melanie\Documents\Codex\2026-11-08\i-b\work\spe_800TectonicCache"
+
+For another environment, install Python and Tectonic 0.17.0, then run from the
+repository (a typesetting-resource download may be needed on first use):
+  python spe_800BuildTectonic.py --tectonic <path-to-tectonic.exe>
+Official engine release:
+https://github.com/tectonic-typesetting/tectonic/releases/tag/tectonic%400.17.0
+
+SUPPORTED CORRECTIONS
+Restored the standard abstract environment, which filename initialization had
+incorrectly renamed. Corrected the bibliography basename. Adjusted appendix
+subsection number widths in the contents, authoring-text wrapping, a workflow
+figure scale and history-table columns to clear layout warnings. Recorded
+the revised plan, actual build evidence, command and self-review in the core
+Implementation chapter, document guide, prompt log and history.
+No project artifact IDs were renumbered or repurposed.
+
+VERIFICATION ACTUALLY PERFORMED
+All 26 include entries retained; complete build executed with no includeonly.
+Final LaTeX log: no errors, undefined references/citations, duplicate-label,
+missing-file, overfull/underfull or float-size warnings.
+Main BibTeX log: zero errors or warnings; 14 bibliography records.
+Index: 123 input records; 118 distinct entries.
+Glossary: 12 terms. Acronyms: 4 entries.
+Regenerated index inputs stabilized after final TeX passes.
+All four supplied-evidence hashes match retained copies.
+All 1084 internal PDF link targets resolve (577 named destinations).
+Rendered all 127 pages. Inspected full-document contact sheets plus
+detailed changed/representative tables, figures, glossary, acronym list,
+bibliography and index; no clipping or overlap observed.
+One actual AI agent performed development and self-review. No independent
+review, stakeholder validation or implementation verification was claimed.
+PDF SHA-256: 18f28d711605f6bbfae3f0dd24c45ec3244704f8f22a0c97694d61970bd51364
+
+UNRESOLVED HUMAN DECISIONS - RETAINED AS TBD
+G01: Document owner, organization, project version and named authorities.
+G02: Mission, selected scenario, intended users, capabilities, exclusions,
+     operating environment and release boundary.
+G03: Stakeholder, operator, maintainer and reviewer appointments.
+G04: Hardware/software boundary and allocation of ownership.
+G05: Controlled interface contracts, units, rates, timeouts and error behavior.
+G06: Product hardware revisions, OS, compiler/toolchain, dependencies,
+     standards, schedule and approved remote repository.
+G07: Measurable performance, accuracy, timing, resource and quality targets.
+G08: Risk owners, assessment, mitigations and acceptance decisions.
+G09: Controlled project brief, hardware/interface evidence and executed tests.
+     The FTDI walkthrough referenced by the slides remains missing.
+G10: Authorities and gates for scope, requirements, architecture, safety,
+     security, evidence, stakeholder validation and release.
+Embedded Systems applicability: TBD, as explicitly selected by the requester.
+Relevant embedded platform, resource, power, safety/security, lifecycle and
+configuration concerns remain open in E01-E05.
+G11's document compilation and review activity is now completed; this does
+not select a product toolchain or provide product test results.
+
+DELIVERABLES
+spe_800Manual.pdf - complete review PDF.
+spe_800ProjectSources.zip - authored sources/assets, retained evidence,
+alternative build scripts, final logs, command records and audit.
+spe_800SourceAudit.json - machine-readable results and PDF hash.
+Local Git remains initialized on main; no commit, push, PR, baseline approval
+or release authorization was performed.

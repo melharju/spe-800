@@ -1,0 +1,45 @@
+\chapter{AI Prompt Log}
+\ChapterLabel{AIPromptLog}
+\section{Chapter Responsibility}
+\label{Section:AIPromptLogResponsibility}
+Preserve the provenance of material AI assistance and its human review.
+
+\noindent\textbf{Expected result:} An auditable account of how AI contributed to the engineering record.
+
+\section{How to Use This Appendix}
+Use this log when AI assistance materially affects requirements, architecture, code, tests, or release evidence. Record enough context for a reviewer to understand the input, output, assumptions, and human corrections.
+\section{Example Record}
+Date: \textit{[timestamp]}; Tool and model: \textit{[name]}; Input: \textit{[requirements and constraints supplied]}; Task: \textit{[requested output]}; Human review and corrections: \textit{[summary]}; Unresolved assumptions: \textit{[list or none]}.
+
+\section{Requirement Scope or Family Extension Record}
+When an AI-assisted change proposes a requirement scope or family that is not
+already defined, record the proposed uppercase code, full name, decision
+boundary, rationale, representative examples, semantic-overlap review,
+identifier-collision check, affected register and category-catalog changes, and
+the authorized human's approval or rejection. Do not assign an identifier from
+the proposed scope or family before approval.
+
+\section{Initialization Interaction}
+\label{Section:ProjectInitializationInteraction}
+Date: November 8, 2026. Tool: OpenAI Codex; exact model identifier not exposed.
+Task: initialize \ProjectName\ from template 2.33 using
+\hyperref[Skill:AIS-02]{AIS-02} and \ChapterRef{AIImplementationWorkflow}.
+The human confirmed namespace \texttt{spe\_800}, selected Embedded Systems as
+TBD because scope is not established, and confirmed adjacent course material as
+evidence. The human reviewed G01--G11 and instructed: proceed with draft
+initialization, retaining unresolved items as TBD. No baseline or release
+approval was provided. One actual agent was used; review is self-review.
+Unsupported scope, user, hardware, quantitative, implementation and evidence
+claims were not adopted. See \hyperref[Table:InitializationGaps]{open gaps}.
+
+\section{Revised Build Interaction}
+\label{Section:RevisedBuildInteraction}
+The human requester authorized a revised plan to resolve the Windows path
+failure and compile the complete PDF, explicitly retaining unresolved project
+decisions as TBD. One actual agent applied \hyperref[Skill:AIS-14]{AIS-14},
+corrected supported source/build defects, regenerated references and indexes,
+and performed log checks and rendered-page self-review. No subagent was used.
+The build workaround and observed evidence are recorded in
+\hyperref[Section:ProjectBuildExecution]{Implementation}. No new product
+requirement, technical baseline, stakeholder approval or release authorization
+was inferred from this request.

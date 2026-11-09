@@ -1,0 +1,54 @@
+{
+  "engine": "Tectonic 0.17.0",
+  "steps": [
+    {
+      "step": "InitialTeXAndBibTeX",
+      "command": [
+        "C:\\Users\\Melanie\\Documents\\Codex\\2026-11-08\\i-b\\work\\spe_800Tectonic\\tectonic.exe",
+        "-X",
+        "compile",
+        "--keep-intermediates",
+        "--keep-logs",
+        "spe_800Manual.tex"
+      ],
+      "return_code": 0
+    },
+    {
+      "step": "FinalTeX1",
+      "command": [
+        "C:\\Users\\Melanie\\Documents\\Codex\\2026-11-08\\i-b\\work\\spe_800Tectonic\\tectonic.exe",
+        "-X",
+        "compile",
+        "--pass",
+        "tex",
+        "--reruns",
+        "0",
+        "--keep-intermediates",
+        "--keep-logs",
+        "spe_800Manual.tex"
+      ],
+      "return_code": 0
+    }
+  ],
+  "index_counts": {
+    "index": {
+      "input_entries": 123,
+      "unique_entries": 118
+    },
+    "glo": {
+      "input_entries": 32,
+      "unique_entries": 12
+    },
+    "acn": {
+      "input_entries": 5,
+      "unique_entries": 4
+    }
+  },
+  "index_input_hashes": {
+    "idx": "f498cb652b79b0cee5054c0c2c9c1c47fbc6248aab9a858d171890eab79f971e",
+    "glo": "3cdb838d48e21d242ec65b4a962b61f8e5c7b2af4142b20c8c6b7959597c9684",
+    "acn": "f434e5762a82fa197b0978ba9919604130313b2e242167de20c97f84f8f40fc3"
+  },
+  "index_page_references_stable": true,
+  "pdf_sha256": "18f28d711605f6bbfae3f0dd24c45ec3244704f8f22a0c97694d61970bd51364"
+}

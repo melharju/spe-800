@@ -1,0 +1,38 @@
+\chapter{System Context}
+\ChapterLabel{SystemContext}
+\section{Chapter Responsibility}
+\label{Section:SystemContextResponsibility}
+Define the system boundary and its relationship to the surrounding environment.
+
+\noindent\textbf{Expected result:} An agreed boundary for requirements and design decisions.
+
+\section{How to Use This Chapter}
+Define the problem, stakeholders, system boundary, external actors and systems, assumptions, dependencies, and exclusions. Add a context diagram when it clarifies interactions.
+\section{Example}
+\textit{[User role]} needs to \textit{[achieve outcome]} because \textit{[current problem]}. The system manages \textit{[owned capability]}; \textit{[external system]} remains outside the boundary and provides \textit{[interface]}. Record its owner, data exchanged, and failure assumptions.
+
+\section{Project Context and Evidence}
+\label{Section:ProjectEvidence}
+The human requester confirmed the adjacent course PDFs and sensor diagram as
+intended evidence. The syllabus and Week 1 deck establish course context and
+candidate systems, not an approved project selection
+\cite{SPE800Syllabus,SPE800WeekOne}. The accompanying modeling manual is
+background methodology \cite{SPE800ModelingManual}; its project-specific use is TBD.
+Signed or unsigned agreements are not used as technical system evidence.
+
+The supplied diagram \cite{SPE800SensorDiagram} names Sensor, SensorHandler,
+DisplayInterface and Display. It depicts directed relationships between them;
+it supplies no controlled protocol, deployment, timing, ownership, or approval
+record. These names remain candidate concepts, not approved project components.
+The physical sensor, transport, host software boundary, consumers, operators,
+service tools, power sources and upstream/downstream systems remain TBD.
+The original image is retained as evidence, not represented as an authored
+architecture diagram; future project diagrams must use TikZ.
+
+\paragraph{Source control.}
+The evidence manifest records original paths, retained copies and SHA-256 hashes.
+It establishes provenance, not source authority or approval. The Week 1 deck
+references an FTDI walkthrough not located in the supplied folder. No approval,
+datasheet, schema, hazard/threat analysis, implementation, or executed test record
+has been supplied as a controlled project baseline.
+See \hyperref[Table:InitializationGaps]{the gap register} before dependent work.

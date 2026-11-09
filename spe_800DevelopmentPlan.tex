@@ -1,0 +1,100 @@
+\chapter{Development Plan}
+\ChapterLabel{DevelopmentPlan}
+\section{Chapter Responsibility}
+\label{Section:DevelopmentPlanResponsibility}
+Define how the project is governed, planned, reviewed, and changed.
+
+\noindent\textbf{Expected result:} An actionable plan with visible ownership and decision gates.
+
+\section{How to Use This Chapter}
+Describe governance, roles, milestones, change control, and risks. Adapt the plan to the lifecycle the team will actually follow.
+
+\section{Domain Profile Selection}
+\label{Section:DevelopmentPlanProfiles}
+Record every domain tailoring profile considered during initialization. An
+authorized human shall set each profile to Applicable, Not Applicable, or TBD
+and record the rationale, decision owner, and date. A TBD profile remains in
+the AI and human review context until resolved. When a profile is Applicable,
+identify the lifecycle gates, roles, evidence, and reviews it adds to this
+development plan.
+
+\small
+\begin{tabularx}{\linewidth}{L{3.5cm}L{2.7cm}Y}
+\caption{Project Domain Profile Decisions\label{Table:ProjectDomainProfiles}}\\
+\toprule
+\textbf{Profile} & \textbf{Status} & \textbf{Rationale, Owner, and Date}\\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\small\itshape Project Domain Profile Decisions (continued)}\\
+\toprule
+\textbf{Profile} & \textbf{Status} & \textbf{Rationale, Owner, and Date}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\hyperref[Chapter:EmbeddedSystemsProfile]{Embedded Systems} &
+TBD &
+Human requester; November 8, 2026. System scope is not yet established. Retain the profile and its concerns in the review context.\\
+\end{tabularx}
+\normalsize
+
+\section{Example}
+The product owner prioritizes outcomes; the architect owns significant design decisions; developers implement approved work; and the test lead retains evidence. Typical gates are needs reviewed, requirements baselined, architecture approved, evidence complete, and release approved. Example risk: an external service may be unavailable; define the failure response and test it before release.
+
+\section{Reviewed Initialization Gaps}
+\label{Section:InitializationGaps}
+The human requester reviewed G01--G11 and authorized supported draft initialization
+with unresolved items retained as TBD on November 8, 2026. E01--E05 expand the
+Embedded Systems concerns already presented during review. Review of this list
+does not resolve its missing facts or approve a product baseline. Each unresolved
+decision owner is TBD; the requester is the current clarification contact.
+
+\begin{tabularx}{\linewidth}{L{0.8cm}L{3.0cm}Y}
+\caption{Initialization Gap Register\label{Table:InitializationGaps}}\\
+\toprule ID & Concern & Required decision or evidence\\\midrule
+\endfirsthead
+\toprule ID & Concern & Required decision or evidence\\\midrule
+\endhead
+\bottomrule\endlastfoot
+\phantomsection\label{Gap:G01}G01 & Metadata & Namespace confirmed as spe\_800. Owner, organization, document version and named decision authorities remain TBD.\\
+\phantomsection\label{Gap:G02}G02 & Purpose and scope & Mission, selected scenario, intended users, capabilities, exclusions, environment and release boundary remain TBD.\\
+\phantomsection\label{Gap:G03}G03 & Stakeholders & Identify users, operators, maintainers, reviewers and authorized approvers.\\
+\phantomsection\label{Gap:G04}G04 & System boundary & Allocate ownership of sensor electronics, interface hardware, host software, drivers, processing, display and logging.\\
+\phantomsection\label{Gap:G05}G05 & Interfaces & Supply controlled protocols, data formats, units, rates, initialization, timeouts, errors and owners.\\
+\phantomsection\label{Gap:G06}G06 & Constraints & Confirm hardware revisions, OS, language, toolchain, dependencies, standards, schedule and approved repository.\\
+\phantomsection\label{Gap:G07}G07 & Quality attributes & Approve measurable sampling, latency, jitter, accuracy, loss, synchronization, resource, reliability, security and recovery targets.\\
+\phantomsection\label{Gap:G08}G08 & Risks & Assess disconnects, stale or invalid data, overflow, clock drift, concurrency, hardware access and dependency compatibility; assign risk owners.\\
+\phantomsection\label{Gap:G09}G09 & Evidence & Obtain project brief, schematics, datasheets, interface records, analyses, code and test records. Referenced FTDI walkthrough was not found in supplied folder.\\
+\phantomsection\label{Gap:G10}G10 & Approvals & Identify scope, requirements, architecture, safety/security, evidence, validation and release authorities and review gates.\\
+\phantomsection\label{Gap:G11}G11 & Build environment & Document build completed under the revised plan; see \hyperref[Section:ProjectBuildExecution]{build evidence}. Product-toolchain decisions and product test results remain unresolved.\\
+\phantomsection\label{Gap:E01}E01 & Platform and allocation & Confirm platform class, processor and board revisions, peripherals, power domains, hardware/software allocation, boot chain and service tools.\\
+\phantomsection\label{Gap:E02}E02 & Timing and budgets & Define deadlines, scheduling, CPU, memory, storage, bus, power and thermal budgets with conditions, margins and evidence methods.\\
+\phantomsection\label{Gap:E03}E03 & Lifecycle behavior & Assess startup, shutdown, calibration, diagnostics, degraded modes, reset, recovery, update, rollback, provisioning, manufacturing and field service.\\
+\phantomsection\label{Gap:E04}E04 & Safety and security & Assess hazards, safe states, fault containment, physical environment, trust boundaries, identity, boot/update authentication, debug access and applicable standards.\\
+\phantomsection\label{Gap:E05}E05 & Configuration and evidence & Control hardware/firmware/tool versions, component lifecycle, compatibility, test fixtures and evidence. Distinguish simulation, host and target results.\\
+\end{tabularx}
+
+\section{Execution and Review Plan}
+\label{Section:ProjectExecutionPlan}
+Use \hyperref[Skill:AIS-02]{AIS-02} through \ChapterRef{AIImplementationWorkflow}.
+One AI agent performs the aiaCoordinator and aiaDeveloper responsibilities,
+followed by self-review; no independent review is claimed. Codex is the confirmed
+tool. Additional tools, delegation, reviewer appointments and project governance
+remain TBD. Rough planning estimates are 3,000--6,000 tokens for evidence/gap
+review, 6,000--15,000 for initialization, and 3,000--10,000 for build/review;
+toolchain recovery may exceed these uncertain estimates.
+
+Resolve context and needs before requirements, then use cases, architecture,
+tests, evidence and release. Until G02--G07 are resolved, detailed project
+artifacts remain pending. Retained example identifiers are not repurposed.
+For each relevant embedded concern, later requirements work must record a new
+or existing requirement mapping or an authorized Not Applicable disposition.
+Human review, stakeholder validation and release authorization remain pending.
+
+\section{File Provenance and Naming Exceptions}
+The complete authored template is retained, including instructional slides and
+legacy assets; generated template PDFs are excluded. Project-owned sources,
+diagrams, build scripts and retained assets use the confirmed prefix.
+\texttt{AGENTS.md} and \texttt{SKILL.md} retain discovery-mandated names.
+Externally maintained Cornell and IEEE class/style files retain their original
+names to preserve their interfaces. They do not define another project namespace.

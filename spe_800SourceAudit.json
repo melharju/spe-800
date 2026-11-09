@@ -1,0 +1,33 @@
+{
+  "build": "PASS: complete PDF compiled with Tectonic 0.17.0 and integrated BibTeX",
+  "pages": 127,
+  "included_front_matter_and_chapters": 26,
+  "evidence_hashes": "4 of 4 match",
+  "final_latex_warnings": [],
+  "main_bibtex_errors": 0,
+  "bibliography_items": 14,
+  "citation_keys_resolved": 14,
+  "named_pdf_destinations": 577,
+  "internal_pdf_links": 1084,
+  "invalid_internal_destinations": [],
+  "index_counts": {
+    "index": {
+      "input_entries": 123,
+      "unique_entries": 118
+    },
+    "glo": {
+      "input_entries": 32,
+      "unique_entries": 12
+    },
+    "acn": {
+      "input_entries": 5,
+      "unique_entries": 4
+    }
+  },
+  "index_page_references_stable": true,
+  "visual_review": "Complete-document contact sheets plus full-size checks of changed and representative tables, diagrams, glossary, acronyms, bibliography, index; no observed clipping or overlap.",
+  "review_type": "AI self-review; independent human review pending",
+  "project_decisions": "Unresolved decisions retained as TBD, including Embedded Systems applicability",
+  "product_verification_validation_release": "Not performed or approved",
+  "pdf_sha256": "18f28d711605f6bbfae3f0dd24c45ec3244704f8f22a0c97694d61970bd51364"
+}
