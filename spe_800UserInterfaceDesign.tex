@@ -2,10 +2,9 @@
 \ChapterLabel{UserInterfaceDesign}
 
 \begin{dsnNote}[Project candidates and retained examples]
-The temperature-sensor assignment artifacts below are Candidate / Pending and
-await human acceptance. Later service-request examples retain their original
-IDs for template provenance; they are not this project's implementation or results.
-No passing product evidence or OMS conformance is claimed.
+Requirements and stories are Open. Evidence activities are Planned except
+the two human-confirmed OMS blocker pairs. No product work is complete.
+Runtime quality states and source/sink outcomes are separate from work status.
 \end{dsnNote}
 
 \section{Chapter Responsibility}
@@ -18,57 +17,60 @@ Define how people interact with the system and understand its state.
 Describe personas, primary screens or workflows, interaction rules, feedback, accessibility, and essential states. Include wireframes or prototypes where they resolve meaningful ambiguity.
 \section{Candidate Local Temperature Contract}
 \label{Section:TempSample}
-\index{temperature sample}
-TempSample v0.1 is a \emph{project proposal}, not an OMS message. A session
-identifies a capture/configuration run. An ordinal sequence is assigned after
-an accepted host capture and increases within that session; restart creates a
-new session. It detects missing records after assignment, not unobserved ADC
-conversions. Width/rollover and encoding are TBD.
+\index{temperature sample}\index{Reader}\index{Writer}\index{continuity classification}
+The Reader-buffer-Writer contract is a project proposal, not an OMS message
+or a selected detailed architecture. Reader denotes the source-facing core
+contract; Writer denotes the sink-facing core contract. SDK and platform
+types stay in adapters. No threads, queue algorithm or language are selected.
 
-The proposed record carries session/sequence identity, raw code (0--255 for a
-captured 8-bit value), sensor/calibration identifiers, temperature (proposed
-unit degrees Celsius), validity, host-read timestamp and clock identity.
-Temperature is null for an invalid conversion. Valid means the approved
-capture contract and calibration checks succeeded; it does not independently
-prove physical sensor accuracy. Invalid covers failed qualification and
-unusable calibration; the actual detection boundary needs controlled hardware
-evidence. A failed capture produces acquisition status, not a fabricated byte.
+An accepted capture is a complete eligible observation admitted at the
+Reader/core boundary; it is not a claim of successful sink delivery. Only a
+Sample outcome carries a sample payload. No sample yet, End of input, Source
+error and Cancellation are distinct outcomes under \RequirementRef{REQ-I-005}.
+The live FTDI and file-replay adapters share that contract while retaining
+their differing clock contexts and mode-specific behavior.
 
-Local current status separates measurement validity, freshness and acquisition
-health. Fresh/Stale measures elapsed time since the last Valid local publication
-in Live mode; before one exists it is Unknown. Faulted/Disconnected/Recovering/
-Overloaded are proposed health cues, not OMS ServiceStatus enumerations.
-The approved schema must make combinations and null values unambiguous.
-Host read completion (t-read) and first availability at the local consumer
-observation point (t-publish) share an instrumented host monotonic clock.
-Neither is asserted to be the physical conversion event.
+The immutable accepted record preserves raw byte, decoded tag, ADC code,
+host observation time/clock identity and continuity classification under
+\RequirementRef{REQ-D-003}, together with session/sequence, calibration,
+temperature and validity context. Raw byte and ADC code are distinct fields.
+The tag source, bit layout/framing, ADC extraction and unknown/not-applicable
+representation are TBD in \hyperref[Decision:TD-11]{TD-11}. A full eight-bit ADC result is not assumed
+to leave spare bits for a tag. No decoder or continuity meaning is invented.
 
-The delivery envelope identifies Live versus Replay and the replay-run identity.
-Replay preserves the historical record body and clock context; it cannot be
-presented as a new Live physical observation. Log encoding, timing policy,
-security/retention, sample rate and calibration details remain open.
-These definitions support \RequirementRef{REQ-F-004} through their individual
-trace links, not an assumed approved numeric contract.
+Continuity classifications and their evidence basis remain TBD. A host
+ordinal assigned after acceptance can reveal missing downstream records,
+but cannot prove that unobserved ADC conversions were not lost. Session
+restart, rollover, reset and replay discontinuity rules require explicit
+definitions. Missing evidence cannot be labelled continuous merely because
+successive host reads succeeded.
 
+Writer passes the immutable record to a replaceable sink. A positive sink
+acceptance is local delivery success; explicit rejection or delivery failure
+is a different outcome under \RequirementRef{REQ-I-004}. Neither proves a
+remote consumer processed the sample. Retry, duplicate handling, partial
+write, persistence and shutdown/cancellation semantics remain \hyperref[Decision:TD-13]{TD-13}.
 
-\paragraph{Availability and age.}
-The availability cue uses the approved acquisition health interpretation.
-An age value identifies its originating observation event, clock and uncertainty.
-The initial host-observation age proposal is elapsed host monotonic time since
-t-read; it is labelled as such. Physical conversion/measurement age is Unknown
-unless TD-02/TD-03 establish the relevant event and transport uncertainty.
-Freshness since the last Valid publication is a different quantity and is not
-silently substituted for physical measurement age. These semantics support
-\UserStoryRef{US-004} without inventing an unobservable hardware timestamp.
+Quality exposes availability, validity, labelled host observation age,
+freshness and continuity together with the associated value. Physical sensor
+accuracy is separate from successful decoding/calibration. Invalid conversion
+has no usable temperature. Live delivered-value age, not the time of repeated
+publication, governs the stale rule in \RequirementRef{REQ-Q-003}; its bound
+S is [TBD]. Host observation event, timebase, uncertainty and evaluation
+cadence remain \hyperref[Decision:TD-03]{TD-03}. Unknown/incomparable age is explicit, not Fresh.
+Physical measurement age remains Unknown unless hardware evidence establishes
+the conversion event and transport uncertainty. Replay retains original
+observation time but is labelled Replay; historical time is not current Live age.
 
-\paragraph{Continuous acquisition boundary.}
-\UserStoryRef{US-007} requires acquisition to progress while older samples are
-processed and delivered within the approved workload and capacity envelope.
-
-The candidate \RequirementRef{REQ-F-004} records that behavior; no thread count,
-buffer algorithm or other detailed architecture is selected. At overload,
-\RequirementRef{REQ-F-007} governs the explicit policy rather than an
-unbounded loss-free promise.
+\paragraph{Fault and lifecycle indications.}
+Source SDK read error and sink delivery failure identify different boundaries
+with available diagnostic context. Running, Faulted, Stopping, Stopped and
+stop failure describe proposed runtime indications, not work statuses.
+The controlled stop policy defines which faults require shutdown, read
+cancellation, drain/discard disposition, sink/resource closure and hardware
+safe actions. Stopped requires confirmed completion; restart requires the
+separate authorization/requalification gate. All such policy details remain
+\hyperref[Decision:TD-06]{TD-06}/\hyperref[Decision:TD-12]{TD-12}. Work-status values are only Open, Planned and Blocked.
 
 \section{OMS Research and Applicability Recommendation}
 \label{Section:OMSResearch}
@@ -109,12 +111,12 @@ validity, freshness and time mapping still need selection. Those local status
 choices are project-derived; they are not asserted to be mandated OMS fields.
 
 \paragraph{Conformance boundary.}
-The twelve candidates are a teaching slice, not the full set of OMS obligations.
+The nineteen candidates cover a project slice, not the full set of OMS obligations.
 Select the governing baseline and all applicable RQMT/VR/AC/checklist entries,
 then retain actual evidence in an approved integration environment before any
 conformance disposition. A simulated consumer supports semantic checks and
 validation planning, but cannot establish CAL or full OMS conformance.
-No schema, message name or required compliance tier is invented to fill TD-09.
+No schema, message name or required compliance tier is invented to fill \hyperref[Decision:TD-09]{TD-09}.
 
 \section{Retained Template Guidance and Examples}
 \section{Example}

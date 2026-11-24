@@ -1,148 +1,148 @@
 note: "version 2" Tectonic command-line interface activated
 note: Running TeX ...
 note: Running BibTeX on spe_800Manual.aux ...
+note: Running BibTeX on spe_800Introduction.aux ...
+warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
 note: Running BibTeX on spe_800Implementation.aux ...
 warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
-note: Running BibTeX on spe_800UserInterfaceDesign.aux ...
-warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
-note: Running BibTeX on spe_800ProcessView.aux ...
-warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
-note: Running BibTeX on spe_800Tests.aux ...
+note: Running BibTeX on spe_800Validation.aux ...
 warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
 note: Running BibTeX on spe_800DocumentGuide.aux ...
 warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
-note: Running BibTeX on spe_800Requirements.aux ...
+note: Running BibTeX on spe_800UserInterfaceDesign.aux ...
+warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
+note: Running BibTeX on spe_800Traceability.aux ...
+warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
+note: Running BibTeX on spe_800EmbeddedSystemsProfile.aux ...
+warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
+note: Running BibTeX on spe_800SystemContext.aux ...
+warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
+note: Running BibTeX on spe_800ArchitectureOverview.aux ...
+warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
+note: Running BibTeX on spe_800AIAgentGuide.aux ...
+warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
+note: Running BibTeX on spe_800LogicalView.aux ...
+warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
+note: Running BibTeX on spe_800DocumentHistory.aux ...
+warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
+note: Running BibTeX on spe_800Release.aux ...
+warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
+note: Running BibTeX on spe_800AIImplementationWorkflow.aux ...
+warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
+note: Running BibTeX on spe_800ProcessView.aux ...
+warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
+note: Running BibTeX on spe_800Prologue.aux ...
+warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
+note: Running BibTeX on spe_800UserStories.aux ...
 warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
 note: Running BibTeX on spe_800Verification.aux ...
 warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
-note: Running BibTeX on spe_800AIImplementationWorkflow.aux ...
+note: Running BibTeX on spe_800Requirements.aux ...
+warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
+note: Running BibTeX on spe_800AIPromptLog.aux ...
+warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
+note: Running BibTeX on spe_800DevelopmentPlan.aux ...
 warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
 note: Running BibTeX on spe_800PhysicalView.aux ...
 warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
 note: Running BibTeX on spe_800TestEvidence.aux ...
 warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
-note: Running BibTeX on spe_800Introduction.aux ...
-warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
-note: Running BibTeX on spe_800ArchitectureOverview.aux ...
-warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
-note: Running BibTeX on spe_800EmbeddedSystemsProfile.aux ...
-warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
-note: Running BibTeX on spe_800Traceability.aux ...
-warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
-note: Running BibTeX on spe_800LogicalView.aux ...
+note: Running BibTeX on spe_800Tests.aux ...
 warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
 note: Running BibTeX on spe_800DevelopmentView.aux ...
 warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
 note: Running BibTeX on spe_800UseCases.aux ...
 warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
-note: Running BibTeX on spe_800AIPromptLog.aux ...
-warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
-note: Running BibTeX on spe_800Release.aux ...
-warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
-note: Running BibTeX on spe_800DevelopmentPlan.aux ...
-warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
-note: Running BibTeX on spe_800UserStories.aux ...
-warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
-note: Running BibTeX on spe_800AIAgentGuide.aux ...
-warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
-note: Running BibTeX on spe_800Prologue.aux ...
-warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
-note: Running BibTeX on spe_800Validation.aux ...
-warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
-note: Running BibTeX on spe_800DocumentHistory.aux ...
-warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
-note: Running BibTeX on spe_800SystemContext.aux ...
-warning: errors were issued by BibTeX, but were ignored; use --print and/or --keep-logs for details.
 note: Rerunning TeX because bibtex was run ...
 note: Running xdvipdfmx ...
-note: Writing `spe_800DocumentGuide.aux` (5.6298828125 KiB)
-note: Writing `spe_800UserInterfaceDesign.aux` (2.861328125 KiB)
-note: Writing `spe_800Tests.aux` (11.9599609375 KiB)
-note: Writing `spe_800Introduction.blg` (324 B)
-note: Not writing `spe_800EmbeddedSystemsProfile.bbl`: it would be empty.
-note: Writing `spe_800UserStories.blg` (395 B)
-note: Writing `spe_800ProcessView.blg` (395 B)
-note: Writing `spe_800Manual.idx` (8.45703125 KiB)
-note: Writing `spe_800Manual.glo` (4.2666015625 KiB)
-note: Writing `spe_800TestEvidence.aux` (1.62109375 KiB)
-note: Writing `spe_800AIImplementationWorkflow.aux` (4.8125 KiB)
-note: Writing `spe_800LogicalView.blg` (395 B)
-note: Writing `spe_800SystemContext.blg` (327 B)
-note: Writing `spe_800Manual.lot` (7.9873046875 KiB)
-note: Writing `spe_800Introduction.aux` (5.1865234375 KiB)
-note: Writing `spe_800ArchitectureOverview.aux` (1.6533203125 KiB)
-note: Writing `spe_800Manual.log` (32.435546875 KiB)
-note: Not writing `spe_800UserInterfaceDesign.bbl`: it would be empty.
-note: Not writing `spe_800DocumentGuide.bbl`: it would be empty.
-note: Writing `spe_800Traceability.blg` (399 B)
-note: Not writing `spe_800AIPromptLog.bbl`: it would be empty.
-note: Writing `spe_800Traceability.aux` (3.0517578125 KiB)
-note: Not writing `spe_800Release.bbl`: it would be empty.
-note: Writing `spe_800LogicalView.aux` (2.001953125 KiB)
-note: Writing `spe_800DevelopmentView.aux` (1.62109375 KiB)
-note: Writing `spe_800AIPromptLog.aux` (2.998046875 KiB)
-note: Writing `spe_800TestEvidence.blg` (399 B)
-note: Not writing `spe_800UseCases.bbl`: it would be empty.
-note: Writing `spe_800UseCases.blg` (383 B)
-note: Writing `spe_800AIAgentGuide.blg` (399 B)
-note: Writing `spe_800Manual.blg` (1.7021484375 KiB)
-note: Not writing `spe_800Tests.bbl`: it would be empty.
-note: Writing `spe_800UserStories.aux` (4.9560546875 KiB)
-note: Writing `spe_800AIAgentGuide.aux` (15.125 KiB)
-note: Writing `spe_800Prologue.aux` (1.4423828125 KiB)
-note: Not writing `spe_800Implementation.bbl`: it would be empty.
-note: Writing `spe_800Verification.blg` (399 B)
-note: Writing `spe_800Prologue.blg` (383 B)
-note: Not writing `spe_800Introduction.bbl`: it would be empty.
-note: Writing `spe_800SystemContext.aux` (2.8798828125 KiB)
-note: Writing `spe_800Manual.aux` (2.822265625 KiB)
-note: Writing `spe_800DevelopmentView.blg` (411 B)
-note: Not writing `spe_800UserStories.bbl`: it would be empty.
-note: Writing `spe_800Manual.out` (53.5703125 KiB)
-note: Writing `spe_800Implementation.aux` (1.87890625 KiB)
-note: Writing `spe_800Requirements.blg` (324 B)
-note: Writing `spe_800ProcessView.aux` (1.61328125 KiB)
-note: Writing `spe_800DocumentGuide.blg` (327 B)
-note: Writing `spe_800AIImplementationWorkflow.blg` (360 B)
 note: Not writing `spe_800Verification.bbl`: it would be empty.
-note: Writing `spe_800Release.blg` (379 B)
-note: Not writing `spe_800AIAgentGuide.bbl`: it would be empty.
-note: Writing `spe_800DocumentHistory.blg` (411 B)
-note: Writing `spe_800Requirements.aux` (15.4306640625 KiB)
-note: Writing `spe_800Verification.aux` (7.990234375 KiB)
-note: Not writing `spe_800Requirements.bbl`: it would be empty.
-note: Not writing `spe_800TestEvidence.bbl`: it would be empty.
-note: Writing `spe_800EmbeddedSystemsProfile.blg` (439 B)
-note: Writing `spe_800PhysicalView.aux` (1.607421875 KiB)
-note: Writing `spe_800Implementation.blg` (330 B)
-note: Not writing `spe_800ArchitectureOverview.bbl`: it would be empty.
-note: Not writing `spe_800LogicalView.bbl`: it would be empty.
-note: Writing `spe_800EmbeddedSystemsProfile.aux` (4.658203125 KiB)
-note: Writing `spe_800Manual.toc` (26.033203125 KiB)
-note: Writing `spe_800Validation.blg` (391 B)
-note: Writing `spe_800Manual.pdf` (508.1357421875 KiB)
-note: Writing `spe_800AIPromptLog.blg` (395 B)
-note: Writing `spe_800UseCases.aux` (4.884765625 KiB)
-note: Writing `spe_800Manual.ist` (928 B)
-note: Not writing `spe_800ProcessView.bbl`: it would be empty.
-note: Not writing `spe_800Validation.bbl`: it would be empty.
-note: Not writing `spe_800Traceability.bbl`: it would be empty.
-note: Writing `spe_800Release.aux` (1.59765625 KiB)
-note: Not writing `spe_800AIImplementationWorkflow.bbl`: it would be empty.
-note: Writing `spe_800DevelopmentPlan.blg` (411 B)
-note: Writing `spe_800Manual.bbl` (6.7900390625 KiB)
-note: Writing `spe_800PhysicalView.blg` (399 B)
-note: Writing `spe_800Manual.acn` (662 B)
-note: Writing `spe_800UserInterfaceDesign.blg` (345 B)
-note: Writing `spe_800ArchitectureOverview.blg` (431 B)
-note: Not writing `spe_800DevelopmentView.bbl`: it would be empty.
-note: Writing `spe_800Validation.aux` (4.6376953125 KiB)
-note: Writing `spe_800DevelopmentPlan.aux` (6.4619140625 KiB)
-note: Not writing `spe_800DocumentHistory.bbl`: it would be empty.
-note: Writing `spe_800DocumentHistory.aux` (1.8486328125 KiB)
-note: Not writing `spe_800SystemContext.bbl`: it would be empty.
-note: Writing `spe_800Manual.lof` (1.7490234375 KiB)
-note: Writing `spe_800Tests.blg` (371 B)
-note: Not writing `spe_800PhysicalView.bbl`: it would be empty.
-note: Not writing `spe_800Prologue.bbl`: it would be empty.
+note: Writing `spe_800Introduction.aux` (5.1865234375 KiB)
 note: Not writing `spe_800DevelopmentPlan.bbl`: it would be empty.
+note: Not writing `spe_800AIPromptLog.bbl`: it would be empty.
+note: Writing `spe_800TestEvidence.blg` (399 B)
+note: Writing `spe_800DocumentGuide.aux` (5.626953125 KiB)
+note: Writing `spe_800LogicalView.blg` (395 B)
+note: Writing `spe_800UserInterfaceDesign.aux` (2.7548828125 KiB)
+note: Writing `spe_800Traceability.aux` (3.072265625 KiB)
+note: Not writing `spe_800Introduction.bbl`: it would be empty.
+note: Not writing `spe_800Validation.bbl`: it would be empty.
+note: Writing `spe_800DocumentGuide.blg` (327 B)
+note: Writing `spe_800Manual.idx` (9.9560546875 KiB)
+note: Writing `spe_800AIAgentGuide.blg` (399 B)
+note: Writing `spe_800DocumentHistory.blg` (411 B)
+note: Not writing `spe_800DocumentHistory.bbl`: it would be empty.
+note: Writing `spe_800UseCases.blg` (383 B)
+note: Not writing `spe_800Release.bbl`: it would be empty.
+note: Not writing `spe_800Prologue.bbl`: it would be empty.
+note: Not writing `spe_800Tests.bbl`: it would be empty.
+note: Not writing `spe_800SystemContext.bbl`: it would be empty.
+note: Writing `spe_800LogicalView.aux` (2.0009765625 KiB)
+note: Not writing `spe_800ProcessView.bbl`: it would be empty.
+note: Writing `spe_800DevelopmentView.blg` (411 B)
+note: Not writing `spe_800LogicalView.bbl`: it would be empty.
+note: Writing `spe_800Release.aux` (1.5986328125 KiB)
+note: Writing `spe_800SystemContext.blg` (327 B)
+note: Writing `spe_800PhysicalView.blg` (399 B)
+note: Not writing `spe_800UserInterfaceDesign.bbl`: it would be empty.
+note: Writing `spe_800AIImplementationWorkflow.aux` (4.8134765625 KiB)
+note: Writing `spe_800Tests.blg` (371 B)
+note: Writing `spe_800UserStories.aux` (5.9208984375 KiB)
+note: Writing `spe_800Requirements.aux` (19.294921875 KiB)
+note: Not writing `spe_800TestEvidence.bbl`: it would be empty.
+note: Writing `spe_800Manual.acn` (662 B)
+note: Writing `spe_800Manual.pdf` (589.12109375 KiB)
+note: Writing `spe_800AIPromptLog.aux` (3.4970703125 KiB)
+note: Not writing `spe_800UserStories.bbl`: it would be empty.
+note: Writing `spe_800TestEvidence.aux` (1.6220703125 KiB)
+note: Writing `spe_800Manual.glo` (4.9228515625 KiB)
+note: Writing `spe_800PhysicalView.aux` (1.607421875 KiB)
+note: Writing `spe_800Introduction.blg` (324 B)
+note: Writing `spe_800Manual.blg` (1.7021484375 KiB)
+note: Not writing `spe_800AIAgentGuide.bbl`: it would be empty.
+note: Writing `spe_800Tests.aux` (17.3115234375 KiB)
+note: Writing `spe_800DevelopmentView.aux` (1.62109375 KiB)
+note: Writing `spe_800Verification.blg` (399 B)
+note: Not writing `spe_800PhysicalView.bbl`: it would be empty.
+note: Writing `spe_800Manual.lof` (1.7412109375 KiB)
+note: Writing `spe_800ArchitectureOverview.blg` (431 B)
+note: Writing `spe_800Implementation.aux` (1.87890625 KiB)
+note: Not writing `spe_800DocumentGuide.bbl`: it would be empty.
+note: Writing `spe_800Validation.aux` (5.427734375 KiB)
+note: Writing `spe_800UserStories.blg` (395 B)
+note: Not writing `spe_800Traceability.bbl`: it would be empty.
+note: Not writing `spe_800Requirements.bbl`: it would be empty.
+note: Not writing `spe_800DevelopmentView.bbl`: it would be empty.
+note: Writing `spe_800EmbeddedSystemsProfile.aux` (4.6513671875 KiB)
+note: Not writing `spe_800UseCases.bbl`: it would be empty.
+note: Writing `spe_800UserInterfaceDesign.blg` (345 B)
+note: Writing `spe_800Manual.out` (59.794921875 KiB)
+note: Writing `spe_800SystemContext.aux` (3.033203125 KiB)
+note: Writing `spe_800ArchitectureOverview.aux` (1.654296875 KiB)
+note: Writing `spe_800AIAgentGuide.aux` (15.1171875 KiB)
+note: Writing `spe_800Manual.bbl` (6.7900390625 KiB)
+note: Writing `spe_800Implementation.blg` (330 B)
+note: Writing `spe_800Manual.toc` (28.5224609375 KiB)
+note: Not writing `spe_800ArchitectureOverview.bbl`: it would be empty.
+note: Writing `spe_800AIImplementationWorkflow.blg` (360 B)
+note: Writing `spe_800Prologue.blg` (383 B)
+note: Writing `spe_800DocumentHistory.aux` (1.853515625 KiB)
+note: Writing `spe_800Release.blg` (379 B)
+note: Writing `spe_800EmbeddedSystemsProfile.blg` (439 B)
+note: Not writing `spe_800Implementation.bbl`: it would be empty.
+note: Writing `spe_800ProcessView.blg` (395 B)
+note: Writing `spe_800AIPromptLog.blg` (395 B)
+note: Writing `spe_800Manual.lot` (10.5166015625 KiB)
+note: Writing `spe_800Manual.ist` (928 B)
+note: Writing `spe_800ProcessView.aux` (1.61328125 KiB)
+note: Not writing `spe_800EmbeddedSystemsProfile.bbl`: it would be empty.
+note: Writing `spe_800Prologue.aux` (1.443359375 KiB)
+note: Writing `spe_800Verification.aux` (10.8701171875 KiB)
+note: Writing `spe_800Requirements.blg` (324 B)
+note: Writing `spe_800Validation.blg` (391 B)
+note: Writing `spe_800Traceability.blg` (399 B)
+note: Writing `spe_800DevelopmentPlan.blg` (411 B)
+note: Writing `spe_800DevelopmentPlan.aux` (7.6669921875 KiB)
+note: Not writing `spe_800AIImplementationWorkflow.bbl`: it would be empty.
+note: Writing `spe_800Manual.log` (32.6220703125 KiB)
+note: Writing `spe_800UseCases.aux` (4.8681640625 KiB)
+note: Writing `spe_800Manual.aux` (2.822265625 KiB)

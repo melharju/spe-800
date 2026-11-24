@@ -17,7 +17,7 @@
       ],
       "text": "For every eligible ADC capture while acquisition is enabled under the approved workload W, the acquisition subsystem shall publish one local TempSample conforming to \\hyperref[Section:TempSample]{the local contract} without waiting for processing or delivery of earlier samples.",
       "why": "The mission operator needs qualified readings; the acquisition developer needs capture to progress while earlier readings are processed or delivered. No thread, queue algorithm or scheduling architecture is selected.",
-      "accept": "For controlled eligible captures within W, observe one matching contract-complete sample per accepted capture, including when earlier records remain in processing or delivery. Delay the consumer only within the agreed finite-buffer envelope. Invalid/incomplete reads cannot produce Valid temperature. Availability, validity and labelled host-observation age are interpretable from the contract; physical measurement age remains Unknown until its observation basis is established.",
+      "accept": "For controlled eligible captures within W, observe one matching contract-complete sample per accepted capture, including when earlier records remain in processing or delivery. Delay the consumer only within the agreed finite-buffer envelope. Invalid/incomplete reads cannot produce Valid temperature. Availability, validity and labelled host-observation age are interpretable from the contract; physical measurement age remains Unknown until its observation basis is established. Accepted capture means a complete eligible observation admitted at the Reader/core boundary; sink delivery success is a separate outcome. No sample yet, error, end of input or cancellation produces a fabricated sample.",
       "method": "Test",
       "stim": "Use the controlled ADC fixture, delay processing/delivery within W, and apply known codes, partial captures and driver errors.",
       "steps": "Trace eligible captures and publication while prior samples are pending, compare raw codes/record identities, and inspect availability, validity and age semantics. Evaluate overload separately under REQ-F-007.",
@@ -27,7 +27,12 @@
       "stories": [
         "US-004",
         "US-007"
-      ]
+      ],
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
     },
     {
       "id": "REQ-F-005",
@@ -51,11 +56,16 @@
       "tc": "TC-011",
       "stories": [
         "US-004"
-      ]
+      ],
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
     },
     {
       "id": "REQ-F-006",
-      "title": "Report stale local status",
+      "title": "Expose trustworthy value and quality context",
       "story": "US-004",
       "ucs": [
         "UC-004",
@@ -63,20 +73,28 @@
       ],
       "alloc": "Local status publication",
       "dep": [
-        "TD-03"
+        "TD-01",
+        "TD-02",
+        "TD-03",
+        "TD-11"
       ],
-      "text": "In Live mode, the local status publisher shall mark freshness Stale when elapsed host monotonic time since the last Valid publication exceeds the approved freshness bound S.",
-      "why": "An operator must not confuse an old publication with current information.",
-      "accept": "With the publication timer paused, Stale is observed at the approved boundary within the approved observation uncertainty. Before the first Valid publication, freshness is Unknown. S and the uncertainty remain TBD.",
+      "text": "For each current displayed or delivered temperature value, the local status publisher shall expose its associated availability, validity, labelled host observation age, freshness and continuity classification through the documented quality interface.",
+      "why": "Enhances the existing stale-status candidate for the field/mission operator instead of adding a duplicate operator story. Freshness uses REQ-Q-003; sensor accuracy is a separate evidence claim.",
+      "accept": "Use controlled Valid, Invalid, unavailable, stale, discontinuous and unknown-age records. The indication matches the selected schema and the associated record identity. Missing observations or unknown timing remain explicit; no numeric value is labelled usable solely because decoding or delivery succeeded. Schema, continuity rules, quality combination semantics and operator decision criteria remain TBD.",
       "method": "Test",
-      "stim": "Use a controlled monotonic clock and stop Valid publications; include startup with no Valid data.",
-      "steps": "Observe status before, at and after S and verify the defined strict exceedance rule and startup status.",
-      "expected": "Freshness follows the boundary definition. This checks time since publication, not the age of the physical temperature measurement.",
+      "stim": "Supply known records and status transitions, including missing calibration, missing timing context and a discontinuity.",
+      "steps": "Compare each exposed value/quality tuple with its accepted input and approved quality rules; check the stale boundary under TC-031.",
+      "expected": "The associated record quality and unknown conditions are visible without inventing a measurement timestamp or physical accuracy.",
       "ver": "VER-012",
       "tc": "TC-012",
       "stories": [
         "US-004"
-      ]
+      ],
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
     },
     {
       "id": "REQ-F-007",
@@ -92,7 +110,7 @@
       ],
       "text": "When the configured acquisition buffer reaches capacity, the subsystem shall apply the approved overflow policy defined in \\hyperref[Section:TemperatureDecisions]{TD-04}.",
       "why": "Finite buffering cannot guarantee loss-free delivery under unbounded load.",
-      "accept": "Under the approved arrival/burst/service envelope, each overflow disposition matches the chosen policy and its required loss/status accounting. Capacity, policy and counter semantics remain TBD.",
+      "accept": "Under the approved arrival/burst/service envelope, each overflow disposition matches the chosen policy and its required loss/status accounting. Capacity, policy and counter semantics remain TBD. Continuity labels must not imply detection of ADC losses that the capture interface cannot observe; classification rules are TD-11.",
       "method": "Test",
       "stim": "Generate controlled bursts while throttling the consumer to fill the configured buffer.",
       "steps": "Record input identities, queue occupancy, dispositions and reported loss/status; compare with the approved policy.",
@@ -102,7 +120,12 @@
       "stories": [
         "US-006",
         "US-007"
-      ]
+      ],
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
     },
     {
       "id": "REQ-D-002",
@@ -117,7 +140,7 @@
       ],
       "text": "During an enabled recording session within the approved workload envelope, the recorder shall persist every TempSample record delivered to its recording input in the approved session-log format.",
       "why": "A retained input history supports repeatable engineering investigation.",
-      "accept": "Compare recording-input records with retained session records for exact content, order and identities; recording/storage-failure behavior and format remain TBD.",
+      "accept": "Compare recording-input records with retained session records for exact content, order and identities; recording/storage-failure behavior and format remain TBD. Retained records include the provenance fields required by REQ-D-003 without changing their meanings.",
       "method": "Test",
       "stim": "Provide a known bounded record stream with validity/status changes; include an agreed storage-failure case.",
       "steps": "Capture the recorder input, read the retained log independently and compare records and session metadata.",
@@ -126,7 +149,12 @@
       "tc": "TC-014",
       "stories": [
         "US-006"
-      ]
+      ],
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
     },
     {
       "id": "REQ-F-008",
@@ -141,7 +169,7 @@
       ],
       "text": "The replay source shall deliver the stored TempSample records in their recorded order through the local publication contract while preserving their recorded content.",
       "why": "Analysts need to reproduce observations without silently rewriting sample identity or history.",
-      "accept": "Compare replayed record bodies with the stored session byte-for-byte or by canonical field comparison; the delivery envelope identifies Replay mode and a new replay-run identity. Live freshness must not be inferred from historical clock values.",
+      "accept": "Compare replayed record bodies with the stored session byte-for-byte or by canonical field comparison; the delivery envelope identifies Replay mode and a new replay-run identity. Live freshness must not be inferred from historical clock values. File replay uses the Reader outcome contract in REQ-I-005 and preserves raw byte, decoded tag, ADC code, original host observation time and continuity classification.",
       "method": "Test",
       "stim": "Select a controlled recording containing Valid, Invalid and status-transition records.",
       "steps": "Replay it twice, compare record bodies/order to the original and inspect the Replay delivery envelope.",
@@ -150,11 +178,16 @@
       "tc": "TC-015",
       "stories": [
         "US-006"
-      ]
+      ],
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
     },
     {
       "id": "REQ-F-009",
-      "title": "Gate recovery on requalification",
+      "title": "Gate restart on fault requalification",
       "story": "US-006",
       "ucs": [
         "UC-006"
@@ -162,20 +195,28 @@
       "alloc": "Acquisition recovery boundary",
       "dep": [
         "TD-02",
-        "TD-06"
+        "TD-06",
+        "TD-12"
       ],
-      "text": "After an acquisition disconnect or capture fault, the subsystem shall resume Valid publication only after the approved recovery acceptance sequence has completed successfully.",
-      "why": "A reconnect event alone does not prove a new sample is usable.",
-      "accept": "No Valid publication occurs between injected fault and completion of the approved reopen/configuration/calibration/capture checks; a failed requalification keeps publication non-Valid.",
+      "text": "After a disconnect, source read error, sink failure or shutdown fault, the subsystem shall resume Valid Live publication only after the approved restart authorization and recovery acceptance sequence has completed successfully.",
+      "why": "Stop and diagnosis stories require deliberate restart, not automatic resumption when a fault clears.",
+      "accept": "Inject each fault category, perform the agreed stop procedure, and attempt restart with each required authorization/configuration/calibration/source/sink prerequisite independently unsatisfied. No Valid Live publication precedes successful requalification; previous buffered records cannot masquerade as new Live captures. Authorization, fault severity and the restart sequence remain TBD.",
       "method": "Test",
-      "stim": "Disconnect or fault acquisition, reconnect it and independently fail each approved recovery prerequisite.",
-      "steps": "Trace health/validity transitions and first eligible capture, comparing the gate with the recovery acceptance sequence.",
-      "expected": "Resume is gated on successful requalification; delayed buffered values cannot masquerade as a new live observation.",
+      "stim": "Inject disconnect, source read error, sink failure and shutdown fault; vary restart authorization and requalification checks.",
+      "steps": "Trace stop/restart requests and publication identities; reject each unsatisfied prerequisite and then exercise a successful planned path.",
+      "expected": "Restart is gated on the selected prerequisites, not merely on fault disappearance.",
       "ver": "VER-016",
       "tc": "TC-016",
       "stories": [
-        "US-006"
-      ]
+        "US-006",
+        "US-009",
+        "US-010"
+      ],
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
     },
     {
       "id": "REQ-C-002",
@@ -202,7 +243,12 @@
       "stories": [
         "US-008",
         "US-005"
-      ]
+      ],
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
     },
     {
       "id": "REQ-S-002",
@@ -227,7 +273,12 @@
       "tc": "TC-018",
       "stories": [
         "US-005"
-      ]
+      ],
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
     },
     {
       "id": "REQ-Q-002",
@@ -241,19 +292,24 @@
         "TD-03",
         "TD-04"
       ],
-      "text": "Under the approved workload W, the subsystem shall make each accepted Live capture available at the local publication observation point within the approved bound L after the host read-completion event.",
-      "why": "A measurable host-bound timing claim is feasible to instrument without pretending USB timestamps are ADC conversion timestamps.",
-      "accept": "For every checked accepted capture in the controlled run, t-publish minus t-read is at most L with the approved clock uncertainty accounted for. L, W, observation resolution and run coverage remain TBD.",
+      "text": "Under the approved acquisition workload W, the application shall complete successful local delivery of each accepted Live sample within L = [TBD] of its host observation event.",
+      "why": "Enhances the existing latency candidate. The endpoint is a positive local sink outcome, not an inferred downstream mission acknowledgement or ADC conversion timestamp.",
+      "accept": "For each accepted Live record covered by W, compare its host observation time with the positive sink delivery result defined in REQ-I-004. Every covered interval meets L = [TBD], accounting for approved clock uncertainty. Observation-event definition, W, timing resolution and coverage remain TD-03/TD-04. A sink failure is not successful delivery and must be exposed; OMS/remote consumer completion is outside this local bound.",
       "method": "Analysis and test",
-      "stim": "Use the approved workload/burst/consumer-service envelope with traceable host-clock instrumentation.",
-      "steps": "Measure the two defined observation events for each accepted capture; retain raw timing traces and uncertainty/budget analysis.",
-      "expected": "All measured pairs satisfy the approved criterion. This does not establish physical sensor-to-host age or worst-case guarantees beyond the analysis scope.",
+      "stim": "Use controlled observations, an instrumented replaceable sink and approved workload/service conditions.",
+      "steps": "Correlate accepted record identities with host observation and positive local delivery events; include a sink failure and retain raw timing traces.",
+      "expected": "Covered successful deliveries meet the approved bound; failed delivery is reported distinctly. Host timing does not establish physical measurement age.",
       "ver": "VER-019",
       "tc": "TC-019",
       "stories": [
         "US-004",
         "US-007"
-      ]
+      ],
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
     },
     {
       "id": "REQ-I-002",
@@ -278,7 +334,13 @@
       "tc": "TC-020",
       "stories": [
         "US-005"
-      ]
+      ],
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Blocked",
+      "check_status": "Blocked",
+      "blocking_decision": "Human-confirmed 2026-11-24; TD-09, see ConfirmedOMSBlockers."
     },
     {
       "id": "REQ-I-003",
@@ -303,31 +365,279 @@
       "tc": "TC-021",
       "stories": [
         "US-005"
-      ]
+      ],
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Blocked",
+      "check_status": "Blocked",
+      "blocking_decision": "Human-confirmed 2026-11-24; TD-09, see ConfirmedOMSBlockers."
+    },
+    {
+      "id": "REQ-F-010",
+      "title": "Perform controlled acquisition stop",
+      "story": "US-009",
+      "stories": [
+        "US-009"
+      ],
+      "ucs": [
+        "UC-006"
+      ],
+      "alloc": "Acquisition lifecycle boundary",
+      "dep": [
+        "TD-06",
+        "TD-12"
+      ],
+      "text": "When an operator or maintainer requests stop, or a reported fault requires shutdown while the system is Running or Faulted, the acquisition subsystem shall execute the approved stop procedure before reporting Stopped.",
+      "why": "Stopping is distinct from restart qualification. Safe stopped state must be defined for this hardware and process.",
+      "accept": "Exercise actor-requested and fault-triggered stop from Running and Faulted. Verify cancellation of acquisition and the approved disposition of in-flight/buffered records, sink closure and hardware/resource actions. Stopped is reported only after all approved completion conditions; failure to stop is visible. Safe-state definition, drain/discard policy and time bounds remain [TBD].",
+      "method": "Test and inspection",
+      "stim": "Request stop during an active read and during downstream work; inject a shutdown fault and a failed stop action.",
+      "steps": "Inspect the approved stop policy, trace new-capture acceptance, in-flight work and resource actions, and compare the reported terminal state with completion conditions.",
+      "expected": "No Stopped indication precedes confirmed stop completion; stop failure remains visible and cannot trigger an unqualified restart.",
+      "ver": "VER-022",
+      "tc": "TC-027",
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
+    },
+    {
+      "id": "REQ-F-011",
+      "title": "Expose source and sink fault diagnostics",
+      "story": "US-010",
+      "stories": [
+        "US-010",
+        "US-009"
+      ],
+      "ucs": [
+        "UC-004",
+        "UC-005",
+        "UC-006"
+      ],
+      "alloc": "Operator/maintainer diagnostic boundary",
+      "dep": [
+        "TD-02",
+        "TD-06",
+        "TD-12"
+      ],
+      "text": "When a live FTDI adapter reports an SDK read error or a Writer sink reports delivery failure, the application shall expose a visible diagnostic identifying the failing source or sink boundary and its available error context.",
+      "why": "The maintainer must distinguish acquisition/source failure from downstream delivery failure before choosing stop or restart.",
+      "accept": "Inject distinguishable SDK read-error and sink-failure fixtures and compare displayed boundary, session/record context where available and available adapter/sink diagnostic detail. No sample yet, end of input and cancellation are not silently relabelled read errors. Visibility location, diagnostic vocabulary, fault severity, latching and clear policy remain TBD.",
+      "method": "Test and demonstration",
+      "stim": "Inject source SDK read failure and sink rejection independently while recording known record identities.",
+      "steps": "Observe maintainer-visible indications and compare them with injected causes; exercise fault clearing and planned stop/restart policy.",
+      "expected": "Source error and sink failure are distinguishable and useful for diagnosis; error visibility does not imply a chosen automatic retry policy.",
+      "ver": "VER-023",
+      "tc": "TC-028",
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
+    },
+    {
+      "id": "REQ-D-003",
+      "title": "Preserve accepted-record provenance",
+      "story": "US-004",
+      "stories": [
+        "US-004",
+        "US-005",
+        "US-006"
+      ],
+      "ucs": [
+        "UC-004",
+        "UC-005"
+      ],
+      "alloc": "Accepted immutable record contract",
+      "dep": [
+        "TD-02",
+        "TD-03",
+        "TD-11"
+      ],
+      "text": "Each accepted sample record shall preserve its raw byte, decoded tag, ADC code, host observation time and continuity classification according to the approved record schema.",
+      "why": "Raw transport content and interpreted fields must remain distinguishable through buffer, delivery, recording and replay.",
+      "accept": "Use approved tagged/untagged input vectors and compare raw byte, tag, ADC code, observation time and continuity fields at acceptance, buffer exit, sink input and replay. Encoding, tag provenance, ADC extraction, continuity classifications, unknown/not-applicable representation and clock metadata remain TBD. Do not assume an 8-bit ADC code shares its byte with tag bits.",
+      "method": "Test and inspection",
+      "stim": "Provide approved raw-byte/frame vectors with defined decoding and continuity outcomes, including unknown or invalid cases.",
+      "steps": "Independently decode the fixture under the selected schema and compare every provenance field across each boundary and retained replay.",
+      "expected": "No transport byte or interpreted field is silently overwritten; unobservable continuity or tag meaning is not fabricated.",
+      "ver": "VER-024",
+      "tc": "TC-029",
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
+    },
+    {
+      "id": "REQ-C-003",
+      "title": "Keep core contracts independent of the FTDI SDK",
+      "story": "US-008",
+      "stories": [
+        "US-008",
+        "US-005",
+        "US-007"
+      ],
+      "ucs": [
+        "UC-004",
+        "UC-005",
+        "UC-006"
+      ],
+      "alloc": "Reader-buffer-Writer core boundary",
+      "dep": [
+        "TD-07",
+        "TD-13"
+      ],
+      "text": "The Reader-buffer-Writer core shall compile for macOS, Windows and Linux against platform-adapter contracts without depending on a particular FTDI SDK.",
+      "why": "Adds the requested SDK-independent compile constraint; REQ-C-002 separately covers runtime portability.",
+      "accept": "Build the same core sources and contract tests on each approved OS/toolchain configuration without linking or including an FTDI SDK in the core target. Inspect public core types for SDK leakage; substitute fixture adapters. Exact language, build tools, versions, ABI and adapter packaging remain TBD. A successful core build does not prove hardware-driver compatibility.",
+      "method": "Inspection and build test",
+      "stim": "Prepare approved three-platform toolchains and fixture adapters implementing the core contracts.",
+      "steps": "Inspect dependency graphs and public headers/types, build the SDK-free core, and run equivalent contract vectors on each approved platform.",
+      "expected": "Core contract compilation is independent of the selected SDK; SDK-specific calls and types stay in adapters.",
+      "ver": "VER-025",
+      "tc": "TC-030",
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
+    },
+    {
+      "id": "REQ-Q-003",
+      "title": "Bound delivered-value freshness",
+      "story": "US-004",
+      "stories": [
+        "US-004"
+      ],
+      "ucs": [
+        "UC-004",
+        "UC-006"
+      ],
+      "alloc": "Delivered value age/quality boundary",
+      "dep": [
+        "TD-03",
+        "TD-04"
+      ],
+      "text": "Under the approved acquisition workload W in Live mode, the application shall mark a delivered value Stale when its host observation age exceeds S = [TBD].",
+      "why": "Uses the age of the delivered record rather than allowing re-publication of an old value to reset freshness.",
+      "accept": "Using an approved monotonic observation clock, hold a delivered record and evaluate age before, at and after S = [TBD]. Re-delivery of the same observation cannot reset its age. Missing or incomparable clock context produces Unknown age/freshness rather than a fabricated Fresh result. Reference event, evaluation cadence, uncertainty and W remain TBD. Replay historical time is not Live age.",
+      "method": "Analysis and test",
+      "stim": "Use a controlled clock, delayed/repeated delivery of an old record and startup without a comparable observation.",
+      "steps": "Measure selected observation-to-evaluation intervals at the boundary and compare the exposed freshness classification and associated record identity.",
+      "expected": "Stale follows the approved age rule; repetition cannot make an old observation current.",
+      "ver": "VER-026",
+      "tc": "TC-031",
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
+    },
+    {
+      "id": "REQ-I-004",
+      "title": "Deliver immutable records through replaceable sinks",
+      "story": "US-005",
+      "stories": [
+        "US-005",
+        "US-006",
+        "US-007",
+        "US-010"
+      ],
+      "ucs": [
+        "UC-004",
+        "UC-005",
+        "UC-006"
+      ],
+      "alloc": "Writer-to-sink contract",
+      "dep": [
+        "TD-04",
+        "TD-05",
+        "TD-13"
+      ],
+      "text": "For each sample offered for delivery, the Writer shall pass an immutable sample record through the replaceable sink contract and expose distinct success and failure outcomes.",
+      "why": "A stable sink contract supports substitution and makes delivery failure observable without rewriting accepted provenance.",
+      "accept": "Substitute two controlled sink implementations, exercise positive acceptance and rejection/failure, and compare immutable record contents before/after the call. Success means the selected sink positively accepts the record under its documented contract; it does not imply remote mission processing. Retry, duplicate suppression, persistence guarantees, cancellation and partial-write semantics remain TBD.",
+      "method": "Test and inspection",
+      "stim": "Use accepting, failing and controlled-delay fixture sinks with identifiable immutable records.",
+      "steps": "Inspect the sink signature, substitute sinks without changing Writer/core code, compare record identity/content, and observe distinct outcomes including failure diagnostics.",
+      "expected": "The Writer preserves record content and distinguishes success from failure; a failed sink cannot masquerade as successful delivery.",
+      "ver": "VER-027",
+      "tc": "TC-032",
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
+    },
+    {
+      "id": "REQ-I-005",
+      "title": "Support interchangeable typed Reader adapters",
+      "story": "US-005",
+      "stories": [
+        "US-005",
+        "US-006",
+        "US-007",
+        "US-010"
+      ],
+      "ucs": [
+        "UC-004",
+        "UC-005",
+        "UC-006"
+      ],
+      "alloc": "Source-adapter-to-Reader contract",
+      "dep": [
+        "TD-02",
+        "TD-05",
+        "TD-12",
+        "TD-13"
+      ],
+      "text": "The Reader shall accept interchangeable live FTDI and file-replay adapters through one source contract that distinguishes Sample, No sample yet, End of input, Source error and Cancellation outcomes.",
+      "why": "A shared typed contract supports replay and fault diagnosis while separating absence of data from failure or termination.",
+      "accept": "Run the same outcome vectors through fixture live and replay adapters. Only Sample supplies an accepted sample payload; each other outcome remains distinct. Define live-mode end-of-input applicability, read/cancellation behavior and SDK-to-core error mapping in TD-13; do not assume a particular SDK supports interruption.",
+      "method": "Test and inspection",
+      "stim": "Provide controlled live/replay adapters producing each defined outcome, including no-data and cancellation during a read.",
+      "steps": "Substitute adapters without changing Reader core, verify outcome/payload separation and diagnostic mapping, and ensure replay preserves historical observation metadata.",
+      "expected": "All five outcomes are distinguishable; no-data, end, error or cancellation does not synthesize a reading or imply the application is safely Stopped.",
+      "ver": "VER-028",
+      "tc": "TC-033",
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
     }
   ],
   "stories": [
     {
       "id": "US-004",
       "need": "SN-001",
-      "role": "mission operator",
-      "goal": "see current sensor values and their availability, validity, and age",
-      "value": "decide whether to use a reading",
-      "accept": "In agreed Live, invalid, stale, disconnected and Replay scenarios, the mission operator identifies availability, validity and the displayed age with its stated observation event, then makes the agreed use-or-do-not-use decision. Unknown physical measurement age is labelled Unknown; host observation age is not presented as conversion age.",
+      "role": "mission or field operator",
+      "goal": "judge the usability of current readings from their trustworthy quality indication",
+      "value": "decide whether a displayed sensor value is usable",
+      "accept": "In Live, invalid, stale, discontinuous, disconnected and Replay scenarios, the operator interprets the value and its availability, validity, labelled host age, freshness and continuity indication and makes the agreed use-or-do-not-use decision. Unknown physical measurement age is labelled Unknown. Delivery or decode success alone must not be presented as proof of physical accuracy.",
       "val": "VAL-004",
       "vtc": "TC-022",
       "uc": [
         "UC-004",
+        "UC-005",
         "UC-006"
       ],
       "req": [
         "REQ-F-004",
         "REQ-F-005",
         "REQ-F-006",
-        "REQ-Q-002"
+        "REQ-Q-002",
+        "REQ-D-003",
+        "REQ-Q-003"
       ],
-      "text": "As a mission operator, I need to see current sensor values and their availability, validity, and age so that I can decide whether to use a reading.",
-      "origin": "User-supplied wording; acceptance and allocation proposed"
+      "text": "As a mission or field operator, I need current sensor readings with availability, validity, age and a trustworthy quality indication so that I can decide whether a displayed value is usable.",
+      "origin": "Enhanced existing operator story with user-requested field quality indication",
+      "lifecycle_status": "Open",
+      "validation_status": "Planned",
+      "validation_check_status": "Planned"
     },
     {
       "id": "US-007",
@@ -343,13 +653,19 @@
       "req": [
         "REQ-F-004",
         "REQ-F-007",
-        "REQ-Q-002"
+        "REQ-Q-002",
+        "REQ-C-003",
+        "REQ-I-004",
+        "REQ-I-005"
       ],
       "uc": [
         "UC-004",
         "UC-005",
         "UC-006"
-      ]
+      ],
+      "lifecycle_status": "Open",
+      "validation_status": "Planned",
+      "validation_check_status": "Planned"
     },
     {
       "id": "US-008",
@@ -363,13 +679,17 @@
       "val": "VAL-008",
       "vtc": "TC-026",
       "req": [
-        "REQ-C-002"
+        "REQ-C-002",
+        "REQ-C-003"
       ],
       "uc": [
         "UC-004",
         "UC-005",
         "UC-006"
-      ]
+      ],
+      "lifecycle_status": "Open",
+      "validation_status": "Planned",
+      "validation_check_status": "Planned"
     },
     {
       "id": "US-005",
@@ -377,7 +697,7 @@
       "role": "mission integrator",
       "goal": "use a documented sensor data and status interface",
       "value": "replace a sensor or mission consumer without redesigning their connection",
-      "accept": "Using agreed compatible replacement sensor sources and mission consumers, the integrator demonstrates the same documented data/status connection contract without redesigning it. Configuration/calibration changes and compatibility assumptions are recorded. A mock/replay exercise checks replaceability semantics; actual OMS integration still needs the approved baseline and environment.",
+      "accept": "Using agreed compatible replacement sensor sources and mission consumers, the integrator demonstrates the same documented data/status connection contract without redesigning it. Configuration/calibration changes and compatibility assumptions are recorded. A mock/replay exercise checks replaceability semantics; actual OMS integration still needs the approved baseline and environment. Exercise interchangeable Reader adapters and replaceable sink implementations using the documented core contracts; SDK-specific types do not cross the core boundary.",
       "val": "VAL-005",
       "vtc": "TC-023",
       "uc": [
@@ -389,10 +709,17 @@
         "REQ-C-002",
         "REQ-S-002",
         "REQ-I-002",
-        "REQ-I-003"
+        "REQ-I-003",
+        "REQ-D-003",
+        "REQ-C-003",
+        "REQ-I-004",
+        "REQ-I-005"
       ],
       "text": "As a mission integrator, I need a documented sensor data and status interface so that I can replace a sensor or mission consumer without redesigning their connection.",
-      "origin": "User-supplied wording; acceptance and allocation proposed"
+      "origin": "User-supplied wording; acceptance and allocation proposed",
+      "lifecycle_status": "Open",
+      "validation_status": "Planned",
+      "validation_check_status": "Planned"
     },
     {
       "id": "US-006",
@@ -400,7 +727,7 @@
       "role": "test analyst",
       "goal": "record and replay temperature observations and degraded acquisition behavior",
       "value": "reproduce and diagnose an observed problem without repeating the physical event",
-      "accept": "Using an agreed retained session, the analyst locates the injected overload/disconnect condition and reproduces the relevant record history; usefulness is assessed by a human, not just file equality.",
+      "accept": "Using an agreed retained session, the analyst locates the injected overload/disconnect condition and reproduces the relevant record history; usefulness is assessed by a human, not just file equality. Retained provenance and continuity information remain unchanged through replay; historical time is not presented as current Live age.",
       "val": "VAL-006",
       "vtc": "TC-024",
       "uc": [
@@ -412,11 +739,69 @@
         "REQ-F-007",
         "REQ-D-002",
         "REQ-F-008",
-        "REQ-F-009"
+        "REQ-F-009",
+        "REQ-D-003",
+        "REQ-I-004",
+        "REQ-I-005"
       ],
       "text": "As a test analyst, I want to record and replay temperature observations and degraded acquisition behavior so that I can reproduce and diagnose an observed problem without repeating the physical event.",
-      "origin": "Retained candidate; no conflict with the supplied stories"
+      "origin": "Retained candidate; no conflict with the supplied stories",
+      "lifecycle_status": "Open",
+      "validation_status": "Planned",
+      "validation_check_status": "Planned"
+    },
+    {
+      "id": "US-009",
+      "need": "SN-006",
+      "role": "operator or maintainer",
+      "text": "As an operator or maintainer, I need acquisition to stop in a controlled manner after my stop request or a fault requiring shutdown so that I can leave the subsystem in its defined safe stopped state and recover deliberately.",
+      "goal": "stop acquisition after a request or shutdown fault and recover deliberately",
+      "value": "leave the subsystem in its defined safe stopped state without an unintended restart",
+      "origin": "New user-requested stop/fault story; safe-state details TBD",
+      "accept": "Starting from Running or Faulted, request stop or inject a shutdown-requiring fault. The stakeholder can distinguish Stopping, Stopped and stop failure; Stopped is shown only when the agreed stop procedure has succeeded. Buffered-data disposition, hardware safe state, cancellation limit and restart authorization are TBD. Recovery does not occur merely because the fault disappears.",
+      "val": "VAL-009",
+      "vtc": "TC-034",
+      "req": [
+        "REQ-F-009",
+        "REQ-F-010",
+        "REQ-F-011"
+      ],
+      "uc": [
+        "UC-004",
+        "UC-005",
+        "UC-006"
+      ],
+      "lifecycle_status": "Open",
+      "validation_status": "Planned",
+      "validation_check_status": "Planned"
+    },
+    {
+      "id": "US-010",
+      "need": "SN-007",
+      "role": "maintainer",
+      "text": "As a maintainer, I need a visible FTDI SDK read-error or sink-failure indication so that I can diagnose the failure and restart acquisition safely.",
+      "goal": "distinguish a source read error from a sink failure and diagnose acquisition",
+      "value": "diagnose the failure and restart acquisition safely",
+      "origin": "New user-requested maintainer diagnosis story",
+      "accept": "Inject a live-adapter SDK read error and a replaceable-sink failure separately. The maintainer identifies the failing boundary and available diagnostic context, distinguishes failure from no sample yet, end of input and cancellation, and follows the agreed stop/requalification procedure before restart. Actual display and diagnostic codes are TBD.",
+      "val": "VAL-010",
+      "vtc": "TC-035",
+      "req": [
+        "REQ-F-009",
+        "REQ-F-011",
+        "REQ-I-004",
+        "REQ-I-005"
+      ],
+      "uc": [
+        "UC-004",
+        "UC-005",
+        "UC-006"
+      ],
+      "lifecycle_status": "Open",
+      "validation_status": "Planned",
+      "validation_check_status": "Planned"
     }
   ],
-  "story_revision_note": "US-004 and US-005 retain their concept IDs with user-supplied wording; superseded candidate wording removed from active register. US-007/US-008 added. US-006 retained as nonconflicting. No IDs reused."
+  "story_revision_note": "2026-11-24: US-004 enhanced for field quality; US-009 stop/recovery and US-010 maintainer diagnosis added. Stable prior IDs retained; no duplicate quality story.",
+  "status_decision": "2026-11-24: all requirements/stories Open; checks Planned except human-confirmed VER-020/TC-020 and VER-021/TC-021 Blocked; nothing executed."
 }

@@ -75,6 +75,9 @@ external/program approval authorities remain TBD. No numerical limit is approved
 \phantomsection\label{Decision:TD-08}TD-08 --- Access policy & Approve identities/roles and mechanism protecting calibration/configuration writes, recording access and test fixtures.\\
 \phantomsection\label{Decision:TD-09}TD-09 --- OMS authority and mapping & Select baseline revision, element class/tier, mission consumer/platform owner, CAL/API/UCI versions, message/type mapping, template and complete applicable VCRM/checklist; resolve current OMS/AMS GRA program guidance.\\
 \phantomsection\label{Decision:TD-10}TD-10 --- Human acceptance and contributions & Assign initial AI director and independent peer reviewer; record review of at least three requirements, coverage, findings/corrections and acceptance. Actual contributions and approvals are not inferred.\\
+\phantomsection\label{Decision:TD-11}TD-11 --- Record and continuity schema & Define raw-byte/frame format, decoded-tag provenance and extraction, ADC-code extraction, continuity classes and evidence, unknown/not-applicable fields, sequence/reset/rollover and replay treatment. Status: Open.\\
+\phantomsection\label{Decision:TD-12}TD-12 --- Controlled stop and diagnostic policy & Define hardware/process safe stopped state, shutdown fault classes, read cancellation, drain/discard and in-flight policy, time bounds, sink/resource closure, failure escalation, visible diagnostic context, latching/clear and restart authorization. Status: Open.\\
+\phantomsection\label{Decision:TD-13}TD-13 --- Core adapter contracts & Define Reader typed outcomes and mode-specific end/cancellation semantics, immutable record ownership, sink success/failure/partial-write/retry and durability semantics, neutral core types and three-platform build/adapter matrix. Status: Open.\\
 \bottomrule\end{tabularx}
 
 \section{Team Review and Contribution Log}
@@ -91,7 +94,7 @@ this list is a review agenda, not a completed review.\par\endgroup
 \paragraph{Embedded profile disposition.}
 Embedded Systems remains Applicable: physical temperature sensing, dedicated
 ADC/FT245R hardware, host driver/library interaction, conversion/capture timing
-and bounded resources affect behavior. The twelve candidates address a small
+and bounded resources affect behavior. The current nineteen candidates address an expanded
 assignment slice. Power/thermal, environmental, manufacturing, field update,
 component-lifecycle and detailed safety/security concerns remain open assessment
 items; none is silently marked Not Applicable. Complete profile tailoring
@@ -158,22 +161,77 @@ diagrams, build scripts and retained assets use the confirmed prefix.
 Externally maintained Cornell and IEEE class/style files retain their original
 names to preserve their interfaces. They do not define another project namespace.
 
-\section{User-Supplied Story Update}
+\section{Earlier User-Supplied Story Update}
 \label{Section:SuppliedStoryUpdate}
-The requester supplied four authoritative story wordings: mission operator,
+On November 23, 2026 the requester supplied four story wordings: mission operator,
 acquisition developer, field engineer and mission integrator. The operator and
 integrator wording supersedes the earlier candidates for the same concepts;
 their IDs remain \UserStoryRef{US-004} and \UserStoryRef{US-005}. The new stories
 are \UserStoryRef{US-007} and \UserStoryRef{US-008}. The nonconflicting analyst
-story \UserStoryRef{US-006} remains. Five active project stories result.
+story \UserStoryRef{US-006} remains. That earlier revision contained five active stories; the current expansion below supersedes its counts.
 
-The requirement count remains twelve. \RequirementRef{REQ-F-004} now explicitly
+That earlier requirement count was twelve. \RequirementRef{REQ-F-004} now explicitly
 addresses acquisition progressing during downstream work under W.
 \RequirementRef{REQ-C-002} now explicitly names macOS, Windows and Linux;
-TD-07 concerns their versions/configurations rather than choosing fewer families.
+\hyperref[Decision:TD-07]{TD-07} concerns their versions/configurations rather than choosing fewer families.
 Age, availability and compatible replacement acceptance are clarified without
 inventing numerical bounds, physical timestamps, detailed architecture or results.
 Joint owners remain Melanie Harju and James Meyer. One agent performs the
 dependent register edits and self-review; no delegation or independent review
 is claimed. Drafting is estimated at 4,000--8,000 tokens and build/review at
 2,000--5,000 tokens, roughly 15--30 minutes subject to layout corrections.
+
+\section{Planned Work and Confirmed OMS Blockers}
+\label{Section:ConfirmedOMSBlockers}
+\index{status!Planned}\index{status!Blocked}
+On November 24, 2026 the requester confirmed that all work remains planned.
+Requirements and stories are Open, without implementation versions. Checks
+are Planned (specified but not executed), except the following human-confirmed
+Blocked checks. Blocked describes an execution prerequisite, not a failed result.
+No other check is assigned Blocked without a human decision.
+
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Human-Confirmed OMS Execution Blockers\label{Table:ConfirmedOMSBlockers}}\\
+\toprule Checks & Unblock decisions and inputs\\\midrule
+\VerificationRef{VER-020}; \TestCaseRef{TC-020} & Resolve \hyperref[Decision:TD-09]{TD-09}: approve the governing baseline and applicability/class/tier, select the CAL binding and implementation, identify the OMS platform/consumer, and supply a configured integration environment and message case.\\
+\VerificationRef{VER-021}; \TestCaseRef{TC-021} & Resolve \hyperref[Decision:TD-09]{TD-09}: approve baseline/applicability, Service Contract template and schema revisions, temperature/status/time mappings, and the complete applicable checklist; supply the proposed contract for inspection.\\
+\bottomrule\end{tabularx}
+Joint decision owners remain Melanie Harju and James Meyer; external program
+authorities remain TBD. These requirements remain Candidate/Open while their
+associated checks are Blocked. All numerical limits and unapproved values
+remain TBD. The prior inherited two-second example is replaced by [TBD] in
+both its quality requirement and corresponding planned check.
+
+\section{Acquisition Contract and Fault-Handling Expansion}
+\label{Section:AcquisitionExpansion}
+The November 24, 2026 request enhances \UserStoryRef{US-004} for trustworthy field quality
+and adds \UserStoryRef{US-009} for controlled stop/recovery and \UserStoryRef{US-010} for maintenance
+diagnosis. The active set is seven stories, three use cases and nineteen
+requirements. Existing status/latency/recovery candidates are enhanced; new
+provenance, SDK-neutral compilation, delivered-age, sink and Reader contracts
+receive distinct IDs. \UseCaseRef{UC-006} includes Running/Faulted preconditions and
+requested/fault-triggered stopping, with restart as an authorized branch.
+
+The nineteen-item candidate set extends the earlier twelve-item course slice.
+Whether the submission must retain a twelve-item subset remains a human
+course-scope decision; requested coverage is not silently discarded. Tag
+meaning, continuity, timing reference and thresholds, shutdown actions and
+adapter details remain owned TBDs. Numeric limits are not invented. Only
+\VerificationRef{VER-020}/\TestCaseRef{TC-020} and \VerificationRef{VER-021}/\TestCaseRef{TC-021} remain Blocked as already confirmed; new
+checks are Planned. All requirements/stories are Open.
+
+One agent uses AIS-05/06/07/09/13/14 under Appendix D; no delegation is needed
+for the coupled registers. Estimated drafting/review effort is 10,000--18,000
+tokens and build/layout review 3,000--6,000 tokens, depending on table layout.
+Architecture implementation views and product execution evidence are deferred.
+Human peer review, acceptance and full OMS conformance remain unresolved.
+
+\paragraph{Questions awaiting human input.}
+Status: Open. Confirm whether the decoded tag is separate metadata, packed
+bits or an undefined schema; no spare ADC bits are assumed. Confirm buffered
+sample drain/discard policy and the physical/process safe stopped state.
+Confirm whether host observation means read completion; until confirmed the
+exact event remains TBD. Delivery success means positive acceptance at the
+selected local sink boundary, with durability and downstream processing
+guarantees still TBD. These placeholders do not block drafting or imply
+approval of executable acceptance criteria.

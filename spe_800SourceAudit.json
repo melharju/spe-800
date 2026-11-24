@@ -1,43 +1,83 @@
 {
-  "date": "2026-11-23",
-  "owners": [
-    "Melanie Harju",
-    "James Meyer"
+  "date": "2026-11-24",
+  "version": "0.1.01",
+  "project_stories": 7,
+  "project_requirements": 19,
+  "project_use_cases": 3,
+  "enhanced_story": "US-004",
+  "new_stories": [
+    "US-009",
+    "US-010"
   ],
-  "active_project_stories": 5,
-  "user_supplied_wordings_matched_exactly": 4,
-  "revised_existing_story_ids": [
-    "US-004",
-    "US-005"
+  "new_requirements": [
+    "REQ-F-010",
+    "REQ-F-011",
+    "REQ-D-003",
+    "REQ-C-003",
+    "REQ-Q-003",
+    "REQ-I-004",
+    "REQ-I-005"
   ],
-  "new_story_ids": [
-    "US-007",
-    "US-008"
+  "all_requirement_story_statuses": "Open",
+  "project_verification_planned": 17,
+  "project_verification_blocked": [
+    "VER-020",
+    "VER-021"
   ],
-  "nonconflicting_candidate_retained": "US-006",
-  "candidate_requirements": 12,
-  "planned_use_cases": 3,
-  "planned_verification_entries": 12,
-  "planned_validation_entries": 5,
-  "planned_checks": 17,
-  "reciprocal_mappings": "PASS",
-  "all_ids_unique": "PASS",
-  "pdf_pages": 189,
-  "internal_pdf_links": 1849,
-  "invalid_pdf_targets": 0,
-  "diagram_to_table_targets": {
-    "UC-004": "section*.191",
-    "UC-005": "section*.194",
-    "UC-006": "section*.197"
-  },
+  "project_validation_planned": 7,
+  "project_checks_planned": 24,
+  "project_checks_blocked": [
+    "TC-020",
+    "TC-021"
+  ],
+  "reciprocal_mappings_checked": true,
+  "ids_unique": true,
+  "product_results": "No execution or completion claimed",
+  "pdf_pages": 222,
+  "internal_links": 2474,
+  "invalid_named_destinations": 0,
   "latex_warnings": 0,
   "main_bibtex_errors": 0,
-  "cited_sources_resolved": 20,
-  "tool_diagnostic_note": "Tectonic reports nonfatal attempts to process chapter aux files without their own bibliography declarations; main bibliography validated separately.",
-  "index_stable": true,
-  "protected_architecture_implementation_test_evidence_release_sources": "Unchanged",
-  "review": "AI self-review and changed-page visual review; human review/acceptance pending",
-  "oms_status": "Unchanged: selected conformance baseline/mapping and full evidence pending",
-  "source_revision_sha256": "ca730ea103367233b56339eee204409b4825da78214ef8594aae120237181779",
-  "pdf_sha256": "f44f7601c7587e2238fa0152e5083f7b5ea9446687ff69615a76a25eb6747c73"
+  "diagram_page": 74,
+  "use_case_pages": {
+    "UC-004": 75,
+    "UC-005": 76,
+    "UC-006": 77
+  },
+  "review_pages": {
+    "US-004": 34,
+    "US-009": 39,
+    "US-010": 40,
+    "REQ-F-010": 55,
+    "REQ-F-011": 56,
+    "REQ-D-003": 57,
+    "REQ-C-003": 58,
+    "REQ-Q-003": 59,
+    "REQ-I-004": 60,
+    "REQ-I-005": 61,
+    "REQ-F-006": 45,
+    "REQ-Q-002": 52,
+    "TC-027": 104,
+    "TC-028": 105,
+    "TC-029": 106,
+    "TC-030": 107,
+    "TC-031": 108,
+    "TC-032": 109,
+    "TC-033": 110,
+    "VAL-009": 148,
+    "VAL-010": 149
+  },
+  "pdf_sha256": "8a05a9d560bc3db8068e1a9a05d26d595bae231de70e20603775c70dd03f5592",
+  "human_decisions": [
+    "tag encoding and ADC extraction",
+    "continuity classification and evidence",
+    "hardware/process safe stop state and drain/discard policy",
+    "clock reference and uncertainty",
+    "S/L/W and resource bounds",
+    "SDK-neutral toolchain and adapters",
+    "sink acceptance/retry/durability guarantees",
+    "actual stakeholders and approval roles",
+    "OMS baseline/mapping and integration environment",
+    "course submission subset if twelve-item cap remains applicable"
+  ]
 }

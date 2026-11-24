@@ -2,10 +2,11 @@
 \ChapterLabel{Traceability}
 
 \begin{dsnNote}[Project candidates and retained examples]
-The temperature-sensor assignment artifacts below are Candidate / Pending and
-await human acceptance. Later service-request examples retain their original
-IDs for template provenance; they are not this project's implementation or results.
-No passing product evidence or OMS conformance is claimed.
+All work is planned. Requirements and user stories are Open; verification,
+validation and checks are Planned except the two explicitly confirmed OMS
+checks, which are Blocked. No product work is complete or approved.
+Later service-request examples retain their IDs as instructional material,
+with their completion markings reset; they are not project results.
 \end{dsnNote}
 
 \index{traceability}
@@ -20,32 +21,43 @@ Maintain the canonical links from stakeholder need to release evidence.
 Maintain the canonical mapping from stakeholder need or approved constraint through requirement, design decision, implementation, test, verification, validation, and release evidence. Review both missing backward links and missing forward links.
 \section{Temperature Assignment Trace Register}
 \label{Section:TemperatureTrace}
-This is the canonical project mapping. Each requirement has one or more source
-stories, mapped use cases, a planned check and verification entry. Each story
-has its need and planned stakeholder validation. Requirements/evidence remain
-Candidate / Pending; no realized architecture or implementation version is claimed.
-\small\begin{tabularx}{\linewidth}{L{2.3cm}L{2.4cm}Y}\caption{Temperature Requirements Trace\label{Table:TemperatureTrace}}\\\toprule Requirement & Sources / needs & Use cases and planned evidence\\\midrule\endfirsthead\toprule Requirement & Sources / needs & Use cases and planned evidence\\\midrule\endhead\bottomrule\endlastfoot
+Requirements and stories are Open. Checks and validation are Planned except
+VER-020/TC-020 and VER-021/TC-021, which remain human-confirmed Blocked.
+No implementation version or executed result is claimed.
+\small\begin{tabularx}{\linewidth}{L{2.3cm}L{2.4cm}Y}
+\caption{Temperature Requirements Trace\label{Table:TemperatureTrace}}\\
+\toprule Requirement & Sources / needs & Use cases and planned evidence\\\midrule
+\endfirsthead\toprule Requirement & Sources / needs & Use cases and planned evidence\\\midrule\endhead\bottomrule\endlastfoot
 \RequirementRef{REQ-F-004} & \UserStoryRef{US-004}, \UserStoryRef{US-007}; \hyperref[Need:SN-001]{SN-001}, \hyperref[Need:SN-004]{SN-004} & \UseCaseRef{UC-004}, \UseCaseRef{UC-006}; \TestCaseRef{TC-010}; \VerificationRef{VER-010}; \ValidationRef{VAL-004}, \ValidationRef{VAL-007}\\
 \RequirementRef{REQ-F-005} & \UserStoryRef{US-004}; \hyperref[Need:SN-001]{SN-001} & \UseCaseRef{UC-004}; \TestCaseRef{TC-011}; \VerificationRef{VER-011}; \ValidationRef{VAL-004}\\
 \RequirementRef{REQ-F-006} & \UserStoryRef{US-004}; \hyperref[Need:SN-001]{SN-001} & \UseCaseRef{UC-004}, \UseCaseRef{UC-006}; \TestCaseRef{TC-012}; \VerificationRef{VER-012}; \ValidationRef{VAL-004}\\
 \RequirementRef{REQ-F-007} & \UserStoryRef{US-006}, \UserStoryRef{US-007}; \hyperref[Need:SN-003]{SN-003}, \hyperref[Need:SN-004]{SN-004} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}; \TestCaseRef{TC-013}; \VerificationRef{VER-013}; \ValidationRef{VAL-006}, \ValidationRef{VAL-007}\\
 \RequirementRef{REQ-D-002} & \UserStoryRef{US-006}; \hyperref[Need:SN-003]{SN-003} & \UseCaseRef{UC-005}; \TestCaseRef{TC-014}; \VerificationRef{VER-014}; \ValidationRef{VAL-006}\\
 \RequirementRef{REQ-F-008} & \UserStoryRef{US-006}; \hyperref[Need:SN-003]{SN-003} & \UseCaseRef{UC-005}; \TestCaseRef{TC-015}; \VerificationRef{VER-015}; \ValidationRef{VAL-006}\\
-\RequirementRef{REQ-F-009} & \UserStoryRef{US-006}; \hyperref[Need:SN-003]{SN-003} & \UseCaseRef{UC-006}; \TestCaseRef{TC-016}; \VerificationRef{VER-016}; \ValidationRef{VAL-006}\\
+\RequirementRef{REQ-F-009} & \UserStoryRef{US-006}, \UserStoryRef{US-009}, \UserStoryRef{US-010}; \hyperref[Need:SN-003]{SN-003}, \hyperref[Need:SN-006]{SN-006}, \hyperref[Need:SN-007]{SN-007} & \UseCaseRef{UC-006}; \TestCaseRef{TC-016}; \VerificationRef{VER-016}; \ValidationRef{VAL-006}, \ValidationRef{VAL-009}, \ValidationRef{VAL-010}\\
 \RequirementRef{REQ-C-002} & \UserStoryRef{US-008}, \UserStoryRef{US-005}; \hyperref[Need:SN-005]{SN-005}, \hyperref[Need:SN-002]{SN-002} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}; \TestCaseRef{TC-017}; \VerificationRef{VER-017}; \ValidationRef{VAL-008}, \ValidationRef{VAL-005}\\
 \RequirementRef{REQ-S-002} & \UserStoryRef{US-005}; \hyperref[Need:SN-002]{SN-002} & \UseCaseRef{UC-004}, \UseCaseRef{UC-006}; \TestCaseRef{TC-018}; \VerificationRef{VER-018}; \ValidationRef{VAL-005}\\
 \RequirementRef{REQ-Q-002} & \UserStoryRef{US-004}, \UserStoryRef{US-007}; \hyperref[Need:SN-001]{SN-001}, \hyperref[Need:SN-004]{SN-004} & \UseCaseRef{UC-004}; \TestCaseRef{TC-019}; \VerificationRef{VER-019}; \ValidationRef{VAL-004}, \ValidationRef{VAL-007}\\
 \RequirementRef{REQ-I-002} & \UserStoryRef{US-005}; \hyperref[Need:SN-002]{SN-002} & \UseCaseRef{UC-004}, \UseCaseRef{UC-006}; \TestCaseRef{TC-020}; \VerificationRef{VER-020}; \ValidationRef{VAL-005}\\
 \RequirementRef{REQ-I-003} & \UserStoryRef{US-005}; \hyperref[Need:SN-002]{SN-002} & \UseCaseRef{UC-004}, \UseCaseRef{UC-006}; \TestCaseRef{TC-021}; \VerificationRef{VER-021}; \ValidationRef{VAL-005}\\
+\RequirementRef{REQ-F-010} & \UserStoryRef{US-009}; \hyperref[Need:SN-006]{SN-006} & \UseCaseRef{UC-006}; \TestCaseRef{TC-027}; \VerificationRef{VER-022}; \ValidationRef{VAL-009}\\
+\RequirementRef{REQ-F-011} & \UserStoryRef{US-010}, \UserStoryRef{US-009}; \hyperref[Need:SN-007]{SN-007}, \hyperref[Need:SN-006]{SN-006} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}; \TestCaseRef{TC-028}; \VerificationRef{VER-023}; \ValidationRef{VAL-010}, \ValidationRef{VAL-009}\\
+\RequirementRef{REQ-D-003} & \UserStoryRef{US-004}, \UserStoryRef{US-005}, \UserStoryRef{US-006}; \hyperref[Need:SN-001]{SN-001}, \hyperref[Need:SN-002]{SN-002}, \hyperref[Need:SN-003]{SN-003} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}; \TestCaseRef{TC-029}; \VerificationRef{VER-024}; \ValidationRef{VAL-004}, \ValidationRef{VAL-005}, \ValidationRef{VAL-006}\\
+\RequirementRef{REQ-C-003} & \UserStoryRef{US-008}, \UserStoryRef{US-005}, \UserStoryRef{US-007}; \hyperref[Need:SN-005]{SN-005}, \hyperref[Need:SN-002]{SN-002}, \hyperref[Need:SN-004]{SN-004} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}; \TestCaseRef{TC-030}; \VerificationRef{VER-025}; \ValidationRef{VAL-008}, \ValidationRef{VAL-005}, \ValidationRef{VAL-007}\\
+\RequirementRef{REQ-Q-003} & \UserStoryRef{US-004}; \hyperref[Need:SN-001]{SN-001} & \UseCaseRef{UC-004}, \UseCaseRef{UC-006}; \TestCaseRef{TC-031}; \VerificationRef{VER-026}; \ValidationRef{VAL-004}\\
+\RequirementRef{REQ-I-004} & \UserStoryRef{US-005}, \UserStoryRef{US-006}, \UserStoryRef{US-007}, \UserStoryRef{US-010}; \hyperref[Need:SN-002]{SN-002}, \hyperref[Need:SN-003]{SN-003}, \hyperref[Need:SN-004]{SN-004}, \hyperref[Need:SN-007]{SN-007} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}; \TestCaseRef{TC-032}; \VerificationRef{VER-027}; \ValidationRef{VAL-005}, \ValidationRef{VAL-006}, \ValidationRef{VAL-007}, \ValidationRef{VAL-010}\\
+\RequirementRef{REQ-I-005} & \UserStoryRef{US-005}, \UserStoryRef{US-006}, \UserStoryRef{US-007}, \UserStoryRef{US-010}; \hyperref[Need:SN-002]{SN-002}, \hyperref[Need:SN-003]{SN-003}, \hyperref[Need:SN-004]{SN-004}, \hyperref[Need:SN-007]{SN-007} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}; \TestCaseRef{TC-033}; \VerificationRef{VER-028}; \ValidationRef{VAL-005}, \ValidationRef{VAL-006}, \ValidationRef{VAL-007}, \ValidationRef{VAL-010}\\
 \end{tabularx}\normalsize
 \begin{tabularx}{\linewidth}{L{3.0cm}Y}
 \caption{Story Validation Coverage\label{Table:TemperatureStoryCoverage}}\\
 \toprule
-\UserStoryRef{US-004} & \hyperref[Need:SN-001]{SN-001}; \ValidationRef{VAL-004}; \TestCaseRef{TC-022}; \RequirementRef{REQ-F-004}, \RequirementRef{REQ-F-005}, \RequirementRef{REQ-F-006}, \RequirementRef{REQ-Q-002}\\
-\UserStoryRef{US-007} & \hyperref[Need:SN-004]{SN-004}; \ValidationRef{VAL-007}; \TestCaseRef{TC-025}; \RequirementRef{REQ-F-004}, \RequirementRef{REQ-F-007}, \RequirementRef{REQ-Q-002}\\
-\UserStoryRef{US-008} & \hyperref[Need:SN-005]{SN-005}; \ValidationRef{VAL-008}; \TestCaseRef{TC-026}; \RequirementRef{REQ-C-002}\\
-\UserStoryRef{US-005} & \hyperref[Need:SN-002]{SN-002}; \ValidationRef{VAL-005}; \TestCaseRef{TC-023}; \RequirementRef{REQ-C-002}, \RequirementRef{REQ-S-002}, \RequirementRef{REQ-I-002}, \RequirementRef{REQ-I-003}\\
-\UserStoryRef{US-006} & \hyperref[Need:SN-003]{SN-003}; \ValidationRef{VAL-006}; \TestCaseRef{TC-024}; \RequirementRef{REQ-F-007}, \RequirementRef{REQ-D-002}, \RequirementRef{REQ-F-008}, \RequirementRef{REQ-F-009}\\
+\UserStoryRef{US-004} & \hyperref[Need:SN-001]{SN-001}; \ValidationRef{VAL-004}; \TestCaseRef{TC-022}; \RequirementRef{REQ-F-004}, \RequirementRef{REQ-F-005}, \RequirementRef{REQ-F-006}, \RequirementRef{REQ-Q-002}, \RequirementRef{REQ-D-003}, \RequirementRef{REQ-Q-003}\\
+\UserStoryRef{US-007} & \hyperref[Need:SN-004]{SN-004}; \ValidationRef{VAL-007}; \TestCaseRef{TC-025}; \RequirementRef{REQ-F-004}, \RequirementRef{REQ-F-007}, \RequirementRef{REQ-Q-002}, \RequirementRef{REQ-C-003}, \RequirementRef{REQ-I-004}, \RequirementRef{REQ-I-005}\\
+\UserStoryRef{US-008} & \hyperref[Need:SN-005]{SN-005}; \ValidationRef{VAL-008}; \TestCaseRef{TC-026}; \RequirementRef{REQ-C-002}, \RequirementRef{REQ-C-003}\\
+\UserStoryRef{US-005} & \hyperref[Need:SN-002]{SN-002}; \ValidationRef{VAL-005}; \TestCaseRef{TC-023}; \RequirementRef{REQ-C-002}, \RequirementRef{REQ-S-002}, \RequirementRef{REQ-I-002}, \RequirementRef{REQ-I-003}, \RequirementRef{REQ-D-003}, \RequirementRef{REQ-C-003}, \RequirementRef{REQ-I-004}, \RequirementRef{REQ-I-005}\\
+\UserStoryRef{US-006} & \hyperref[Need:SN-003]{SN-003}; \ValidationRef{VAL-006}; \TestCaseRef{TC-024}; \RequirementRef{REQ-F-007}, \RequirementRef{REQ-D-002}, \RequirementRef{REQ-F-008}, \RequirementRef{REQ-F-009}, \RequirementRef{REQ-D-003}, \RequirementRef{REQ-I-004}, \RequirementRef{REQ-I-005}\\
+\UserStoryRef{US-009} & \hyperref[Need:SN-006]{SN-006}; \ValidationRef{VAL-009}; \TestCaseRef{TC-034}; \RequirementRef{REQ-F-009}, \RequirementRef{REQ-F-010}, \RequirementRef{REQ-F-011}\\
+\UserStoryRef{US-010} & \hyperref[Need:SN-007]{SN-007}; \ValidationRef{VAL-010}; \TestCaseRef{TC-035}; \RequirementRef{REQ-F-009}, \RequirementRef{REQ-F-011}, \RequirementRef{REQ-I-004}, \RequirementRef{REQ-I-005}\\
 \bottomrule\end{tabularx}
 
 \section{Retained Template Guidance and Examples}

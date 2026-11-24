@@ -2,10 +2,11 @@
 \ChapterLabel{Verification}
 
 \begin{dsnNote}[Project candidates and retained examples]
-The temperature-sensor assignment artifacts below are Candidate / Pending and
-await human acceptance. Later service-request examples retain their original
-IDs for template provenance; they are not this project's implementation or results.
-No passing product evidence or OMS conformance is claimed.
+All work is planned. Requirements and user stories are Open; verification,
+validation and checks are Planned except the two explicitly confirmed OMS
+checks, which are Blocked. No product work is complete or approved.
+Later service-request examples retain their IDs as instructional material,
+with their completion markings reset; they are not project results.
 \end{dsnNote}
 
 \index{verification}
@@ -22,140 +23,220 @@ Verification answers ``Did we build the system right?''
 
 \section{Planned Temperature Verification Register}
 \label{Section:TemperatureVerification}
-Each candidate requirement has a planned reciprocal entry/check. The check
-specifications retain configuration and observation details. Expected evidence
-is not an observed result; all entries remain Pending.
-\Needspace{0.57\textheight}
+Every requirement has a reciprocal use-case and test mapping. Nineteen
+verification entries are Planned except \VerificationRef{VER-020}/\VerificationRef{VER-021}, which remain Blocked
+by the \hyperref[Section:ConfirmedOMSBlockers]{confirmed OMS prerequisites}.
+Expected evidence and success conditions are plans, not observed results.
+\Needspace{0.61\textheight}
 \begin{tabularx}{\linewidth}{L{3.0cm}Y}
-\caption{VER-010 planned verification\label{Table:PlannedVER010}}\\
+\caption{VER-010 verification plan\label{Table:PlannedVER010}}\\
 \toprule
 Identifier & \VerificationID{VER-010}\\
 Requirement / allocation & \RequirementRef{REQ-F-004}; Acquisition boundary\\
 Method / check & Test; \TestCaseRef{TC-010}\\
-Acceptance and prerequisite & For controlled eligible captures within W, observe one matching contract-complete sample per accepted capture, including when earlier records remain in processing or delivery. Delay the consumer only within the agreed finite-buffer envelope. Invalid/incomplete reads cannot produce Valid temperature. Availability, validity and labelled host-observation age are interpretable from the contract; physical measurement age remains Unknown until its observation basis is established.\\
-Expected evidence & Controlled configuration, input/observation records and acceptance comparison for \TestCaseRef{TC-010}. Actual evidence location is unassigned until execution.\\
-Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPending. Not executed; no waiver or pass.\\
+Acceptance / prerequisites & For controlled eligible captures within W, observe one matching contract-complete sample per accepted capture, including when earlier records remain in processing or delivery. Delay the consumer only within the agreed finite-buffer envelope. Invalid/incomplete reads cannot produce Valid temperature. Availability, validity and labelled host-observation age are interpretable from the contract; physical measurement age remains Unknown until its observation basis is established. Accepted capture means a complete eligible observation admitted at the Reader/core boundary; sink delivery success is a separate outcome. No sample yet, error, end of input or cancellation produces a fabricated sample. Resolve \hyperref[Decision:TD-01]{TD-01}, \hyperref[Decision:TD-02]{TD-02}, \hyperref[Decision:TD-03]{TD-03}, \hyperref[Decision:TD-04]{TD-04}.\\
+Expected evidence & Controlled configuration and input/output records, acceptance comparison and review for \TestCaseRef{TC-010}. Actual evidence location is unassigned until execution.\\
+Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPlanned; not executed.\\
 \bottomrule\end{tabularx}
-\Needspace{0.57\textheight}
+\Needspace{0.61\textheight}
 \begin{tabularx}{\linewidth}{L{3.0cm}Y}
-\caption{VER-011 planned verification\label{Table:PlannedVER011}}\\
+\caption{VER-011 verification plan\label{Table:PlannedVER011}}\\
 \toprule
 Identifier & \VerificationID{VER-011}\\
 Requirement / allocation & \RequirementRef{REQ-F-005}; Temperature qualification\\
 Method / check & Test; \TestCaseRef{TC-011}\\
-Acceptance and prerequisite & Results match approved calibration vectors within the approved numerical tolerance; missing, incompatible or out-of-range calibration produces an Invalid result with no usable temperature. Physical temperature accuracy remains a separate unresolved evidence need.\\
-Expected evidence & Controlled configuration, input/observation records and acceptance comparison for \TestCaseRef{TC-011}. Actual evidence location is unassigned until execution.\\
-Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPending. Not executed; no waiver or pass.\\
+Acceptance / prerequisites & Results match approved calibration vectors within the approved numerical tolerance; missing, incompatible or out-of-range calibration produces an Invalid result with no usable temperature. Physical temperature accuracy remains a separate unresolved evidence need. Resolve \hyperref[Decision:TD-01]{TD-01}.\\
+Expected evidence & Controlled configuration and input/output records, acceptance comparison and review for \TestCaseRef{TC-011}. Actual evidence location is unassigned until execution.\\
+Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPlanned; not executed.\\
 \bottomrule\end{tabularx}
-\Needspace{0.57\textheight}
+\Needspace{0.61\textheight}
 \begin{tabularx}{\linewidth}{L{3.0cm}Y}
-\caption{VER-012 planned verification\label{Table:PlannedVER012}}\\
+\caption{VER-012 verification plan\label{Table:PlannedVER012}}\\
 \toprule
 Identifier & \VerificationID{VER-012}\\
 Requirement / allocation & \RequirementRef{REQ-F-006}; Local status publication\\
 Method / check & Test; \TestCaseRef{TC-012}\\
-Acceptance and prerequisite & With the publication timer paused, Stale is observed at the approved boundary within the approved observation uncertainty. Before the first Valid publication, freshness is Unknown. S and the uncertainty remain TBD.\\
-Expected evidence & Controlled configuration, input/observation records and acceptance comparison for \TestCaseRef{TC-012}. Actual evidence location is unassigned until execution.\\
-Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPending. Not executed; no waiver or pass.\\
+Acceptance / prerequisites & Use controlled Valid, Invalid, unavailable, stale, discontinuous and unknown-age records. The indication matches the selected schema and the associated record identity. Missing observations or unknown timing remain explicit; no numeric value is labelled usable solely because decoding or delivery succeeded. Schema, continuity rules, quality combination semantics and operator decision criteria remain TBD. Resolve \hyperref[Decision:TD-01]{TD-01}, \hyperref[Decision:TD-02]{TD-02}, \hyperref[Decision:TD-03]{TD-03}, \hyperref[Decision:TD-11]{TD-11}.\\
+Expected evidence & Controlled configuration and input/output records, acceptance comparison and review for \TestCaseRef{TC-012}. Actual evidence location is unassigned until execution.\\
+Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPlanned; not executed.\\
 \bottomrule\end{tabularx}
-\Needspace{0.57\textheight}
+\Needspace{0.61\textheight}
 \begin{tabularx}{\linewidth}{L{3.0cm}Y}
-\caption{VER-013 planned verification\label{Table:PlannedVER013}}\\
+\caption{VER-013 verification plan\label{Table:PlannedVER013}}\\
 \toprule
 Identifier & \VerificationID{VER-013}\\
 Requirement / allocation & \RequirementRef{REQ-F-007}; Acquisition buffering boundary\\
 Method / check & Test; \TestCaseRef{TC-013}\\
-Acceptance and prerequisite & Under the approved arrival/burst/service envelope, each overflow disposition matches the chosen policy and its required loss/status accounting. Capacity, policy and counter semantics remain TBD.\\
-Expected evidence & Controlled configuration, input/observation records and acceptance comparison for \TestCaseRef{TC-013}. Actual evidence location is unassigned until execution.\\
-Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPending. Not executed; no waiver or pass.\\
+Acceptance / prerequisites & Under the approved arrival/burst/service envelope, each overflow disposition matches the chosen policy and its required loss/status accounting. Capacity, policy and counter semantics remain TBD. Continuity labels must not imply detection of ADC losses that the capture interface cannot observe; classification rules are \hyperref[Decision:TD-11]{TD-11}. Resolve \hyperref[Decision:TD-04]{TD-04}.\\
+Expected evidence & Controlled configuration and input/output records, acceptance comparison and review for \TestCaseRef{TC-013}. Actual evidence location is unassigned until execution.\\
+Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPlanned; not executed.\\
 \bottomrule\end{tabularx}
-\Needspace{0.57\textheight}
+\Needspace{0.61\textheight}
 \begin{tabularx}{\linewidth}{L{3.0cm}Y}
-\caption{VER-014 planned verification\label{Table:PlannedVER014}}\\
+\caption{VER-014 verification plan\label{Table:PlannedVER014}}\\
 \toprule
 Identifier & \VerificationID{VER-014}\\
 Requirement / allocation & \RequirementRef{REQ-D-002}; Recorder boundary\\
 Method / check & Test; \TestCaseRef{TC-014}\\
-Acceptance and prerequisite & Compare recording-input records with retained session records for exact content, order and identities; recording/storage-failure behavior and format remain TBD.\\
-Expected evidence & Controlled configuration, input/observation records and acceptance comparison for \TestCaseRef{TC-014}. Actual evidence location is unassigned until execution.\\
-Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPending. Not executed; no waiver or pass.\\
+Acceptance / prerequisites & Compare recording-input records with retained session records for exact content, order and identities; recording/storage-failure behavior and format remain TBD. Retained records include the provenance fields required by \RequirementRef{REQ-D-003} without changing their meanings. Resolve \hyperref[Decision:TD-05]{TD-05}.\\
+Expected evidence & Controlled configuration and input/output records, acceptance comparison and review for \TestCaseRef{TC-014}. Actual evidence location is unassigned until execution.\\
+Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPlanned; not executed.\\
 \bottomrule\end{tabularx}
-\Needspace{0.57\textheight}
+\Needspace{0.61\textheight}
 \begin{tabularx}{\linewidth}{L{3.0cm}Y}
-\caption{VER-015 planned verification\label{Table:PlannedVER015}}\\
+\caption{VER-015 verification plan\label{Table:PlannedVER015}}\\
 \toprule
 Identifier & \VerificationID{VER-015}\\
 Requirement / allocation & \RequirementRef{REQ-F-008}; Replay source boundary\\
 Method / check & Test; \TestCaseRef{TC-015}\\
-Acceptance and prerequisite & Compare replayed record bodies with the stored session byte-for-byte or by canonical field comparison; the delivery envelope identifies Replay mode and a new replay-run identity. Live freshness must not be inferred from historical clock values.\\
-Expected evidence & Controlled configuration, input/observation records and acceptance comparison for \TestCaseRef{TC-015}. Actual evidence location is unassigned until execution.\\
-Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPending. Not executed; no waiver or pass.\\
+Acceptance / prerequisites & Compare replayed record bodies with the stored session byte-for-byte or by canonical field comparison; the delivery envelope identifies Replay mode and a new replay-run identity. Live freshness must not be inferred from historical clock values. File replay uses the Reader outcome contract in \RequirementRef{REQ-I-005} and preserves raw byte, decoded tag, ADC code, original host observation time and continuity classification. Resolve \hyperref[Decision:TD-05]{TD-05}.\\
+Expected evidence & Controlled configuration and input/output records, acceptance comparison and review for \TestCaseRef{TC-015}. Actual evidence location is unassigned until execution.\\
+Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPlanned; not executed.\\
 \bottomrule\end{tabularx}
-\Needspace{0.57\textheight}
+\Needspace{0.61\textheight}
 \begin{tabularx}{\linewidth}{L{3.0cm}Y}
-\caption{VER-016 planned verification\label{Table:PlannedVER016}}\\
+\caption{VER-016 verification plan\label{Table:PlannedVER016}}\\
 \toprule
 Identifier & \VerificationID{VER-016}\\
 Requirement / allocation & \RequirementRef{REQ-F-009}; Acquisition recovery boundary\\
 Method / check & Test; \TestCaseRef{TC-016}\\
-Acceptance and prerequisite & No Valid publication occurs between injected fault and completion of the approved reopen/configuration/calibration/capture checks; a failed requalification keeps publication non-Valid.\\
-Expected evidence & Controlled configuration, input/observation records and acceptance comparison for \TestCaseRef{TC-016}. Actual evidence location is unassigned until execution.\\
-Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPending. Not executed; no waiver or pass.\\
+Acceptance / prerequisites & Inject each fault category, perform the agreed stop procedure, and attempt restart with each required authorization/configuration/calibration/source/sink prerequisite independently unsatisfied. No Valid Live publication precedes successful requalification; previous buffered records cannot masquerade as new Live captures. Authorization, fault severity and the restart sequence remain TBD. Resolve \hyperref[Decision:TD-02]{TD-02}, \hyperref[Decision:TD-06]{TD-06}, \hyperref[Decision:TD-12]{TD-12}.\\
+Expected evidence & Controlled configuration and input/output records, acceptance comparison and review for \TestCaseRef{TC-016}. Actual evidence location is unassigned until execution.\\
+Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPlanned; not executed.\\
 \bottomrule\end{tabularx}
-\Needspace{0.57\textheight}
+\Needspace{0.61\textheight}
 \begin{tabularx}{\linewidth}{L{3.0cm}Y}
-\caption{VER-017 planned verification\label{Table:PlannedVER017}}\\
+\caption{VER-017 verification plan\label{Table:PlannedVER017}}\\
 \toprule
 Identifier & \VerificationID{VER-017}\\
 Requirement / allocation & \RequirementRef{REQ-C-002}; Host deployment boundary\\
 Method / check & Demonstration and test; \TestCaseRef{TC-017}\\
-Acceptance and prerequisite & Run the same contract vectors and agreed workflows on an approved configuration for each of macOS, Windows and Linux. All three families are required; exact OS versions, processor architectures, driver/library versions and target computers remain TBD.\\
-Expected evidence & Controlled configuration, input/observation records and acceptance comparison for \TestCaseRef{TC-017}. Actual evidence location is unassigned until execution.\\
-Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPending. Not executed; no waiver or pass.\\
+Acceptance / prerequisites & Run the same contract vectors and agreed workflows on an approved configuration for each of macOS, Windows and Linux. All three families are required; exact OS versions, processor architectures, driver/library versions and target computers remain TBD. Resolve \hyperref[Decision:TD-07]{TD-07}.\\
+Expected evidence & Controlled configuration and input/output records, acceptance comparison and review for \TestCaseRef{TC-017}. Actual evidence location is unassigned until execution.\\
+Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPlanned; not executed.\\
 \bottomrule\end{tabularx}
-\Needspace{0.57\textheight}
+\Needspace{0.61\textheight}
 \begin{tabularx}{\linewidth}{L{3.0cm}Y}
-\caption{VER-018 planned verification\label{Table:PlannedVER018}}\\
+\caption{VER-018 verification plan\label{Table:PlannedVER018}}\\
 \toprule
 Identifier & \VerificationID{VER-018}\\
 Requirement / allocation & \RequirementRef{REQ-S-002}; Configuration update boundary\\
 Method / check & Test and inspection; \TestCaseRef{TC-018}\\
-Acceptance and prerequisite & Authorized/unauthorized identity-role cases yield the approved access matrix outcomes, and rejected operations leave the controlled configuration unchanged. The authorization mechanism and roles remain TBD.\\
-Expected evidence & Controlled configuration, input/observation records and acceptance comparison for \TestCaseRef{TC-018}. Actual evidence location is unassigned until execution.\\
-Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPending. Not executed; no waiver or pass.\\
+Acceptance / prerequisites & Authorized/unauthorized identity-role cases yield the approved access matrix outcomes, and rejected operations leave the controlled configuration unchanged. The authorization mechanism and roles remain TBD. Resolve \hyperref[Decision:TD-08]{TD-08}.\\
+Expected evidence & Controlled configuration and input/output records, acceptance comparison and review for \TestCaseRef{TC-018}. Actual evidence location is unassigned until execution.\\
+Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPlanned; not executed.\\
 \bottomrule\end{tabularx}
-\Needspace{0.57\textheight}
+\Needspace{0.61\textheight}
 \begin{tabularx}{\linewidth}{L{3.0cm}Y}
-\caption{VER-019 planned verification\label{Table:PlannedVER019}}\\
+\caption{VER-019 verification plan\label{Table:PlannedVER019}}\\
 \toprule
 Identifier & \VerificationID{VER-019}\\
 Requirement / allocation & \RequirementRef{REQ-Q-002}; Host capture-to-publication path\\
 Method / check & Analysis and test; \TestCaseRef{TC-019}\\
-Acceptance and prerequisite & For every checked accepted capture in the controlled run, t-publish minus t-read is at most L with the approved clock uncertainty accounted for. L, W, observation resolution and run coverage remain TBD.\\
-Expected evidence & Controlled configuration, input/observation records and acceptance comparison for \TestCaseRef{TC-019}. Actual evidence location is unassigned until execution.\\
-Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPending. Not executed; no waiver or pass.\\
+Acceptance / prerequisites & For each accepted Live record covered by W, compare its host observation time with the positive sink delivery result defined in \RequirementRef{REQ-I-004}. Every covered interval meets L = [TBD], accounting for approved clock uncertainty. Observation-event definition, W, timing resolution and coverage remain \hyperref[Decision:TD-03]{TD-03}/\hyperref[Decision:TD-04]{TD-04}. A sink failure is not successful delivery and must be exposed; OMS/remote consumer completion is outside this local bound. Resolve \hyperref[Decision:TD-03]{TD-03}, \hyperref[Decision:TD-04]{TD-04}.\\
+Expected evidence & Controlled configuration and input/output records, acceptance comparison and review for \TestCaseRef{TC-019}. Actual evidence location is unassigned until execution.\\
+Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPlanned; not executed.\\
 \bottomrule\end{tabularx}
-\Needspace{0.57\textheight}
+\Needspace{0.61\textheight}
 \begin{tabularx}{\linewidth}{L{3.0cm}Y}
-\caption{VER-020 planned verification\label{Table:PlannedVER020}}\\
+\caption{VER-020 verification plan\label{Table:PlannedVER020}}\\
 \toprule
 Identifier & \VerificationID{VER-020}\\
 Requirement / allocation & \RequirementRef{REQ-I-002}; Proposed mission gateway service\\
 Method / check & Inspection and integration test; \TestCaseRef{TC-020}\\
-Acceptance and prerequisite & Inspect the selected element class/tier and CAL contract; then observe publication/subscription in an approved CAL/platform environment. A simulated consumer only checks project semantics, not CAL conformance.\\
-Expected evidence & Controlled configuration, input/observation records and acceptance comparison for \TestCaseRef{TC-020}. Actual evidence location is unassigned until execution.\\
-Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPending. Not executed; no waiver or pass.\\
+Acceptance / prerequisites & Inspect the selected element class/tier and CAL contract; then observe publication/subscription in an approved CAL/platform environment. A simulated consumer only checks project semantics, not CAL conformance. Resolve \hyperref[Decision:TD-09]{TD-09}.\\
+Expected evidence & Controlled configuration and input/output records, acceptance comparison and review for \TestCaseRef{TC-020}. Actual evidence location is unassigned until execution.\\
+Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusBlocked; not executed.\\
+Blocking decision & \hyperref[Section:ConfirmedOMSBlockers]{Human-confirmed OMS unblock prerequisites}; confirmed November 24, 2026.\\
 \bottomrule\end{tabularx}
-\Needspace{0.57\textheight}
+\Needspace{0.61\textheight}
 \begin{tabularx}{\linewidth}{L{3.0cm}Y}
-\caption{VER-021 planned verification\label{Table:PlannedVER021}}\\
+\caption{VER-021 verification plan\label{Table:PlannedVER021}}\\
 \toprule
 Identifier & \VerificationID{VER-021}\\
 Requirement / allocation & \RequirementRef{REQ-I-003}; Proposed mission service contract\\
 Method / check & Inspection; \TestCaseRef{TC-021}\\
-Acceptance and prerequisite & Inspect required template sections, selected revision, element/tier, message mappings and applicable VCRM/checklist evidence. Status/freshness/unit mapping and any UCI extensions need explicit authority; all remain TBD.\\
-Expected evidence & Controlled configuration, input/observation records and acceptance comparison for \TestCaseRef{TC-021}. Actual evidence location is unassigned until execution.\\
-Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPending. Not executed; no waiver or pass.\\
+Acceptance / prerequisites & Inspect required template sections, selected revision, element/tier, message mappings and applicable VCRM/checklist evidence. Status/freshness/unit mapping and any UCI extensions need explicit authority; all remain TBD. Resolve \hyperref[Decision:TD-09]{TD-09}.\\
+Expected evidence & Controlled configuration and input/output records, acceptance comparison and review for \TestCaseRef{TC-021}. Actual evidence location is unassigned until execution.\\
+Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusBlocked; not executed.\\
+Blocking decision & \hyperref[Section:ConfirmedOMSBlockers]{Human-confirmed OMS unblock prerequisites}; confirmed November 24, 2026.\\
+\bottomrule\end{tabularx}
+\Needspace{0.61\textheight}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{VER-022 verification plan\label{Table:PlannedVER022}}\\
+\toprule
+Identifier & \VerificationID{VER-022}\\
+Requirement / allocation & \RequirementRef{REQ-F-010}; Acquisition lifecycle boundary\\
+Method / check & Test and inspection; \TestCaseRef{TC-027}\\
+Acceptance / prerequisites & Exercise actor-requested and fault-triggered stop from Running and Faulted. Verify cancellation of acquisition and the approved disposition of in-flight/buffered records, sink closure and hardware/resource actions. Stopped is reported only after all approved completion conditions; failure to stop is visible. Safe-state definition, drain/discard policy and time bounds remain [TBD]. Resolve \hyperref[Decision:TD-06]{TD-06}, \hyperref[Decision:TD-12]{TD-12}.\\
+Expected evidence & Controlled configuration and input/output records, acceptance comparison and review for \TestCaseRef{TC-027}. Actual evidence location is unassigned until execution.\\
+Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPlanned; not executed.\\
+\bottomrule\end{tabularx}
+\Needspace{0.61\textheight}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{VER-023 verification plan\label{Table:PlannedVER023}}\\
+\toprule
+Identifier & \VerificationID{VER-023}\\
+Requirement / allocation & \RequirementRef{REQ-F-011}; Operator/maintainer diagnostic boundary\\
+Method / check & Test and demonstration; \TestCaseRef{TC-028}\\
+Acceptance / prerequisites & Inject distinguishable SDK read-error and sink-failure fixtures and compare displayed boundary, session/record context where available and available adapter/sink diagnostic detail. No sample yet, end of input and cancellation are not silently relabelled read errors. Visibility location, diagnostic vocabulary, fault severity, latching and clear policy remain TBD. Resolve \hyperref[Decision:TD-02]{TD-02}, \hyperref[Decision:TD-06]{TD-06}, \hyperref[Decision:TD-12]{TD-12}.\\
+Expected evidence & Controlled configuration and input/output records, acceptance comparison and review for \TestCaseRef{TC-028}. Actual evidence location is unassigned until execution.\\
+Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPlanned; not executed.\\
+\bottomrule\end{tabularx}
+\Needspace{0.61\textheight}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{VER-024 verification plan\label{Table:PlannedVER024}}\\
+\toprule
+Identifier & \VerificationID{VER-024}\\
+Requirement / allocation & \RequirementRef{REQ-D-003}; Accepted immutable record contract\\
+Method / check & Test and inspection; \TestCaseRef{TC-029}\\
+Acceptance / prerequisites & Use approved tagged/untagged input vectors and compare raw byte, tag, ADC code, observation time and continuity fields at acceptance, buffer exit, sink input and replay. Encoding, tag provenance, ADC extraction, continuity classifications, unknown/not-applicable representation and clock metadata remain TBD. Do not assume an 8-bit ADC code shares its byte with tag bits. Resolve \hyperref[Decision:TD-02]{TD-02}, \hyperref[Decision:TD-03]{TD-03}, \hyperref[Decision:TD-11]{TD-11}.\\
+Expected evidence & Controlled configuration and input/output records, acceptance comparison and review for \TestCaseRef{TC-029}. Actual evidence location is unassigned until execution.\\
+Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPlanned; not executed.\\
+\bottomrule\end{tabularx}
+\Needspace{0.61\textheight}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{VER-025 verification plan\label{Table:PlannedVER025}}\\
+\toprule
+Identifier & \VerificationID{VER-025}\\
+Requirement / allocation & \RequirementRef{REQ-C-003}; Reader-buffer-Writer core boundary\\
+Method / check & Inspection and build test; \TestCaseRef{TC-030}\\
+Acceptance / prerequisites & Build the same core sources and contract tests on each approved OS/toolchain configuration without linking or including an FTDI SDK in the core target. Inspect public core types for SDK leakage; substitute fixture adapters. Exact language, build tools, versions, ABI and adapter packaging remain TBD. A successful core build does not prove hardware-driver compatibility. Resolve \hyperref[Decision:TD-07]{TD-07}, \hyperref[Decision:TD-13]{TD-13}.\\
+Expected evidence & Controlled configuration and input/output records, acceptance comparison and review for \TestCaseRef{TC-030}. Actual evidence location is unassigned until execution.\\
+Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPlanned; not executed.\\
+\bottomrule\end{tabularx}
+\Needspace{0.61\textheight}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{VER-026 verification plan\label{Table:PlannedVER026}}\\
+\toprule
+Identifier & \VerificationID{VER-026}\\
+Requirement / allocation & \RequirementRef{REQ-Q-003}; Delivered value age/quality boundary\\
+Method / check & Analysis and test; \TestCaseRef{TC-031}\\
+Acceptance / prerequisites & Using an approved monotonic observation clock, hold a delivered record and evaluate age before, at and after S = [TBD]. Re-delivery of the same observation cannot reset its age. Missing or incomparable clock context produces Unknown age/freshness rather than a fabricated Fresh result. Reference event, evaluation cadence, uncertainty and W remain TBD. Replay historical time is not Live age. Resolve \hyperref[Decision:TD-03]{TD-03}, \hyperref[Decision:TD-04]{TD-04}.\\
+Expected evidence & Controlled configuration and input/output records, acceptance comparison and review for \TestCaseRef{TC-031}. Actual evidence location is unassigned until execution.\\
+Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPlanned; not executed.\\
+\bottomrule\end{tabularx}
+\Needspace{0.61\textheight}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{VER-027 verification plan\label{Table:PlannedVER027}}\\
+\toprule
+Identifier & \VerificationID{VER-027}\\
+Requirement / allocation & \RequirementRef{REQ-I-004}; Writer-to-sink contract\\
+Method / check & Test and inspection; \TestCaseRef{TC-032}\\
+Acceptance / prerequisites & Substitute two controlled sink implementations, exercise positive acceptance and rejection/failure, and compare immutable record contents before/after the call. Success means the selected sink positively accepts the record under its documented contract; it does not imply remote mission processing. Retry, duplicate suppression, persistence guarantees, cancellation and partial-write semantics remain TBD. Resolve \hyperref[Decision:TD-04]{TD-04}, \hyperref[Decision:TD-05]{TD-05}, \hyperref[Decision:TD-13]{TD-13}.\\
+Expected evidence & Controlled configuration and input/output records, acceptance comparison and review for \TestCaseRef{TC-032}. Actual evidence location is unassigned until execution.\\
+Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPlanned; not executed.\\
+\bottomrule\end{tabularx}
+\Needspace{0.61\textheight}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{VER-028 verification plan\label{Table:PlannedVER028}}\\
+\toprule
+Identifier & \VerificationID{VER-028}\\
+Requirement / allocation & \RequirementRef{REQ-I-005}; Source-adapter-to-Reader contract\\
+Method / check & Test and inspection; \TestCaseRef{TC-033}\\
+Acceptance / prerequisites & Run the same outcome vectors through fixture live and replay adapters. Only Sample supplies an accepted sample payload; each other outcome remains distinct. Define live-mode end-of-input applicability, read/cancellation behavior and SDK-to-core error mapping in \hyperref[Decision:TD-13]{TD-13}; do not assume a particular SDK supports interruption. Resolve \hyperref[Decision:TD-02]{TD-02}, \hyperref[Decision:TD-05]{TD-05}, \hyperref[Decision:TD-12]{TD-12}, \hyperref[Decision:TD-13]{TD-13}.\\
+Expected evidence & Controlled configuration and input/output records, acceptance comparison and review for \TestCaseRef{TC-033}. Actual evidence location is unassigned until execution.\\
+Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPlanned; not executed.\\
 \bottomrule\end{tabularx}
 
 \section{Retained Template Guidance and Examples}
@@ -177,14 +258,14 @@ Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPendin
 \endfoot
 \bottomrule
 \endlastfoot
-\VerificationID{VER-001} & \RequirementRef{REQ-F-001} & Test & Passing \TestCaseRef{TC-001} execution record showing creation of one request with a unique identifier. & \StatusPass\\
-\VerificationID{VER-002} & \RequirementRef{REQ-F-002} & Test & Passing \TestCaseRef{TC-002} execution record showing the current status and most recent update. & \StatusPass\\
-\VerificationID{VER-003} & \RequirementRef{REQ-Q-001} & Analysis and test & Timing analysis and passing \TestCaseRef{TC-003} measurements under the reference workload. & \StatusPass\\
-\VerificationID{VER-004} & \RequirementRef{REQ-F-003} & Inspection and test & Export inspection and passing \TestCaseRef{TC-004} execution record. & \StatusPending\\
-\VerificationID{VER-005} & \RequirementRef{REQ-I-001} & Inspection and test & Schema-validation report and passing \TestCaseRef{TC-005} execution record. & \StatusPending\\
-\VerificationID{VER-006} & \RequirementRef{REQ-S-001} & Analysis and test & Access-control analysis, denial records, and passing \TestCaseRef{TC-006} execution record. & \StatusPass\\
-\VerificationID{VER-007} & \RequirementRef{REQ-D-001} & Inspection and test & Stored-history inspection and passing \TestCaseRef{TC-007} execution record. & \StatusPass\\
-\VerificationID{VER-008} & \RequirementRef{REQ-C-001} & Test & Approved deployment baseline and passing \TestCaseRef{TC-008} compatibility results. & \StatusPass\\
-\VerificationID{VER-009} & \RequirementRef{REQ-B-001} & Test & Timed analyst demonstration and passing \TestCaseRef{TC-009} execution record. & \StatusPending\\
+\VerificationID{VER-001} & \RequirementRef{REQ-F-001} & Test & Passing \TestCaseRef{TC-001} execution record showing creation of one request with a unique identifier. & \StatusPlanned\\
+\VerificationID{VER-002} & \RequirementRef{REQ-F-002} & Test & Passing \TestCaseRef{TC-002} execution record showing the current status and most recent update. & \StatusPlanned\\
+\VerificationID{VER-003} & \RequirementRef{REQ-Q-001} & Analysis and test & Timing analysis and passing \TestCaseRef{TC-003} measurements under the reference workload. & \StatusPlanned\\
+\VerificationID{VER-004} & \RequirementRef{REQ-F-003} & Inspection and test & Export inspection and passing \TestCaseRef{TC-004} execution record. & \StatusPlanned\\
+\VerificationID{VER-005} & \RequirementRef{REQ-I-001} & Inspection and test & Schema-validation report and passing \TestCaseRef{TC-005} execution record. & \StatusPlanned\\
+\VerificationID{VER-006} & \RequirementRef{REQ-S-001} & Analysis and test & Access-control analysis, denial records, and passing \TestCaseRef{TC-006} execution record. & \StatusPlanned\\
+\VerificationID{VER-007} & \RequirementRef{REQ-D-001} & Inspection and test & Stored-history inspection and passing \TestCaseRef{TC-007} execution record. & \StatusPlanned\\
+\VerificationID{VER-008} & \RequirementRef{REQ-C-001} & Test & Approved deployment baseline and passing \TestCaseRef{TC-008} compatibility results. & \StatusPlanned\\
+\VerificationID{VER-009} & \RequirementRef{REQ-B-001} & Test & Timed analyst demonstration and passing \TestCaseRef{TC-009} execution record. & \StatusPlanned\\
 \end{tabularx}
 \normalsize
