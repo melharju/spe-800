@@ -24,49 +24,60 @@ The supplied project name is \texttt{spe\_800\_project}. The confirmed file
 namespace is \texttt{spe\_800}. This draft preserves the complete lifecycle
 structure of template version 2.33; that number identifies the source template,
 not an approved product release. The project document version remains TBD.
-The document owner and organization remain TBD. See
+The document owners are Melanie Harju and James Meyer; the organization remains TBD. See
 \hyperref[Section:InitializationGaps]{the reviewed gap register} and
 \hyperref[Table:ProjectDomainProfiles]{the profile decision}.
 
-\paragraph{Evidence boundary.}
-The course syllabus describes analog acquisition, digital timing, a transmit/receive
-channel, and possible multi-sensor extensions \cite{SPE800Syllabus}.
-These are candidate scenarios, not an approved project selection. The Week 1
-material proposes a sensor-interface baseline and explicitly treats example
-hardware as instructional \cite{SPE800WeekOne}. The project mission, intended users,
-capability baseline, included functions, exclusions, operating environment, and
-release boundary remain TBD. No sample rate or platform is adopted by this draft.
+\paragraph{Current revision and evidence.}
+The joint document/project owners are Melanie Harju and James Meyer. The
+current assignment focus is the analog temperature-sensor scenario supplied
+on November 23, 2026. The initial course also covers a counter and an
+FTDI-to-FTDI channel; those remain background, not additional requirements in
+this small Section 2.9 package. The manual calls for connected candidate
+artifacts in the full template \cite[Section 2.9, printed pp. 23--26]{SPE800Student144}.
+The AI interaction and human-review boundary are recorded in
+\hyperref[Section:TemperatureInteraction]{the prompt log}.
 
-\section{Purpose}
-This document is the authoritative engineering specification for
-\ProjectName. It records why the system is needed, what it shall do, how it is
-structured, how it will be tested, and what evidence is required before
-release. It is readable by people and structured for use by engineering and
-\gls{ai}-assisted development tools.
+\section{Mission Need and Purpose}
+The mission operator needs to decide whether a reported temperature is
+usable or requires a repeat measurement. The mission integrator needs a documented connection that supports replacing
+a compatible sensor or consumer. The acquisition developer needs continued
+capture during processing/delivery; the field engineer needs macOS, Windows
+and Linux support. A test
+analyst needs retained observations to reproduce degraded behavior. This
+document proposes the small traceable requirements and evidence plan supporting
+those needs; it does not implement the system.
 
-\begin{dsnNote}[Central lesson]
-A vague request produces unpredictable software. A precise, traceable
-specification allows engineers to generate, review, test, and, when necessary,
-regenerate a conforming implementation.
-\end{dsnNote}
+\section{Assignment Scope and Exclusions}
+\label{Section:TemperatureScope}
+The assumed physical path is an analog temperature sensor feeding ADC0804,
+with FT245R providing host access to its 8-bit result. The sensor model, actual
+board/wiring, conversion control and calibration remain TBD. FT245R is the
+vendor designation used by the supplied guides; earlier FTDI245R/FT24R wording
+maps to this scenario pending board identification. Bit-bang modes are supported
+by the supplied FTDI note, but FT232R-only CBUS features are not assumed for
+FT245R \cite[Sections 1--3]{SPE800FTBitBang}.
 
-\section{Scope}
-Define the system boundary, included capabilities, exclusions, operating
-environment, major constraints, and the release covered by this document.
+This revision includes needs/stories, a small use-case model, twelve candidate
+requirements, local/mission contract proposals, tests/check specifications,
+planned verification and validation, traceability, and owned open decisions.
+It supersedes the earlier deferral only for these Section 2.9 artifacts.
+Detailed architecture design, application implementation, execution evidence,
+certification and full mission-system integration are outside this revision.
+Retained service-request examples remain instructional and use their old IDs.
 
-\textit{Generic example: \ProjectName\ enables [primary user] to [achieve
-outcome]. This release includes [included capabilities] and excludes
-[out-of-scope capabilities]. It operates in [target environment] and depends
-on [external systems or services].}
+Open Mission Systems (OMS) is required as an assignment objective by the requester. Public OMS 2.5
+Rev M is a researched candidate baseline, not a human-selected program baseline.
+The CAL/service-contract candidates are conditionally traced to its clauses;
+the full standard applicability/checklist and mapping remain pending.
+See \hyperref[Section:OMSResearch]{the applicability recommendation}.
 
-\section{Audience}
-Identify the people who create, approve, implement, test, operate, maintain,
-audit, or use the system. State which sections are most relevant to each role.
-
-\textit{Generic example: The primary audiences are customer representatives,
-systems engineers, architects, developers, testers, operators, maintainers,
-security reviewers, and project approvers. One person may perform several
-roles on a small project.}
+\section{Audience and Responsibility}
+The operator, integrator and analyst are functional stakeholders. Melanie Harju
+and James Meyer are joint owners and decision contacts; separate implementation
+and review assignments remain TBD. Naming them does not assert that either
+has completed an independent review or accepted the generated package.
+See \hyperref[Section:TemperatureTeam]{the team record}.
 
 \section{Normative Language and Priority}
 Use \textbf{shall} for every binding requirement. Do not use \textbf{should} as
@@ -175,8 +186,8 @@ editing controlled project content.
 \bottomrule
 \endlastfoot
 \hyperref[Chapter:EmbeddedSystemsProfile]{Embedded Systems} &
-TBD &
-Human selected TBD because system scope is not yet established; see \hyperref[Table:ProjectDomainProfiles]{the project decision}\\
+Applicable &
+The physical sensor/ADC, dedicated FT245R interface, host driver, timing and finite resources justify application; see \hyperref[Table:ProjectDomainProfiles]{the project decision}\\
 \end{tabularx}
 \normalsize
 
@@ -219,3 +230,11 @@ compatible with the system and software life-cycle process frameworks in
 \caption{V-model relationships, agile iteration, and operational feedback, adapted from MSE Figure 1.2.}
 \label{Figure:VModel}
 \end{figure}
+
+\section{Current User Story Wording}
+The active story register uses the four requester-supplied wordings exactly;
+see \hyperref[Section:TemperatureStories]{the stories}. Earlier operator and
+integrator candidate wording is superseded. The independent analyst story is
+retained. Age semantics and workload bounds are explicit open decisions;
+macOS, Windows and Linux are all required host families, with versions and
+driver configurations still TBD. Requirements and evidence remain proposed/planned.

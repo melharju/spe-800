@@ -1,14 +1,11 @@
 \chapter{Validation}
 \ChapterLabel{Validation}
 
-\begin{dsnNote}[Project status: pending definition]
-No project-specific artifact or result is established in this chapter.
-The following retained template guidance and examples are instructional only.
-Example IDs, priorities, statuses, implementation versions, PASS markings and
-results are not claims about \ProjectName. No project approval, implementation,
-test execution, verification, validation, or release is implied.
-See \hyperref[Table:InitializationGaps]{the reviewed gaps} and
-\hyperref[Section:ProjectExecutionPlan]{the dependency order}.
+\begin{dsnNote}[Project candidates and retained examples]
+The temperature-sensor assignment artifacts below are Candidate / Pending and
+await human acceptance. Later service-request examples retain their original
+IDs for template provenance; they are not this project's implementation or results.
+No passing product evidence or OMS conformance is claimed.
 \end{dsnNote}
 
 \index{validation}
@@ -23,10 +20,83 @@ Show that the completed system meets stakeholder needs in its intended context.
 Evaluate whether the completed system solves stakeholder needs in its intended context. Define realistic scenarios, participant roles, success criteria, observations, and disposition of requested changes.
 Validation answers ``Did we build the right system?''
 
+\section{Planned Temperature Stakeholder Validation}
+\label{Section:TemperatureValidation}
+Every active story has a linked stakeholder exercise. Validation evaluates the
+intended decision or benefit. Actual participants, acceptance approval,
+observations, feedback and authorized dispositions remain pending; user-supplied
+story wording does not represent executed validation.
+\Needspace{0.57\textheight}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{VAL-004 planned validation\label{Table:PlannedVAL004}}\\
+\toprule
+Identifier & \ValidationID{VAL-004}\\
+Need / story & \hyperref[Need:SN-001]{SN-001}; \UserStoryRef{US-004}\\
+Scenario / stakeholder & Agreed exercise for the mission operator; see current sensor values and their availability, validity, and age. Actual participant TBD.\\
+Intended benefit & decide whether to use a reading\\
+Acceptance & In agreed Live, invalid, stale, disconnected and Replay scenarios, the mission operator identifies availability, validity and the displayed age with its stated observation event, then makes the agreed use-or-do-not-use decision. Unknown physical measurement age is labelled Unknown; host observation age is not presented as conversion age.\\
+Procedure and mappings & \TestCaseRef{TC-022}; \UseCaseRef{UC-004}, \UseCaseRef{UC-006}; \RequirementRef{REQ-F-004}, \RequirementRef{REQ-F-005}, \RequirementRef{REQ-F-006}, \RequirementRef{REQ-Q-002}\\
+Expected evidence / disposition & Actual stakeholder observations and decisions, rationale, feedback and authorized disposition. Mock/replay results do not establish actual CAL conformance.\\
+Status & \StatusPending; not executed, not accepted.\\
+\bottomrule\end{tabularx}
+\Needspace{0.57\textheight}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{VAL-007 planned validation\label{Table:PlannedVAL007}}\\
+\toprule
+Identifier & \ValidationID{VAL-007}\\
+Need / story & \hyperref[Need:SN-004]{SN-004}; \UserStoryRef{US-007}\\
+Scenario / stakeholder & Agreed exercise for the acquisition developer; keep acquisition running while prior samples are processed and delivered. Actual participant TBD.\\
+Intended benefit & provide mission software with a continuous stream of readings\\
+Acceptance & Within approved workload W and the defined finite-buffer envelope, observe acquisition accepting eligible captures while earlier samples remain in processing or delivery. The stakeholder confirms that the delivered stream supports the intended continuous-reading use. Outside the envelope, overload follows the explicit policy; no unbounded loss-free guarantee is implied.\\
+Procedure and mappings & \TestCaseRef{TC-025}; \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}; \RequirementRef{REQ-F-004}, \RequirementRef{REQ-F-007}, \RequirementRef{REQ-Q-002}\\
+Expected evidence / disposition & Actual stakeholder observations and decisions, rationale, feedback and authorized disposition. Mock/replay results do not establish actual CAL conformance.\\
+Status & \StatusPending; not executed, not accepted.\\
+\bottomrule\end{tabularx}
+\Needspace{0.57\textheight}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{VAL-008 planned validation\label{Table:PlannedVAL008}}\\
+\toprule
+Identifier & \ValidationID{VAL-008}\\
+Need / story & \hyperref[Need:SN-005]{SN-005}; \UserStoryRef{US-008}\\
+Scenario / stakeholder & Agreed exercise for the field engineer; run the sensor subsystem on macOS, Windows, and Linux. Actual participant TBD.\\
+Intended benefit & use computers available in the field\\
+Acceptance & On an approved version/architecture/driver configuration for each of macOS, Windows and Linux, the field engineer can start and carry out the agreed acquire, record/replay and recovery workflow using documented setup instructions. Contract meaning remains consistent. Specific versions, equipment, participant and usability acceptance details remain TBD.\\
+Procedure and mappings & \TestCaseRef{TC-026}; \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}; \RequirementRef{REQ-C-002}\\
+Expected evidence / disposition & Actual stakeholder observations and decisions, rationale, feedback and authorized disposition. Mock/replay results do not establish actual CAL conformance.\\
+Status & \StatusPending; not executed, not accepted.\\
+\bottomrule\end{tabularx}
+\Needspace{0.57\textheight}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{VAL-005 planned validation\label{Table:PlannedVAL005}}\\
+\toprule
+Identifier & \ValidationID{VAL-005}\\
+Need / story & \hyperref[Need:SN-002]{SN-002}; \UserStoryRef{US-005}\\
+Scenario / stakeholder & Agreed exercise for the mission integrator; use a documented sensor data and status interface. Actual participant TBD.\\
+Intended benefit & replace a sensor or mission consumer without redesigning their connection\\
+Acceptance & Using agreed compatible replacement sensor sources and mission consumers, the integrator demonstrates the same documented data/status connection contract without redesigning it. Configuration/calibration changes and compatibility assumptions are recorded. A mock/replay exercise checks replaceability semantics; actual OMS integration still needs the approved baseline and environment.\\
+Procedure and mappings & \TestCaseRef{TC-023}; \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}; \RequirementRef{REQ-C-002}, \RequirementRef{REQ-S-002}, \RequirementRef{REQ-I-002}, \RequirementRef{REQ-I-003}\\
+Expected evidence / disposition & Actual stakeholder observations and decisions, rationale, feedback and authorized disposition. Mock/replay results do not establish actual CAL conformance.\\
+Status & \StatusPending; not executed, not accepted.\\
+\bottomrule\end{tabularx}
+\Needspace{0.57\textheight}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{VAL-006 planned validation\label{Table:PlannedVAL006}}\\
+\toprule
+Identifier & \ValidationID{VAL-006}\\
+Need / story & \hyperref[Need:SN-003]{SN-003}; \UserStoryRef{US-006}\\
+Scenario / stakeholder & Agreed exercise for the test analyst; record and replay temperature observations and degraded acquisition behavior. Actual participant TBD.\\
+Intended benefit & reproduce and diagnose an observed problem without repeating the physical event\\
+Acceptance & Using an agreed retained session, the analyst locates the injected overload/disconnect condition and reproduces the relevant record history; usefulness is assessed by a human, not just file equality.\\
+Procedure and mappings & \TestCaseRef{TC-024}; \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}; \RequirementRef{REQ-F-007}, \RequirementRef{REQ-D-002}, \RequirementRef{REQ-F-008}, \RequirementRef{REQ-F-009}\\
+Expected evidence / disposition & Actual stakeholder observations and decisions, rationale, feedback and authorized disposition. Mock/replay results do not establish actual CAL conformance.\\
+Status & \StatusPending; not executed, not accepted.\\
+\bottomrule\end{tabularx}
+
+\section{Retained Template Guidance and Examples}
 \section{Validation Register}
 \small
 \begin{tabularx}{\linewidth}{L{1.6cm}L{2.4cm}YL{3.6cm}L{2.2cm}}
-\caption{Validation Register\label{Table:ValidationRegister}}\\
+\caption{Template Example: Validation Register\label{Table:ValidationRegister}}\\
 \toprule
 \textbf{ID} & \textbf{Related Story} & \textbf{Scenario} & \textbf{Success Criterion} & \textbf{Status}\\
 \midrule

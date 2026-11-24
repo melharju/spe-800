@@ -1,12 +1,20 @@
 \glossarysection[\glossarytoctitle]{\glossarytitle}\glossarypreamble
 \begin{theglossary}\glossaryheader
 \glsgroupheading{A}\relax \glsresetentrylist
-\glossentry{ai}{\glossaryentrynumbers{\relax \setentrycounter[]{page}\glsnumberformat{2}\delimN \setentrycounter[]{page}\glsnumberformat{108}}}
+\glossentry{adc}{\glossaryentrynumbers{\relax \setentrycounter[]{page}\glsnumberformat{166}}}
+\glossentry{ai}{\glossaryentrynumbers{\relax \setentrycounter[]{page}\glsnumberformat{166}}}
+\glsgroupskip
+\glsgroupheading{C}\relax \glsresetentrylist
+\glossentry{cal}{\glossaryentrynumbers{\relax \setentrycounter[]{page}\glsnumberformat{166}}}
+\glsgroupskip
+\glsgroupheading{O}\relax \glsresetentrylist
+\glossentry{oms}{\glossaryentrynumbers{\relax \setentrycounter[]{page}\glsnumberformat{166}}}
 \glsgroupskip
 \glsgroupheading{U}\relax \glsresetentrylist
-\glossentry{ui}{\glossaryentrynumbers{\relax \setentrycounter[]{page}\glsnumberformat{108}}}
-\glossentry{uml}{\glossaryentrynumbers{\relax \setentrycounter[]{page}\glsnumberformat{108}}}
+\glossentry{uci}{\glossaryentrynumbers{\relax \setentrycounter[]{page}\glsnumberformat{166}}}
+\glossentry{ui}{\glossaryentrynumbers{\relax \setentrycounter[]{page}\glsnumberformat{166}}}
+\glossentry{uml}{\glossaryentrynumbers{\relax \setentrycounter[]{page}\glsnumberformat{166}}}
 \glsgroupskip
 \glsgroupheading{V}\relax \glsresetentrylist
-\glossentry{vnv}{\glossaryentrynumbers{\relax \setentrycounter[]{page}\glsnumberformat{108}}}
+\glossentry{vnv}{\glossaryentrynumbers{\relax \setentrycounter[]{page}\glsnumberformat{166}}}
 \end{theglossary}\glossarypostamble

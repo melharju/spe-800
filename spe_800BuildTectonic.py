@@ -10,7 +10,16 @@ args=parser.parse_args()
 root=Path(__file__).resolve().parent
 if not args.tectonic:parser.error('Provide --tectonic, or put tectonic on PATH.')
 env=os.environ.copy()
-if args.cache_dir:env['TECTONIC_CACHE_DIR']=str(Path(args.cache_dir).resolve())
+if args.cache_dir:
+    cache=Path(args.cache_dir).resolve();cache.mkdir(parents=True,exist_ok=True)
+    env['TECTONIC_CACHE_DIR']=str(cache)
+    # Supply a writable Fontconfig cache without changing system configuration.
+    if os.name=='nt' and not env.get('FONTCONFIG_FILE'):
+        fc=cache/'spe_800Fontconfig';fc.mkdir(exist_ok=True)
+        config=fc/'spe_800Fonts.conf'
+        fontdir=(Path(env.get('WINDIR','C:/Windows'))/'Fonts').as_posix()
+        config.write_text('<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig><dir>'+fontdir+'</dir><cachedir>'+fc.as_posix()+'</cachedir></fontconfig>',encoding='utf-8')
+        env['FONTCONFIG_FILE']=str(config)
 logs=root/'build-evidence';logs.mkdir(exist_ok=True)
 steps=[]
 def run(name,cmd):
@@ -20,7 +29,7 @@ def run(name,cmd):
     print(name,'exit',p.returncode,flush=True)
     if p.returncode:
         print(p.stdout.decode(errors='replace')[-5000:]);raise SystemExit(p.returncode)
-texcmd=[args.tectonic,'-X','compile','--pass','tex','--reruns','0','--keep-intermediates','--keep-logs','spe_800Manual.tex']
+texcmd=[args.tectonic,'-X','compile','--keep-intermediates','--keep-logs','spe_800Manual.tex']
 run('InitialTeXAndBibTeX',[args.tectonic,'-X','compile','--keep-intermediates','--keep-logs','spe_800Manual.tex'])
 def inputs():
     return {ext:hashlib.sha256((root/('spe_800Manual.'+ext)).read_bytes()).hexdigest() for ext in ['idx','glo','acn']}

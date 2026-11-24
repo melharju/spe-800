@@ -19,10 +19,6 @@
         "C:\\Users\\Melanie\\Documents\\Codex\\2026-11-08\\i-b\\work\\spe_800Tectonic\\tectonic.exe",
         "-X",
         "compile",
-        "--pass",
-        "tex",
-        "--reruns",
-        "0",
         "--keep-intermediates",
         "--keep-logs",
         "spe_800Manual.tex"
@@ -32,23 +28,23 @@
   ],
   "index_counts": {
     "index": {
-      "input_entries": 123,
-      "unique_entries": 118
+      "input_entries": 183,
+      "unique_entries": 178
     },
     "glo": {
-      "input_entries": 32,
+      "input_entries": 50,
       "unique_entries": 12
     },
     "acn": {
-      "input_entries": 5,
-      "unique_entries": 4
+      "input_entries": 8,
+      "unique_entries": 8
     }
   },
   "index_input_hashes": {
-    "idx": "f498cb652b79b0cee5054c0c2c9c1c47fbc6248aab9a858d171890eab79f971e",
-    "glo": "3cdb838d48e21d242ec65b4a962b61f8e5c7b2af4142b20c8c6b7959597c9684",
-    "acn": "f434e5762a82fa197b0978ba9919604130313b2e242167de20c97f84f8f40fc3"
+    "idx": "cf0b84ebff1c6d962092af4db51d0e0d5bd27e43a438ded56e31c3435bef62da",
+    "glo": "ccb4d368b079e2571d08803272789800359579e786317646f910e24d252dcaab",
+    "acn": "c3f8e616f1bdf6090f4804abbd443934b6973b0f3df4af737fcb6aa84bf3fe5f"
   },
   "index_page_references_stable": true,
-  "pdf_sha256": "18f28d711605f6bbfae3f0dd24c45ec3244704f8f22a0c97694d61970bd51364"
+  "pdf_sha256": "f44f7601c7587e2238fa0152e5083f7b5ea9446687ff69615a76a25eb6747c73"
 }

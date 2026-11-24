@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\small]
+\draw[rounded corners] (0,-4.0) rectangle (7,4.6);
+\node[align=center,text width=6cm] at (3.5,4.0) {Temperature sensor\\subsystem};
+\node[draw,ellipse,align=center,text width=3.8cm,inner sep=2pt,minimum height=1.2cm] (u1) at (3.5,2.6) {\UseCaseRef{UC-004}\\Acquire / monitor};
+\node[draw,ellipse,align=center,text width=3.8cm,inner sep=2pt,minimum height=1.2cm] (u2) at (3.5,0) {\UseCaseRef{UC-005}\\Record / replay};
+\node[draw,ellipse,align=center,text width=3.8cm,inner sep=2pt,minimum height=1.2cm] (u3) at (3.5,-2.6) {\UseCaseRef{UC-006}\\Recover acquisition};
+% Actor geometry is separate from the orthogonal association connectors.
+\foreach \x/\y/\name in {-2/2.6/{Mission\\operator},9/0/Test analyst,9/2.6/Mission consumer} {
+ \draw (\x,\y+0.38) circle (0.14);
+ \draw (\x,\y+0.24)--(\x,\y-0.12);
+ \draw (\x-0.25,\y+0.1)--(\x+0.25,\y+0.1);
+ \draw (\x-0.2,\y-0.4)--(\x,\y-0.12)--(\x+0.2,\y-0.4);
+ \node[align=center] at (\x,\y-0.95) {\name};
+}
+\draw (-1.75,2.7)--(-0.5,2.7)--(-0.5,2.6)--(u1.west);
+\draw (-2,2.48)--(-1,2.48)--(-1,-2.6)--(u3.west);
+\draw (u1.east)--(7.8,2.6)--(7.8,2.7)--(8.75,2.7);
+\draw (u2.east)--(7.8,0)--(7.8,0.1)--(8.75,0.1);
+\end{tikzpicture}

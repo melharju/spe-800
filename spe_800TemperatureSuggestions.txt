@@ -1,0 +1,81 @@
+CURRENT USER STORIES AND CANDIDATE REQUIREMENTS
+Joint owners: Melanie Harju and James Meyer
+
+US-004 [User-supplied wording; acceptance and allocation proposed]
+As a mission operator, I need to see current sensor values and their availability, validity, and age so that I can decide whether to use a reading.
+Proposed acceptance: In agreed Live, invalid, stale, disconnected and Replay scenarios, the mission operator identifies availability, validity and the displayed age with its stated observation event, then makes the agreed use-or-do-not-use decision. Unknown physical measurement age is labelled Unknown; host observation age is not presented as conversion age.
+Requirements: REQ-F-004, REQ-F-005, REQ-F-006, REQ-Q-002
+Planned validation: VAL-004
+
+US-007 [User-supplied wording; acceptance and allocation proposed]
+As an acquisition developer, I need sensor acquisition to continue while prior samples are processed and delivered so that mission software receives a continuous stream of readings.
+Proposed acceptance: Within approved workload W and the defined finite-buffer envelope, observe acquisition accepting eligible captures while earlier samples remain in processing or delivery. The stakeholder confirms that the delivered stream supports the intended continuous-reading use. Outside the envelope, overload follows the explicit policy; no unbounded loss-free guarantee is implied.
+Requirements: REQ-F-004, REQ-F-007, REQ-Q-002
+Planned validation: VAL-007
+
+US-008 [User-supplied wording; acceptance and allocation proposed]
+As a field engineer, I need the sensor subsystem to run on macOS, Windows, and Linux so that I can use the computers available in the field.
+Proposed acceptance: On an approved version/architecture/driver configuration for each of macOS, Windows and Linux, the field engineer can start and carry out the agreed acquire, record/replay and recovery workflow using documented setup instructions. Contract meaning remains consistent. Specific versions, equipment, participant and usability acceptance details remain TBD.
+Requirements: REQ-C-002
+Planned validation: VAL-008
+
+US-005 [User-supplied wording; acceptance and allocation proposed]
+As a mission integrator, I need a documented sensor data and status interface so that I can replace a sensor or mission consumer without redesigning their connection.
+Proposed acceptance: Using agreed compatible replacement sensor sources and mission consumers, the integrator demonstrates the same documented data/status connection contract without redesigning it. Configuration/calibration changes and compatibility assumptions are recorded. A mock/replay exercise checks replaceability semantics; actual OMS integration still needs the approved baseline and environment.
+Requirements: REQ-C-002, REQ-S-002, REQ-I-002, REQ-I-003
+Planned validation: VAL-005
+
+US-006 [Retained candidate; no conflict with the supplied stories]
+As a test analyst, I want to record and replay temperature observations and degraded acquisition behavior so that I can reproduce and diagnose an observed problem without repeating the physical event.
+Proposed acceptance: Using an agreed retained session, the analyst locates the injected overload/disconnect condition and reproduces the relevant record history; usefulness is assessed by a human, not just file equality.
+Requirements: REQ-F-007, REQ-D-002, REQ-F-008, REQ-F-009
+Planned validation: VAL-006
+
+REQ-F-004 - Continue acquisition during downstream processing
+For every eligible ADC capture while acquisition is enabled under the approved workload W, the acquisition subsystem shall publish one local TempSample conforming to \hyperref[Section:TempSample]{the local contract} without waiting for processing or delivery of earlier samples.
+Candidate/Open; source stories: US-004, US-007
+
+REQ-F-005 - Convert with controlled calibration
+For each captured raw code eligible for conversion, the temperature qualifier shall calculate temperature using the approved sensor/ADC calibration function identified by the active calibration profile.
+Candidate/Open; source stories: US-004
+
+REQ-F-006 - Report stale local status
+In Live mode, the local status publisher shall mark freshness Stale when elapsed host monotonic time since the last Valid publication exceeds the approved freshness bound S.
+Candidate/Open; source stories: US-004
+
+REQ-F-007 - Apply bounded overload policy
+When the configured acquisition buffer reaches capacity, the subsystem shall apply the approved overflow policy defined in \hyperref[Section:TemperatureDecisions]{TD-04}.
+Candidate/Open; source stories: US-006, US-007
+
+REQ-D-002 - Retain replayable sample records
+During an enabled recording session within the approved workload envelope, the recorder shall persist every TempSample record delivered to its recording input in the approved session-log format.
+Candidate/Open; source stories: US-006
+
+REQ-F-008 - Replay without changing observations
+The replay source shall deliver the stored TempSample records in their recorded order through the local publication contract while preserving their recorded content.
+Candidate/Open; source stories: US-006
+
+REQ-F-009 - Gate recovery on requalification
+After an acquisition disconnect or capture fault, the subsystem shall resume Valid publication only after the approved recovery acceptance sequence has completed successfully.
+Candidate/Open; source stories: US-006
+
+REQ-C-002 - Run on macOS, Windows and Linux
+The host application shall satisfy the local publication and session-log contracts on macOS, Windows, and Linux using the approved platform/driver configuration matrix.
+Candidate/Open; source stories: US-008, US-005
+
+REQ-S-002 - Protect calibration and configuration writes
+The configuration update boundary shall reject calibration or acquisition-configuration writes from identities lacking the approved configuration-write authorization.
+Candidate/Open; source stories: US-005
+
+REQ-Q-002 - Bound host publication latency
+Under the approved workload W, the subsystem shall make each accepted Live capture available at the local publication observation point within the approved bound L after the host read-completion event.
+Candidate/Open; source stories: US-004, US-007
+
+REQ-I-002 - Use the selected OMS CAL boundary
+For OMS Messaging at the approved mission-service boundary, the gateway shall use the selected OMS CAL to exchange messages with the approved OMS platform.
+Candidate/Open; source stories: US-005
+
+REQ-I-003 - Control the OMS service contract
+The mission gateway service shall be documented by a version-controlled, non-proprietary Service Contract conforming to the approved OMS Service Contract template revision.
+Candidate/Open; source stories: US-005
+

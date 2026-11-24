@@ -1,33 +1,43 @@
 {
-  "build": "PASS: complete PDF compiled with Tectonic 0.17.0 and integrated BibTeX",
-  "pages": 127,
-  "included_front_matter_and_chapters": 26,
-  "evidence_hashes": "4 of 4 match",
-  "final_latex_warnings": [],
-  "main_bibtex_errors": 0,
-  "bibliography_items": 14,
-  "citation_keys_resolved": 14,
-  "named_pdf_destinations": 577,
-  "internal_pdf_links": 1084,
-  "invalid_internal_destinations": [],
-  "index_counts": {
-    "index": {
-      "input_entries": 123,
-      "unique_entries": 118
-    },
-    "glo": {
-      "input_entries": 32,
-      "unique_entries": 12
-    },
-    "acn": {
-      "input_entries": 5,
-      "unique_entries": 4
-    }
+  "date": "2026-11-23",
+  "owners": [
+    "Melanie Harju",
+    "James Meyer"
+  ],
+  "active_project_stories": 5,
+  "user_supplied_wordings_matched_exactly": 4,
+  "revised_existing_story_ids": [
+    "US-004",
+    "US-005"
+  ],
+  "new_story_ids": [
+    "US-007",
+    "US-008"
+  ],
+  "nonconflicting_candidate_retained": "US-006",
+  "candidate_requirements": 12,
+  "planned_use_cases": 3,
+  "planned_verification_entries": 12,
+  "planned_validation_entries": 5,
+  "planned_checks": 17,
+  "reciprocal_mappings": "PASS",
+  "all_ids_unique": "PASS",
+  "pdf_pages": 189,
+  "internal_pdf_links": 1849,
+  "invalid_pdf_targets": 0,
+  "diagram_to_table_targets": {
+    "UC-004": "section*.191",
+    "UC-005": "section*.194",
+    "UC-006": "section*.197"
   },
-  "index_page_references_stable": true,
-  "visual_review": "Complete-document contact sheets plus full-size checks of changed and representative tables, diagrams, glossary, acronyms, bibliography, index; no observed clipping or overlap.",
-  "review_type": "AI self-review; independent human review pending",
-  "project_decisions": "Unresolved decisions retained as TBD, including Embedded Systems applicability",
-  "product_verification_validation_release": "Not performed or approved",
-  "pdf_sha256": "18f28d711605f6bbfae3f0dd24c45ec3244704f8f22a0c97694d61970bd51364"
+  "latex_warnings": 0,
+  "main_bibtex_errors": 0,
+  "cited_sources_resolved": 20,
+  "tool_diagnostic_note": "Tectonic reports nonfatal attempts to process chapter aux files without their own bibliography declarations; main bibliography validated separately.",
+  "index_stable": true,
+  "protected_architecture_implementation_test_evidence_release_sources": "Unchanged",
+  "review": "AI self-review and changed-page visual review; human review/acceptance pending",
+  "oms_status": "Unchanged: selected conformance baseline/mapping and full evidence pending",
+  "source_revision_sha256": "ca730ea103367233b56339eee204409b4825da78214ef8594aae120237181779",
+  "pdf_sha256": "f44f7601c7587e2238fa0152e5083f7b5ea9446687ff69615a76a25eb6747c73"
 }

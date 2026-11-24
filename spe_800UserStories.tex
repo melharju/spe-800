@@ -1,14 +1,11 @@
 \chapter{User Stories}
 \ChapterLabel{UserStories}
 
-\begin{dsnNote}[Project status: pending definition]
-No project-specific artifact or result is established in this chapter.
-The following retained template guidance and examples are instructional only.
-Example IDs, priorities, statuses, implementation versions, PASS markings and
-results are not claims about \ProjectName. No project approval, implementation,
-test execution, verification, validation, or release is implied.
-See \hyperref[Table:InitializationGaps]{the reviewed gaps} and
-\hyperref[Section:ProjectExecutionPlan]{the dependency order}.
+\begin{dsnNote}[Project candidates and retained examples]
+The temperature-sensor assignment artifacts below are Candidate / Pending and
+await human acceptance. Later service-request examples retain their original
+IDs for template provenance; they are not this project's implementation or results.
+No passing product evidence or OMS conformance is claimed.
 \end{dsnNote}
 
 \index{user story}
@@ -24,9 +21,86 @@ Capture stakeholder goals in accessible language. Stories express value and
 acceptance intent; precise obligations belong in Requirements. Give each story
 a stable ID, a priority, and links to one or more requirements that implement it.
 
+\Needspace{10\baselineskip}
+\section{Temperature User Stories}
+\label{Section:TemperatureStories}
+Four stories reproduce the requester's wording exactly. Their acceptance
+conditions, priorities and allocations remain proposed, not evidence of
+validation. The nonconflicting record/replay candidate is retained.
+\UserStoryRef{US-004} and \UserStoryRef{US-005} keep their existing IDs for the
+same concepts; the prior candidate wording is removed from the active register.
+\UserStoryRef{US-007} and \UserStoryRef{US-008} are new. The first table retains
+the story-register label for navigation.
+\Needspace{0.52\textheight}
+\subsection{Mission operator}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{US-004 --- mission operator\label{Table:TemperatureStories}}\\
+\toprule
+Identifier / need & \UserStoryID{US-004}; \hyperref[Need:SN-001]{SN-001}\\
+User story & As a mission operator, I need to see current sensor values and their availability, validity, and age so that I can decide whether to use a reading.\\
+Source / proposed priority & User-supplied wording; acceptance and allocation proposed; \gls{must}\\
+Proposed acceptance & In agreed Live, invalid, stale, disconnected and Replay scenarios, the mission operator identifies availability, validity and the displayed age with its stated observation event, then makes the agreed use-or-do-not-use decision. Unknown physical measurement age is labelled Unknown; host observation age is not presented as conversion age.\\
+Requirements & \RequirementRef{REQ-F-004}, \RequirementRef{REQ-F-005}, \RequirementRef{REQ-F-006}, \RequirementRef{REQ-Q-002}\\
+Use cases & \UseCaseRef{UC-004}, \UseCaseRef{UC-006}\\
+Planned validation & \ValidationRef{VAL-004}; \TestCaseRef{TC-022}\\
+\bottomrule\end{tabularx}
+\Needspace{0.52\textheight}
+\subsection{Acquisition developer}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{US-007 --- acquisition developer\label{Table:StoryUS007}}\\
+\toprule
+Identifier / need & \UserStoryID{US-007}; \hyperref[Need:SN-004]{SN-004}\\
+User story & As an acquisition developer, I need sensor acquisition to continue while prior samples are processed and delivered so that mission software receives a continuous stream of readings.\\
+Source / proposed priority & User-supplied wording; acceptance and allocation proposed; \gls{must}\\
+Proposed acceptance & Within approved workload W and the defined finite-buffer envelope, observe acquisition accepting eligible captures while earlier samples remain in processing or delivery. The stakeholder confirms that the delivered stream supports the intended continuous-reading use. Outside the envelope, overload follows the explicit policy; no unbounded loss-free guarantee is implied.\\
+Requirements & \RequirementRef{REQ-F-004}, \RequirementRef{REQ-F-007}, \RequirementRef{REQ-Q-002}\\
+Use cases & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}\\
+Planned validation & \ValidationRef{VAL-007}; \TestCaseRef{TC-025}\\
+\bottomrule\end{tabularx}
+\Needspace{0.52\textheight}
+\subsection{Field engineer}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{US-008 --- field engineer\label{Table:StoryUS008}}\\
+\toprule
+Identifier / need & \UserStoryID{US-008}; \hyperref[Need:SN-005]{SN-005}\\
+User story & As a field engineer, I need the sensor subsystem to run on macOS, Windows, and Linux so that I can use the computers available in the field.\\
+Source / proposed priority & User-supplied wording; acceptance and allocation proposed; \gls{must}\\
+Proposed acceptance & On an approved version/architecture/driver configuration for each of macOS, Windows and Linux, the field engineer can start and carry out the agreed acquire, record/replay and recovery workflow using documented setup instructions. Contract meaning remains consistent. Specific versions, equipment, participant and usability acceptance details remain TBD.\\
+Requirements & \RequirementRef{REQ-C-002}\\
+Use cases & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}\\
+Planned validation & \ValidationRef{VAL-008}; \TestCaseRef{TC-026}\\
+\bottomrule\end{tabularx}
+\Needspace{0.52\textheight}
+\subsection{Mission integrator}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{US-005 --- mission integrator\label{Table:StoryUS005}}\\
+\toprule
+Identifier / need & \UserStoryID{US-005}; \hyperref[Need:SN-002]{SN-002}\\
+User story & As a mission integrator, I need a documented sensor data and status interface so that I can replace a sensor or mission consumer without redesigning their connection.\\
+Source / proposed priority & User-supplied wording; acceptance and allocation proposed; \gls{must}\\
+Proposed acceptance & Using agreed compatible replacement sensor sources and mission consumers, the integrator demonstrates the same documented data/status connection contract without redesigning it. Configuration/calibration changes and compatibility assumptions are recorded. A mock/replay exercise checks replaceability semantics; actual OMS integration still needs the approved baseline and environment.\\
+Requirements & \RequirementRef{REQ-C-002}, \RequirementRef{REQ-S-002}, \RequirementRef{REQ-I-002}, \RequirementRef{REQ-I-003}\\
+Use cases & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}\\
+Planned validation & \ValidationRef{VAL-005}; \TestCaseRef{TC-023}\\
+\bottomrule\end{tabularx}
+\Needspace{0.52\textheight}
+\subsection{Test analyst}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{US-006 --- test analyst\label{Table:StoryUS006}}\\
+\toprule
+Identifier / need & \UserStoryID{US-006}; \hyperref[Need:SN-003]{SN-003}\\
+User story & As a test analyst, I want to record and replay temperature observations and degraded acquisition behavior so that I can reproduce and diagnose an observed problem without repeating the physical event.\\
+Source / proposed priority & Retained candidate; no conflict with the supplied stories; \gls{must}\\
+Proposed acceptance & Using an agreed retained session, the analyst locates the injected overload/disconnect condition and reproduces the relevant record history; usefulness is assessed by a human, not just file equality.\\
+Requirements & \RequirementRef{REQ-F-007}, \RequirementRef{REQ-D-002}, \RequirementRef{REQ-F-008}, \RequirementRef{REQ-F-009}\\
+Use cases & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}\\
+Planned validation & \ValidationRef{VAL-006}; \TestCaseRef{TC-024}\\
+\bottomrule\end{tabularx}
+
+\section{Retained Template Guidance and Examples}
 \section{User Story Register}
 \begin{tabularx}{\linewidth}{L{1.9cm}YL{1.8cm}L{3.4cm}}
-\caption{User Story Register\label{Table:UserStories}}\\
+\caption{Template Example: User Story Register\label{Table:UserStories}}\\
 \toprule
 \textbf{ID} & \textbf{Story and Acceptance Criteria} & \textbf{Priority} & \textbf{Requirement(s)}\\
 \midrule

@@ -18,15 +18,17 @@
 \fi
 #2}}
 
-\bibitem{SPE800Syllabus}
-``Spe 800 embedded software engineering course syllabus,'' supplied local
-  source; retained as evidence/spe\_800CourseSyllabus.pdf. Project
-  applicability and approval boundaries remain TBD.
+\bibitem{SPE800Student144}
+{D. Darian Muresan}, ``Software modeling, simulation, and execution: Student
+  manual v1.44,'' supplied course PDF; Section 2.9, printed pp. 23--26 (PDF pp.
+  44--47), and Sections 2.3--2.7.
 
-\bibitem{SPE800WeekOne}
-``Lifecycle foundations for embedded software: Week 1,'' supplied local source;
-  retained as evidence/spe\_800WeekOne.pdf. Project applicability and approval
-  boundaries remain TBD.
+\bibitem{SPE800FTBitBang}
+\BIBentryALTinterwordspacing
+{FTDI}, ``Bit bang modes for the ft232r and ft245r,'' aN 232R-01, FT 000339,
+  Version 2.02, 2010-11-26; Sections 1--3; supplied edition. [Online].
+  Available: \url{https://ftdichip.com/document/application-notes/}
+\BIBentrySTDinterwordspacing
 
 \bibitem{ISO15288}
 \BIBentryALTinterwordspacing
@@ -44,15 +46,67 @@
   \url{https://www.iso.org/standard/90219.html}
 \BIBentrySTDinterwordspacing
 
-\bibitem{SPE800ModelingManual}
-``Software modeling, simulation, and execution, version 1.24,'' supplied local
-  source; retained as evidence/spe\_800ModelingManual.pdf. Project
-  applicability and approval boundaries remain TBD.
+\bibitem{SPE800D2XX13}
+\BIBentryALTinterwordspacing
+{FTDI}, ``D2xx programmer extquotesingle s guide,'' fT 000071, Version 1.3,
+  2012-02-23; Sections 3.10, 3.15, 5.3; supplied edition. [Online]. Available:
+  \url{https://ftdichip.com/document/programming-guides/}
+\BIBentrySTDinterwordspacing
 
-\bibitem{SPE800SensorDiagram}
-``Supplied sensor architecture reference image,'' supplied local source;
-  retained as evidence/spe\_800SensorReference.png. Project applicability and
-  approval boundaries remain TBD.
+\bibitem{SPE800FTFIFO}
+\BIBentryALTinterwordspacing
+------, ``Tn 167 fifo basics (usb2.0),'' fT 001328, Version 1.0, 2016-10-05;
+  Sections 2--3; supplied edition. [Online]. Available:
+  \url{https://ftdichip.com/wp-content/uploads/2020/08/TN_167_FIFO_Basics.pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{SPE800OMSStandard25}
+\BIBentryALTinterwordspacing
+{Open Architecture Collaborative Working Group}, ``Oms standard,'' version 2.5
+  Rev M; Sections 7.2.1 (STD-000042, STD-000043), 8.1 and 9; repository commit
+  726272b (full commit in source inventory); accessed November 23, 2026.
+  [Online]. Available:
+  \url{https://github.com/open-arsenal/oms/blob/726272bd0390982a759c91a9cf4e13b81c2b510b/docs_official/02_OMSC-STD-001_RevM_OMS_Standard_DandD_v2_5.docx}
+\BIBentrySTDinterwordspacing
+
+\bibitem{SPE800OpenArsenal}
+\BIBentryALTinterwordspacing
+{Open Arsenal}, ``Mission systems architectures,'' last updated October 21,
+  2026; accessed November 23, 2026. [Online]. Available:
+  \url{https://open-arsenal.gitlab.io/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{SPE800Platforms}
+\BIBentryALTinterwordspacing
+------, ``Platforms,'' aMS GRA and Historical Standards sections; last updated
+  October 21, 2026; accessed November 23, 2026. [Online]. Available:
+  \url{https://open-arsenal.gitlab.io/platforms/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{SPE800OMSVDD25}
+\BIBentryALTinterwordspacing
+{Open Architecture Collaborative Working Group}, ``Oms dandd version
+  description document,'' version 002.5 Rev M, January 22, 2026; repository
+  commit 726272b (full commit in source inventory); accessed November 23, 2026.
+  [Online]. Available:
+  \url{https://github.com/open-arsenal/oms/blob/726272bd0390982a759c91a9cf4e13b81c2b510b/docs_official/01_OMSC-VDD-001_RevM_VersionDescriptionDocument_DandD_v2_5.docx}
+\BIBentrySTDinterwordspacing
+
+\bibitem{SPE800CAL25}
+\BIBentryALTinterwordspacing
+------, ``Oms cal specification,'' oMSC-SPC-001 Rev L, DandD 2.5; interface
+  specification; repository commit 726272b (full commit in source inventory);
+  accessed November 23, 2026. [Online]. Available:
+  \url{https://github.com/open-arsenal/oms/blob/726272bd0390982a759c91a9cf4e13b81c2b510b/docs_official/04_OMSC-SPC-001_RevL_CAL_Specification_DandD_v2_5.docx}
+\BIBentrySTDinterwordspacing
+
+\bibitem{SPE800CALAgnostic25}
+\BIBentryALTinterwordspacing
+------, ``Language agnostic cal specification,'' oMSC-SPC-013 Rev B, DandD 2.5;
+  interface specification; repository commit 726272b (full commit in source
+  inventory); accessed November 23, 2026. [Online]. Available:
+  \url{https://github.com/open-arsenal/oms/blob/726272bd0390982a759c91a9cf4e13b81c2b510b/docs_official/20_OMSC-SPC-013_RevB_LanguageAgnostic_CAL_Specification_DandD_v2_5.docx}
+\BIBentrySTDinterwordspacing
 
 \bibitem{TectonicDocumentation}
 \BIBentryALTinterwordspacing

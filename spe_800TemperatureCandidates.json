@@ -1,0 +1,422 @@
+{
+  "requirements": [
+    {
+      "id": "REQ-F-004",
+      "title": "Continue acquisition during downstream processing",
+      "story": "US-004",
+      "ucs": [
+        "UC-004",
+        "UC-006"
+      ],
+      "alloc": "Acquisition boundary",
+      "dep": [
+        "TD-01",
+        "TD-02",
+        "TD-03",
+        "TD-04"
+      ],
+      "text": "For every eligible ADC capture while acquisition is enabled under the approved workload W, the acquisition subsystem shall publish one local TempSample conforming to \\hyperref[Section:TempSample]{the local contract} without waiting for processing or delivery of earlier samples.",
+      "why": "The mission operator needs qualified readings; the acquisition developer needs capture to progress while earlier readings are processed or delivered. No thread, queue algorithm or scheduling architecture is selected.",
+      "accept": "For controlled eligible captures within W, observe one matching contract-complete sample per accepted capture, including when earlier records remain in processing or delivery. Delay the consumer only within the agreed finite-buffer envelope. Invalid/incomplete reads cannot produce Valid temperature. Availability, validity and labelled host-observation age are interpretable from the contract; physical measurement age remains Unknown until its observation basis is established.",
+      "method": "Test",
+      "stim": "Use the controlled ADC fixture, delay processing/delivery within W, and apply known codes, partial captures and driver errors.",
+      "steps": "Trace eligible captures and publication while prior samples are pending, compare raw codes/record identities, and inspect availability, validity and age semantics. Evaluate overload separately under REQ-F-007.",
+      "expected": "Eligible capture/publication progresses without waiting for prior downstream work inside the approved envelope; the record contract is satisfied. This does not prove loss-free operation under arbitrary load or physical conversion-age accuracy.",
+      "ver": "VER-010",
+      "tc": "TC-010",
+      "stories": [
+        "US-004",
+        "US-007"
+      ]
+    },
+    {
+      "id": "REQ-F-005",
+      "title": "Convert with controlled calibration",
+      "story": "US-004",
+      "ucs": [
+        "UC-004"
+      ],
+      "alloc": "Temperature qualification",
+      "dep": [
+        "TD-01"
+      ],
+      "text": "For each captured raw code eligible for conversion, the temperature qualifier shall calculate temperature using the approved sensor/ADC calibration function identified by the active calibration profile.",
+      "why": "Temperature depends on the actual sensor, ADC reference and calibration, not just the 8-bit code.",
+      "accept": "Results match approved calibration vectors within the approved numerical tolerance; missing, incompatible or out-of-range calibration produces an Invalid result with no usable temperature. Physical temperature accuracy remains a separate unresolved evidence need.",
+      "method": "Test",
+      "stim": "Supply approved raw-code/calibration vectors including range boundaries and missing or mismatched profiles.",
+      "steps": "Run qualification against every vector; compare value, proposed unit and calibration identifier; exercise rejected-profile cases.",
+      "expected": "Numerical differences meet the approved tolerance; rejected conversions are Invalid. Simulation does not establish sensor accuracy.",
+      "ver": "VER-011",
+      "tc": "TC-011",
+      "stories": [
+        "US-004"
+      ]
+    },
+    {
+      "id": "REQ-F-006",
+      "title": "Report stale local status",
+      "story": "US-004",
+      "ucs": [
+        "UC-004",
+        "UC-006"
+      ],
+      "alloc": "Local status publication",
+      "dep": [
+        "TD-03"
+      ],
+      "text": "In Live mode, the local status publisher shall mark freshness Stale when elapsed host monotonic time since the last Valid publication exceeds the approved freshness bound S.",
+      "why": "An operator must not confuse an old publication with current information.",
+      "accept": "With the publication timer paused, Stale is observed at the approved boundary within the approved observation uncertainty. Before the first Valid publication, freshness is Unknown. S and the uncertainty remain TBD.",
+      "method": "Test",
+      "stim": "Use a controlled monotonic clock and stop Valid publications; include startup with no Valid data.",
+      "steps": "Observe status before, at and after S and verify the defined strict exceedance rule and startup status.",
+      "expected": "Freshness follows the boundary definition. This checks time since publication, not the age of the physical temperature measurement.",
+      "ver": "VER-012",
+      "tc": "TC-012",
+      "stories": [
+        "US-004"
+      ]
+    },
+    {
+      "id": "REQ-F-007",
+      "title": "Apply bounded overload policy",
+      "story": "US-006",
+      "ucs": [
+        "UC-004",
+        "UC-005"
+      ],
+      "alloc": "Acquisition buffering boundary",
+      "dep": [
+        "TD-04"
+      ],
+      "text": "When the configured acquisition buffer reaches capacity, the subsystem shall apply the approved overflow policy defined in \\hyperref[Section:TemperatureDecisions]{TD-04}.",
+      "why": "Finite buffering cannot guarantee loss-free delivery under unbounded load.",
+      "accept": "Under the approved arrival/burst/service envelope, each overflow disposition matches the chosen policy and its required loss/status accounting. Capacity, policy and counter semantics remain TBD.",
+      "method": "Test",
+      "stim": "Generate controlled bursts while throttling the consumer to fill the configured buffer.",
+      "steps": "Record input identities, queue occupancy, dispositions and reported loss/status; compare with the approved policy.",
+      "expected": "Capacity is respected and every tested overflow is accounted for according to policy; no claim of detecting pre-capture ADC losses.",
+      "ver": "VER-013",
+      "tc": "TC-013",
+      "stories": [
+        "US-006",
+        "US-007"
+      ]
+    },
+    {
+      "id": "REQ-D-002",
+      "title": "Retain replayable sample records",
+      "story": "US-006",
+      "ucs": [
+        "UC-005"
+      ],
+      "alloc": "Recorder boundary",
+      "dep": [
+        "TD-05"
+      ],
+      "text": "During an enabled recording session within the approved workload envelope, the recorder shall persist every TempSample record delivered to its recording input in the approved session-log format.",
+      "why": "A retained input history supports repeatable engineering investigation.",
+      "accept": "Compare recording-input records with retained session records for exact content, order and identities; recording/storage-failure behavior and format remain TBD.",
+      "method": "Test",
+      "stim": "Provide a known bounded record stream with validity/status changes; include an agreed storage-failure case.",
+      "steps": "Capture the recorder input, read the retained log independently and compare records and session metadata.",
+      "expected": "All records accepted under the approved envelope are reproducibly retained; storage failure follows the approved recording policy, not a fabricated successful result.",
+      "ver": "VER-014",
+      "tc": "TC-014",
+      "stories": [
+        "US-006"
+      ]
+    },
+    {
+      "id": "REQ-F-008",
+      "title": "Replay without changing observations",
+      "story": "US-006",
+      "ucs": [
+        "UC-005"
+      ],
+      "alloc": "Replay source boundary",
+      "dep": [
+        "TD-05"
+      ],
+      "text": "The replay source shall deliver the stored TempSample records in their recorded order through the local publication contract while preserving their recorded content.",
+      "why": "Analysts need to reproduce observations without silently rewriting sample identity or history.",
+      "accept": "Compare replayed record bodies with the stored session byte-for-byte or by canonical field comparison; the delivery envelope identifies Replay mode and a new replay-run identity. Live freshness must not be inferred from historical clock values.",
+      "method": "Test",
+      "stim": "Select a controlled recording containing Valid, Invalid and status-transition records.",
+      "steps": "Replay it twice, compare record bodies/order to the original and inspect the Replay delivery envelope.",
+      "expected": "Historical content is unchanged and clearly distinguished from Live observations; replay timing policy remains an owned open decision.",
+      "ver": "VER-015",
+      "tc": "TC-015",
+      "stories": [
+        "US-006"
+      ]
+    },
+    {
+      "id": "REQ-F-009",
+      "title": "Gate recovery on requalification",
+      "story": "US-006",
+      "ucs": [
+        "UC-006"
+      ],
+      "alloc": "Acquisition recovery boundary",
+      "dep": [
+        "TD-02",
+        "TD-06"
+      ],
+      "text": "After an acquisition disconnect or capture fault, the subsystem shall resume Valid publication only after the approved recovery acceptance sequence has completed successfully.",
+      "why": "A reconnect event alone does not prove a new sample is usable.",
+      "accept": "No Valid publication occurs between injected fault and completion of the approved reopen/configuration/calibration/capture checks; a failed requalification keeps publication non-Valid.",
+      "method": "Test",
+      "stim": "Disconnect or fault acquisition, reconnect it and independently fail each approved recovery prerequisite.",
+      "steps": "Trace health/validity transitions and first eligible capture, comparing the gate with the recovery acceptance sequence.",
+      "expected": "Resume is gated on successful requalification; delayed buffered values cannot masquerade as a new live observation.",
+      "ver": "VER-016",
+      "tc": "TC-016",
+      "stories": [
+        "US-006"
+      ]
+    },
+    {
+      "id": "REQ-C-002",
+      "title": "Run on macOS, Windows and Linux",
+      "story": "US-008",
+      "ucs": [
+        "UC-004",
+        "UC-005",
+        "UC-006"
+      ],
+      "alloc": "Host deployment boundary",
+      "dep": [
+        "TD-07"
+      ],
+      "text": "The host application shall satisfy the local publication and session-log contracts on macOS, Windows, and Linux using the approved platform/driver configuration matrix.",
+      "why": "The field engineer explicitly needs all three operating-system families; the mission integrator benefits from a consistent connection contract.",
+      "accept": "Run the same contract vectors and agreed workflows on an approved configuration for each of macOS, Windows and Linux. All three families are required; exact OS versions, processor architectures, driver/library versions and target computers remain TBD.",
+      "method": "Demonstration and test",
+      "stim": "Prepare an approved macOS configuration, Windows configuration and Linux configuration with the same controlled capture/replay vectors.",
+      "steps": "Record each OS, processor, build and driver/library version; run capture, record/replay and recovery contract checks on all three families; compare normalized outputs.",
+      "expected": "Every approved configuration across all three named OS families satisfies the contracts. A missing or unsupported family prevents claiming portability acceptance; the old D2XX guide alone is not compatibility evidence.",
+      "ver": "VER-017",
+      "tc": "TC-017",
+      "stories": [
+        "US-008",
+        "US-005"
+      ]
+    },
+    {
+      "id": "REQ-S-002",
+      "title": "Protect calibration and configuration writes",
+      "story": "US-005",
+      "ucs": [
+        "UC-004",
+        "UC-006"
+      ],
+      "alloc": "Configuration update boundary",
+      "dep": [
+        "TD-08"
+      ],
+      "text": "The configuration update boundary shall reject calibration or acquisition-configuration writes from identities lacking the approved configuration-write authorization.",
+      "why": "Uncontrolled settings can invalidate temperature meaning and repeatability.",
+      "accept": "Authorized/unauthorized identity-role cases yield the approved access matrix outcomes, and rejected operations leave the controlled configuration unchanged. The authorization mechanism and roles remain TBD.",
+      "method": "Test and inspection",
+      "stim": "Attempt a known configuration write using permitted, unprivileged and unauthenticated contexts.",
+      "steps": "Inspect the approved access policy, perform the write attempts and compare configuration before and after each rejection.",
+      "expected": "Unauthorized writes are rejected without configuration modification; no production secrets are needed in fixtures.",
+      "ver": "VER-018",
+      "tc": "TC-018",
+      "stories": [
+        "US-005"
+      ]
+    },
+    {
+      "id": "REQ-Q-002",
+      "title": "Bound host publication latency",
+      "story": "US-004",
+      "ucs": [
+        "UC-004"
+      ],
+      "alloc": "Host capture-to-publication path",
+      "dep": [
+        "TD-03",
+        "TD-04"
+      ],
+      "text": "Under the approved workload W, the subsystem shall make each accepted Live capture available at the local publication observation point within the approved bound L after the host read-completion event.",
+      "why": "A measurable host-bound timing claim is feasible to instrument without pretending USB timestamps are ADC conversion timestamps.",
+      "accept": "For every checked accepted capture in the controlled run, t-publish minus t-read is at most L with the approved clock uncertainty accounted for. L, W, observation resolution and run coverage remain TBD.",
+      "method": "Analysis and test",
+      "stim": "Use the approved workload/burst/consumer-service envelope with traceable host-clock instrumentation.",
+      "steps": "Measure the two defined observation events for each accepted capture; retain raw timing traces and uncertainty/budget analysis.",
+      "expected": "All measured pairs satisfy the approved criterion. This does not establish physical sensor-to-host age or worst-case guarantees beyond the analysis scope.",
+      "ver": "VER-019",
+      "tc": "TC-019",
+      "stories": [
+        "US-004",
+        "US-007"
+      ]
+    },
+    {
+      "id": "REQ-I-002",
+      "title": "Use the selected OMS CAL boundary",
+      "story": "US-005",
+      "ucs": [
+        "UC-004",
+        "UC-006"
+      ],
+      "alloc": "Proposed mission gateway service",
+      "dep": [
+        "TD-09"
+      ],
+      "text": "For OMS Messaging at the approved mission-service boundary, the gateway shall use the selected OMS CAL to exchange messages with the approved OMS platform.",
+      "why": "Conditional source: OMS 2.5 Rev M, Section 7.2.1, STD-000043, if the gateway is adopted as a Tier 1 OMS Service; final applicability is pending \\cite{SPE800OMSStandard25}.",
+      "accept": "Inspect the selected element class/tier and CAL contract; then observe publication/subscription in an approved CAL/platform environment. A simulated consumer only checks project semantics, not CAL conformance.",
+      "method": "Inspection and integration test",
+      "stim": "Supply the selected CAL implementation, approved OMS platform and a controlled mission-message case.",
+      "steps": "Check the contract against the applicable standard clause, then observe the selected CAL calls and platform exchange.",
+      "expected": "The selected messaging path satisfies the approved CAL contract; execution is blocked until baseline, platform and implementation choices are accepted.",
+      "ver": "VER-020",
+      "tc": "TC-020",
+      "stories": [
+        "US-005"
+      ]
+    },
+    {
+      "id": "REQ-I-003",
+      "title": "Control the OMS service contract",
+      "story": "US-005",
+      "ucs": [
+        "UC-004",
+        "UC-006"
+      ],
+      "alloc": "Proposed mission service contract",
+      "dep": [
+        "TD-09"
+      ],
+      "text": "The mission gateway service shall be documented by a version-controlled, non-proprietary Service Contract conforming to the approved OMS Service Contract template revision.",
+      "why": "Conditional source: OMS 2.5 Rev M, Section 7.2.1, STD-000042 for a Tier 1 OMS Service. Temperature/status/time field mappings are project decisions, not invented OMS message definitions \\cite{SPE800OMSStandard25}.",
+      "accept": "Inspect required template sections, selected revision, element/tier, message mappings and applicable VCRM/checklist evidence. Status/freshness/unit mapping and any UCI extensions need explicit authority; all remain TBD.",
+      "method": "Inspection",
+      "stim": "Provide the proposed service contract, selected template, schema and clause-applicability checklist.",
+      "steps": "Review the contract section by section; trace every proposed temperature/status/time field to its local meaning and selected mission schema authority.",
+      "expected": "Required contract content and source mappings are inspectable and approved. Full OMS compliance additionally needs all applicable standard obligations, not only these two candidates.",
+      "ver": "VER-021",
+      "tc": "TC-021",
+      "stories": [
+        "US-005"
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "id": "US-004",
+      "need": "SN-001",
+      "role": "mission operator",
+      "goal": "see current sensor values and their availability, validity, and age",
+      "value": "decide whether to use a reading",
+      "accept": "In agreed Live, invalid, stale, disconnected and Replay scenarios, the mission operator identifies availability, validity and the displayed age with its stated observation event, then makes the agreed use-or-do-not-use decision. Unknown physical measurement age is labelled Unknown; host observation age is not presented as conversion age.",
+      "val": "VAL-004",
+      "vtc": "TC-022",
+      "uc": [
+        "UC-004",
+        "UC-006"
+      ],
+      "req": [
+        "REQ-F-004",
+        "REQ-F-005",
+        "REQ-F-006",
+        "REQ-Q-002"
+      ],
+      "text": "As a mission operator, I need to see current sensor values and their availability, validity, and age so that I can decide whether to use a reading.",
+      "origin": "User-supplied wording; acceptance and allocation proposed"
+    },
+    {
+      "id": "US-007",
+      "need": "SN-004",
+      "text": "As an acquisition developer, I need sensor acquisition to continue while prior samples are processed and delivered so that mission software receives a continuous stream of readings.",
+      "role": "acquisition developer",
+      "goal": "keep acquisition running while prior samples are processed and delivered",
+      "value": "provide mission software with a continuous stream of readings",
+      "origin": "User-supplied wording; acceptance and allocation proposed",
+      "accept": "Within approved workload W and the defined finite-buffer envelope, observe acquisition accepting eligible captures while earlier samples remain in processing or delivery. The stakeholder confirms that the delivered stream supports the intended continuous-reading use. Outside the envelope, overload follows the explicit policy; no unbounded loss-free guarantee is implied.",
+      "val": "VAL-007",
+      "vtc": "TC-025",
+      "req": [
+        "REQ-F-004",
+        "REQ-F-007",
+        "REQ-Q-002"
+      ],
+      "uc": [
+        "UC-004",
+        "UC-005",
+        "UC-006"
+      ]
+    },
+    {
+      "id": "US-008",
+      "need": "SN-005",
+      "text": "As a field engineer, I need the sensor subsystem to run on macOS, Windows, and Linux so that I can use the computers available in the field.",
+      "role": "field engineer",
+      "goal": "run the sensor subsystem on macOS, Windows, and Linux",
+      "value": "use computers available in the field",
+      "origin": "User-supplied wording; acceptance and allocation proposed",
+      "accept": "On an approved version/architecture/driver configuration for each of macOS, Windows and Linux, the field engineer can start and carry out the agreed acquire, record/replay and recovery workflow using documented setup instructions. Contract meaning remains consistent. Specific versions, equipment, participant and usability acceptance details remain TBD.",
+      "val": "VAL-008",
+      "vtc": "TC-026",
+      "req": [
+        "REQ-C-002"
+      ],
+      "uc": [
+        "UC-004",
+        "UC-005",
+        "UC-006"
+      ]
+    },
+    {
+      "id": "US-005",
+      "need": "SN-002",
+      "role": "mission integrator",
+      "goal": "use a documented sensor data and status interface",
+      "value": "replace a sensor or mission consumer without redesigning their connection",
+      "accept": "Using agreed compatible replacement sensor sources and mission consumers, the integrator demonstrates the same documented data/status connection contract without redesigning it. Configuration/calibration changes and compatibility assumptions are recorded. A mock/replay exercise checks replaceability semantics; actual OMS integration still needs the approved baseline and environment.",
+      "val": "VAL-005",
+      "vtc": "TC-023",
+      "uc": [
+        "UC-004",
+        "UC-005",
+        "UC-006"
+      ],
+      "req": [
+        "REQ-C-002",
+        "REQ-S-002",
+        "REQ-I-002",
+        "REQ-I-003"
+      ],
+      "text": "As a mission integrator, I need a documented sensor data and status interface so that I can replace a sensor or mission consumer without redesigning their connection.",
+      "origin": "User-supplied wording; acceptance and allocation proposed"
+    },
+    {
+      "id": "US-006",
+      "need": "SN-003",
+      "role": "test analyst",
+      "goal": "record and replay temperature observations and degraded acquisition behavior",
+      "value": "reproduce and diagnose an observed problem without repeating the physical event",
+      "accept": "Using an agreed retained session, the analyst locates the injected overload/disconnect condition and reproduces the relevant record history; usefulness is assessed by a human, not just file equality.",
+      "val": "VAL-006",
+      "vtc": "TC-024",
+      "uc": [
+        "UC-004",
+        "UC-005",
+        "UC-006"
+      ],
+      "req": [
+        "REQ-F-007",
+        "REQ-D-002",
+        "REQ-F-008",
+        "REQ-F-009"
+      ],
+      "text": "As a test analyst, I want to record and replay temperature observations and degraded acquisition behavior so that I can reproduce and diagnose an observed problem without repeating the physical event.",
+      "origin": "Retained candidate; no conflict with the supplied stories"
+    }
+  ],
+  "story_revision_note": "US-004 and US-005 retain their concept IDs with user-supplied wording; superseded candidate wording removed from active register. US-007/US-008 added. US-006 retained as nonconflicting. No IDs reused."
+}

@@ -22,5 +22,63 @@
     "copy": "evidence/spe_800SensorReference.png",
     "sha256": "b849e049bb84c1778913d7c70d5bce11f7cb97672d0e3edbf492c9d01619591a",
     "authority": "Intended evidence confirmed by requester; not an approved project baseline"
+  },
+  {
+    "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\mseManualStudent-V1.44.pdf",
+    "copy": "evidence/spe_800StudentManual144.pdf",
+    "sha256": "d665c4e6eb6223df267ac84feee6ef2b8474a60db434772e6350337cf9b2ab75",
+    "authority": "Supplied course input; project obligations remain Candidate pending human acceptance"
+  },
+  {
+    "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\sldSPE800Week02-1.pdf",
+    "copy": "evidence/spe_800WeekTwo.pdf",
+    "sha256": "48f3bdd43ac32a1361703270da8f591deb358fa59f53dc8121323b21a11842e5",
+    "authority": "Supplied course input; project obligations remain Candidate pending human acceptance"
+  },
+  {
+    "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\FT245R_Manuals\\FT245R_BitBangMode.pdf",
+    "copy": "evidence/spe_800FTBitBang.pdf",
+    "sha256": "8de646787ea8ea73a73536e5dfa82e4c0c3f8538d94f1d70cbdf43728df91cb6",
+    "authority": "Supplied course input; project obligations remain Candidate pending human acceptance"
+  },
+  {
+    "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\FT245R_Manuals\\FT245R_D2XX_Programmer's_Guide.pdf",
+    "copy": "evidence/spe_800D2XX13.pdf",
+    "sha256": "c6a73f711bded80457c3d851116fab9097ead281f73631b523ee6057e50fce71",
+    "authority": "Supplied course input; project obligations remain Candidate pending human acceptance"
+  },
+  {
+    "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\FT245R_Manuals\\FT245R_FIFO_Basics.pdf",
+    "copy": "evidence/spe_800FTFIFO.pdf",
+    "sha256": "724d663f553e86b25f91f7001f4f5e637b89feb3fb2665cfc90ca9fd8ced28ad",
+    "authority": "Supplied course input; project obligations remain Candidate pending human acceptance"
+  },
+  {
+    "source": "https://github.com/open-arsenal/oms/blob/726272bd0390982a759c91a9cf4e13b81c2b510b/docs_official/01_OMSC-VDD-001_RevM_VersionDescriptionDocument_DandD_v2_5.docx",
+    "copy": "evidence/spe_80001_OMSC-VDD-001_RevM_VersionDescriptionDocument_DandD_v2_5.docx",
+    "sha256": "e66399a1f757b3c6eb10309f2b9b547a0d31772cf38b78306301606bb54abd58",
+    "access_date": "2026-11-23",
+    "authority": "Official public source; researched baseline, not a project-selected conformance baseline"
+  },
+  {
+    "source": "https://github.com/open-arsenal/oms/blob/726272bd0390982a759c91a9cf4e13b81c2b510b/docs_official/02_OMSC-STD-001_RevM_OMS_Standard_DandD_v2_5.docx",
+    "copy": "evidence/spe_80002_OMSC-STD-001_RevM_OMS_Standard_DandD_v2_5.docx",
+    "sha256": "976b3f1acd757b3f68a5cc84101ffc177a864e616cd678f6e9f5800582d6d3ed",
+    "access_date": "2026-11-23",
+    "authority": "Official public source; researched baseline, not a project-selected conformance baseline"
+  },
+  {
+    "source": "https://github.com/open-arsenal/oms/blob/726272bd0390982a759c91a9cf4e13b81c2b510b/docs_official/04_OMSC-SPC-001_RevL_CAL_Specification_DandD_v2_5.docx",
+    "copy": "evidence/spe_80004_OMSC-SPC-001_RevL_CAL_Specification_DandD_v2_5.docx",
+    "sha256": "438142de1839d6c9adf5630a7948aa911457a9dde759b40b965bbbcfb72c1342",
+    "access_date": "2026-11-23",
+    "authority": "Official public source; researched baseline, not a project-selected conformance baseline"
+  },
+  {
+    "source": "https://github.com/open-arsenal/oms/blob/726272bd0390982a759c91a9cf4e13b81c2b510b/docs_official/20_OMSC-SPC-013_RevB_LanguageAgnostic_CAL_Specification_DandD_v2_5.docx",
+    "copy": "evidence/spe_80020_OMSC-SPC-013_RevB_LanguageAgnostic_CAL_Specification_DandD_v2_5.docx",
+    "sha256": "b1c3c07872570fb4f2c84fd819076b1b588148ef28225f5a8e23433efe94b1a7",
+    "access_date": "2026-11-23",
+    "authority": "Official public source; researched baseline, not a project-selected conformance baseline"
   }
 ]

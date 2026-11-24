@@ -1,14 +1,11 @@
 \chapter{Use Cases}
 \ChapterLabel{UseCases}
 
-\begin{dsnNote}[Project status: pending definition]
-No project-specific artifact or result is established in this chapter.
-The following retained template guidance and examples are instructional only.
-Example IDs, priorities, statuses, implementation versions, PASS markings and
-results are not claims about \ProjectName. No project approval, implementation,
-test execution, verification, validation, or release is implied.
-See \hyperref[Table:InitializationGaps]{the reviewed gaps} and
-\hyperref[Section:ProjectExecutionPlan]{the dependency order}.
+\begin{dsnNote}[Project candidates and retained examples]
+The temperature-sensor assignment artifacts below are Candidate / Pending and
+await human acceptance. Later service-request examples retain their original
+IDs for template provenance; they are not this project's implementation or results.
+No passing product evidence or OMS conformance is claimed.
 \end{dsnNote}
 
 \section{Chapter Responsibility}
@@ -24,6 +21,66 @@ Include preconditions, trigger, main flow, alternate or exception flows, and
 postconditions. Maintain the canonical relationships among stories,
 requirements, use cases, and tests in \ChapterRef{Traceability}.
 
+\section{Temperature Use-Case Model}
+\label{Section:TemperatureUseCases}
+Figure~\ref{Figure:TemperatureUseCases} is the small assignment model;
+each use-case identifier links to its own table. Associations are orthogonal.
+Acquisition-developer and field-engineer supporting roles appear in the tables
+and validation plans; the diagram shows primary operational associations.
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\input{TikZ/spe_800UseCases/spe_800TemperatureUseCases.tex}}
+\caption{Temperature assignment use cases and primary external actor associations.}
+\label{Figure:TemperatureUseCases}\end{figure}
+\Needspace{0.66\textheight}
+\subsection{Acquire and monitor temperature}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Acquire and monitor temperature candidate use case\label{Table:TempUC004}}\\
+\toprule
+Identifier & \UseCaseID{UC-004}\\
+Related stories & \UserStoryRef{US-004}, \UserStoryRef{US-005}, \UserStoryRef{US-006}, \UserStoryRef{US-007}, \UserStoryRef{US-008}\\
+Actors & Mission operator; mission consumer; supporting acquisition developer and field engineer\\
+Trigger & Operator starts an authorized Live run.\\
+Preconditions & Approved capture fixture/configuration/calibration and a selected local contract are available; actual mission publication requires TD-09.\\
+Normal flow & Authorize configuration; initialize capture; obtain and qualify raw observations while earlier samples are processed/delivered within W; convert eligible codes; expose local records/status; when selected, exchange mission products through the approved contract.\\
+Alternative / failure flows & Capture/calibration failure exposes non-Valid status; stopped publications become Stale; overload follows the chosen policy; missing OMS mapping keeps mission conformance pending without blocking local review.\\
+Postconditions & Operator can inspect temperature/quality context; captured records retain identities and failure status is explicit.\\
+Mapped requirements & \RequirementRef{REQ-F-004}, \RequirementRef{REQ-F-005}, \RequirementRef{REQ-F-006}, \RequirementRef{REQ-F-007}, \RequirementRef{REQ-C-002}, \RequirementRef{REQ-S-002}, \RequirementRef{REQ-Q-002}, \RequirementRef{REQ-I-002}, \RequirementRef{REQ-I-003}\\
+Checks & \TestCaseRef{TC-010}, \TestCaseRef{TC-011}, \TestCaseRef{TC-012}, \TestCaseRef{TC-013}, \TestCaseRef{TC-017}, \TestCaseRef{TC-018}, \TestCaseRef{TC-019}, \TestCaseRef{TC-020}, \TestCaseRef{TC-021}\\
+\bottomrule\end{tabularx}
+\Needspace{0.66\textheight}
+\subsection{Record and replay a session}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Record and replay a session candidate use case\label{Table:TempUC005}}\\
+\toprule
+Identifier & \UseCaseID{UC-005}\\
+Related stories & \UserStoryRef{US-005}, \UserStoryRef{US-006}, \UserStoryRef{US-007}, \UserStoryRef{US-008}\\
+Actors & Test analyst; supporting field engineer and acquisition developer\\
+Trigger & Analyst enables recording or selects a retained session.\\
+Preconditions & Approved log contract, access, workload and recording/replay policies are available.\\
+Normal flow & Record accepted input records with configuration context; close/select the retained session; replay through the same local contract in a labelled Replay delivery context; compare the reproduced history.\\
+Alternative / failure flows & Storage errors follow the approved failure policy; malformed/unsupported sessions are rejected; overload is accounted for; replay does not masquerade as Live capture.\\
+Postconditions & A retained/replayed history supports diagnosis; actual reproduction usefulness still needs stakeholder validation.\\
+Mapped requirements & \RequirementRef{REQ-F-007}, \RequirementRef{REQ-D-002}, \RequirementRef{REQ-F-008}, \RequirementRef{REQ-C-002}\\
+Checks & \TestCaseRef{TC-013}, \TestCaseRef{TC-014}, \TestCaseRef{TC-015}, \TestCaseRef{TC-017}\\
+\bottomrule\end{tabularx}
+\Needspace{0.66\textheight}
+\subsection{Recover acquisition safely}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Recover acquisition safely candidate use case\label{Table:TempUC006}}\\
+\toprule
+Identifier & \UseCaseID{UC-006}\\
+Related stories & \UserStoryRef{US-004}, \UserStoryRef{US-005}, \UserStoryRef{US-006}, \UserStoryRef{US-007}, \UserStoryRef{US-008}\\
+Actors & Mission operator; test analyst; mission consumer; supporting field engineer and acquisition developer\\
+Trigger & Capture disconnect or a capture fault is detected.\\
+Preconditions & Failure indicators and the approved recovery sequence are defined; authorized access is available.\\
+Normal flow & Expose non-Valid acquisition health; re-establish the device path; reapply authorized configuration/calibration; perform the approved capture checks; resume Valid publication only after requalification.\\
+Alternative / failure flows & Unavailable device or failed configuration/calibration/capture checks keep the run non-Valid; stale history cannot become a new Live observation; mission status follows the selected mapping.\\
+Postconditions & The run either resumes with newly qualified observations or remains visibly non-Valid; no recovery pass is presumed.\\
+Mapped requirements & \RequirementRef{REQ-F-004}, \RequirementRef{REQ-F-006}, \RequirementRef{REQ-F-009}, \RequirementRef{REQ-C-002}, \RequirementRef{REQ-S-002}, \RequirementRef{REQ-I-002}, \RequirementRef{REQ-I-003}\\
+Checks & \TestCaseRef{TC-010}, \TestCaseRef{TC-012}, \TestCaseRef{TC-016}, \TestCaseRef{TC-017}, \TestCaseRef{TC-018}, \TestCaseRef{TC-020}, \TestCaseRef{TC-021}\\
+\bottomrule\end{tabularx}
+
+\section{Retained Template Guidance and Examples}
 \section[High-Level Use Case Diagram]{\hspace{0.5em}High-Level Use Case Diagram}
 Show the system boundary, primary actors, and major user goals before the
 detailed use-case tables. Replace the generic example with project-specific

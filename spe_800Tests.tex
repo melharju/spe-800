@@ -1,14 +1,11 @@
 \chapter{Tests}
 \ChapterLabel{Tests}
 
-\begin{dsnNote}[Project status: pending definition]
-No project-specific artifact or result is established in this chapter.
-The following retained template guidance and examples are instructional only.
-Example IDs, priorities, statuses, implementation versions, PASS markings and
-results are not claims about \ProjectName. No project approval, implementation,
-test execution, verification, validation, or release is implied.
-See \hyperref[Table:InitializationGaps]{the reviewed gaps} and
-\hyperref[Section:ProjectExecutionPlan]{the dependency order}.
+\begin{dsnNote}[Project candidates and retained examples]
+The temperature-sensor assignment artifacts below are Candidate / Pending and
+await human acceptance. Later service-request examples retain their original
+IDs for template provenance; they are not this project's implementation or results.
+No passing product evidence or OMS conformance is claimed.
 \end{dsnNote}
 
 \section{Chapter Responsibility}
@@ -19,9 +16,247 @@ Define repeatable procedures that produce objective evidence.
 
 \section{How to Use This Chapter}
 Define repeatable test cases, levels, environments, data, entry conditions, procedures, expected results, and result recording. Tests produce evidence; they do not replace verification or validation.
+\section{Planned Temperature Check Specifications}
+\label{Section:TemperatureTests}
+All checks are Planned / Not executed. Retain controlled source/build, OS,
+driver, fixture, sensor/ADC/FT245R, wiring, calibration/configuration and clock
+identities, input and output observations, uncertainty and reviewer disposition.
+Replay/mock checks do not establish hardware timing or actual CAL conformance.
+New field validation covers macOS, Windows and Linux; their exact configurations
+are unresolved. Stakeholder exercises assess intended benefit, not only schema equality.
+\Needspace{0.66\textheight}
+\subsection{TC-010: Continue acquisition during downstream processing}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Planned TC-010\label{Table:PlannedTC010}}\\
+\toprule
+Identifier & \TestCaseID{TC-010}\\
+Links & \RequirementRef{REQ-F-004}; \VerificationRef{VER-010}; \UserStoryRef{US-004}, \UserStoryRef{US-007}\\
+Method / prerequisites & Test; resolve \hyperref[Decision:TD-01]{TD-01}, \hyperref[Decision:TD-02]{TD-02}, \hyperref[Decision:TD-03]{TD-03}, \hyperref[Decision:TD-04]{TD-04}.\\
+Stimulus & Use the controlled ADC fixture, delay processing/delivery within W, and apply known codes, partial captures and driver errors.\\
+Procedure & Trace eligible captures and publication while prior samples are pending, compare raw codes/record identities, and inspect availability, validity and age semantics. Evaluate overload separately under REQ-F-007.\\
+Expected observation & Eligible capture/publication progresses without waiting for prior downstream work inside the approved envelope; the record contract is satisfied. This does not prove loss-free operation under arbitrary load or physical conversion-age accuracy.\\
+Acceptance & For controlled eligible captures within W, observe one matching contract-complete sample per accepted capture, including when earlier records remain in processing or delivery. Delay the consumer only within the agreed finite-buffer envelope. Invalid/incomplete reads cannot produce Valid temperature. Availability, validity and labelled host-observation age are interpretable from the contract; physical measurement age remains Unknown until its observation basis is established.\\
+Actual result / evidence & \StatusPending; not executed; no pass claimed.\\
+\bottomrule\end{tabularx}
+\Needspace{0.66\textheight}
+\subsection{TC-011: Convert with controlled calibration}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Planned TC-011\label{Table:PlannedTC011}}\\
+\toprule
+Identifier & \TestCaseID{TC-011}\\
+Links & \RequirementRef{REQ-F-005}; \VerificationRef{VER-011}; \UserStoryRef{US-004}\\
+Method / prerequisites & Test; resolve \hyperref[Decision:TD-01]{TD-01}.\\
+Stimulus & Supply approved raw-code/calibration vectors including range boundaries and missing or mismatched profiles.\\
+Procedure & Run qualification against every vector; compare value, proposed unit and calibration identifier; exercise rejected-profile cases.\\
+Expected observation & Numerical differences meet the approved tolerance; rejected conversions are Invalid. Simulation does not establish sensor accuracy.\\
+Acceptance & Results match approved calibration vectors within the approved numerical tolerance; missing, incompatible or out-of-range calibration produces an Invalid result with no usable temperature. Physical temperature accuracy remains a separate unresolved evidence need.\\
+Actual result / evidence & \StatusPending; not executed; no pass claimed.\\
+\bottomrule\end{tabularx}
+\Needspace{0.66\textheight}
+\subsection{TC-012: Report stale local status}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Planned TC-012\label{Table:PlannedTC012}}\\
+\toprule
+Identifier & \TestCaseID{TC-012}\\
+Links & \RequirementRef{REQ-F-006}; \VerificationRef{VER-012}; \UserStoryRef{US-004}\\
+Method / prerequisites & Test; resolve \hyperref[Decision:TD-03]{TD-03}.\\
+Stimulus & Use a controlled monotonic clock and stop Valid publications; include startup with no Valid data.\\
+Procedure & Observe status before, at and after S and verify the defined strict exceedance rule and startup status.\\
+Expected observation & Freshness follows the boundary definition. This checks time since publication, not the age of the physical temperature measurement.\\
+Acceptance & With the publication timer paused, Stale is observed at the approved boundary within the approved observation uncertainty. Before the first Valid publication, freshness is Unknown. S and the uncertainty remain TBD.\\
+Actual result / evidence & \StatusPending; not executed; no pass claimed.\\
+\bottomrule\end{tabularx}
+\Needspace{0.66\textheight}
+\subsection{TC-013: Apply bounded overload policy}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Planned TC-013\label{Table:PlannedTC013}}\\
+\toprule
+Identifier & \TestCaseID{TC-013}\\
+Links & \RequirementRef{REQ-F-007}; \VerificationRef{VER-013}; \UserStoryRef{US-006}, \UserStoryRef{US-007}\\
+Method / prerequisites & Test; resolve \hyperref[Decision:TD-04]{TD-04}.\\
+Stimulus & Generate controlled bursts while throttling the consumer to fill the configured buffer.\\
+Procedure & Record input identities, queue occupancy, dispositions and reported loss/status; compare with the approved policy.\\
+Expected observation & Capacity is respected and every tested overflow is accounted for according to policy; no claim of detecting pre-capture ADC losses.\\
+Acceptance & Under the approved arrival/burst/service envelope, each overflow disposition matches the chosen policy and its required loss/status accounting. Capacity, policy and counter semantics remain TBD.\\
+Actual result / evidence & \StatusPending; not executed; no pass claimed.\\
+\bottomrule\end{tabularx}
+\Needspace{0.66\textheight}
+\subsection{TC-014: Retain replayable sample records}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Planned TC-014\label{Table:PlannedTC014}}\\
+\toprule
+Identifier & \TestCaseID{TC-014}\\
+Links & \RequirementRef{REQ-D-002}; \VerificationRef{VER-014}; \UserStoryRef{US-006}\\
+Method / prerequisites & Test; resolve \hyperref[Decision:TD-05]{TD-05}.\\
+Stimulus & Provide a known bounded record stream with validity/status changes; include an agreed storage-failure case.\\
+Procedure & Capture the recorder input, read the retained log independently and compare records and session metadata.\\
+Expected observation & All records accepted under the approved envelope are reproducibly retained; storage failure follows the approved recording policy, not a fabricated successful result.\\
+Acceptance & Compare recording-input records with retained session records for exact content, order and identities; recording/storage-failure behavior and format remain TBD.\\
+Actual result / evidence & \StatusPending; not executed; no pass claimed.\\
+\bottomrule\end{tabularx}
+\Needspace{0.66\textheight}
+\subsection{TC-015: Replay without changing observations}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Planned TC-015\label{Table:PlannedTC015}}\\
+\toprule
+Identifier & \TestCaseID{TC-015}\\
+Links & \RequirementRef{REQ-F-008}; \VerificationRef{VER-015}; \UserStoryRef{US-006}\\
+Method / prerequisites & Test; resolve \hyperref[Decision:TD-05]{TD-05}.\\
+Stimulus & Select a controlled recording containing Valid, Invalid and status-transition records.\\
+Procedure & Replay it twice, compare record bodies/order to the original and inspect the Replay delivery envelope.\\
+Expected observation & Historical content is unchanged and clearly distinguished from Live observations; replay timing policy remains an owned open decision.\\
+Acceptance & Compare replayed record bodies with the stored session byte-for-byte or by canonical field comparison; the delivery envelope identifies Replay mode and a new replay-run identity. Live freshness must not be inferred from historical clock values.\\
+Actual result / evidence & \StatusPending; not executed; no pass claimed.\\
+\bottomrule\end{tabularx}
+\Needspace{0.66\textheight}
+\subsection{TC-016: Gate recovery on requalification}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Planned TC-016\label{Table:PlannedTC016}}\\
+\toprule
+Identifier & \TestCaseID{TC-016}\\
+Links & \RequirementRef{REQ-F-009}; \VerificationRef{VER-016}; \UserStoryRef{US-006}\\
+Method / prerequisites & Test; resolve \hyperref[Decision:TD-02]{TD-02}, \hyperref[Decision:TD-06]{TD-06}.\\
+Stimulus & Disconnect or fault acquisition, reconnect it and independently fail each approved recovery prerequisite.\\
+Procedure & Trace health/validity transitions and first eligible capture, comparing the gate with the recovery acceptance sequence.\\
+Expected observation & Resume is gated on successful requalification; delayed buffered values cannot masquerade as a new live observation.\\
+Acceptance & No Valid publication occurs between injected fault and completion of the approved reopen/configuration/calibration/capture checks; a failed requalification keeps publication non-Valid.\\
+Actual result / evidence & \StatusPending; not executed; no pass claimed.\\
+\bottomrule\end{tabularx}
+\Needspace{0.66\textheight}
+\subsection{TC-017: Run on macOS, Windows and Linux}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Planned TC-017\label{Table:PlannedTC017}}\\
+\toprule
+Identifier & \TestCaseID{TC-017}\\
+Links & \RequirementRef{REQ-C-002}; \VerificationRef{VER-017}; \UserStoryRef{US-008}, \UserStoryRef{US-005}\\
+Method / prerequisites & Demonstration and test; resolve \hyperref[Decision:TD-07]{TD-07}.\\
+Stimulus & Prepare an approved macOS configuration, Windows configuration and Linux configuration with the same controlled capture/replay vectors.\\
+Procedure & Record each OS, processor, build and driver/library version; run capture, record/replay and recovery contract checks on all three families; compare normalized outputs.\\
+Expected observation & Every approved configuration across all three named OS families satisfies the contracts. A missing or unsupported family prevents claiming portability acceptance; the old D2XX guide alone is not compatibility evidence.\\
+Acceptance & Run the same contract vectors and agreed workflows on an approved configuration for each of macOS, Windows and Linux. All three families are required; exact OS versions, processor architectures, driver/library versions and target computers remain TBD.\\
+Actual result / evidence & \StatusPending; not executed; no pass claimed.\\
+\bottomrule\end{tabularx}
+\Needspace{0.66\textheight}
+\subsection{TC-018: Protect calibration and configuration writes}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Planned TC-018\label{Table:PlannedTC018}}\\
+\toprule
+Identifier & \TestCaseID{TC-018}\\
+Links & \RequirementRef{REQ-S-002}; \VerificationRef{VER-018}; \UserStoryRef{US-005}\\
+Method / prerequisites & Test and inspection; resolve \hyperref[Decision:TD-08]{TD-08}.\\
+Stimulus & Attempt a known configuration write using permitted, unprivileged and unauthenticated contexts.\\
+Procedure & Inspect the approved access policy, perform the write attempts and compare configuration before and after each rejection.\\
+Expected observation & Unauthorized writes are rejected without configuration modification; no production secrets are needed in fixtures.\\
+Acceptance & Authorized/unauthorized identity-role cases yield the approved access matrix outcomes, and rejected operations leave the controlled configuration unchanged. The authorization mechanism and roles remain TBD.\\
+Actual result / evidence & \StatusPending; not executed; no pass claimed.\\
+\bottomrule\end{tabularx}
+\Needspace{0.66\textheight}
+\subsection{TC-019: Bound host publication latency}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Planned TC-019\label{Table:PlannedTC019}}\\
+\toprule
+Identifier & \TestCaseID{TC-019}\\
+Links & \RequirementRef{REQ-Q-002}; \VerificationRef{VER-019}; \UserStoryRef{US-004}, \UserStoryRef{US-007}\\
+Method / prerequisites & Analysis and test; resolve \hyperref[Decision:TD-03]{TD-03}, \hyperref[Decision:TD-04]{TD-04}.\\
+Stimulus & Use the approved workload/burst/consumer-service envelope with traceable host-clock instrumentation.\\
+Procedure & Measure the two defined observation events for each accepted capture; retain raw timing traces and uncertainty/budget analysis.\\
+Expected observation & All measured pairs satisfy the approved criterion. This does not establish physical sensor-to-host age or worst-case guarantees beyond the analysis scope.\\
+Acceptance & For every checked accepted capture in the controlled run, t-publish minus t-read is at most L with the approved clock uncertainty accounted for. L, W, observation resolution and run coverage remain TBD.\\
+Actual result / evidence & \StatusPending; not executed; no pass claimed.\\
+\bottomrule\end{tabularx}
+\Needspace{0.66\textheight}
+\subsection{TC-020: Use the selected OMS CAL boundary}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Planned TC-020\label{Table:PlannedTC020}}\\
+\toprule
+Identifier & \TestCaseID{TC-020}\\
+Links & \RequirementRef{REQ-I-002}; \VerificationRef{VER-020}; \UserStoryRef{US-005}\\
+Method / prerequisites & Inspection and integration test; resolve \hyperref[Decision:TD-09]{TD-09}.\\
+Stimulus & Supply the selected CAL implementation, approved OMS platform and a controlled mission-message case.\\
+Procedure & Check the contract against the applicable standard clause, then observe the selected CAL calls and platform exchange.\\
+Expected observation & The selected messaging path satisfies the approved CAL contract; execution is blocked until baseline, platform and implementation choices are accepted.\\
+Acceptance & Inspect the selected element class/tier and CAL contract; then observe publication/subscription in an approved CAL/platform environment. A simulated consumer only checks project semantics, not CAL conformance.\\
+Actual result / evidence & \StatusPending; not executed; no pass claimed.\\
+\bottomrule\end{tabularx}
+\Needspace{0.66\textheight}
+\subsection{TC-021: Control the OMS service contract}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Planned TC-021\label{Table:PlannedTC021}}\\
+\toprule
+Identifier & \TestCaseID{TC-021}\\
+Links & \RequirementRef{REQ-I-003}; \VerificationRef{VER-021}; \UserStoryRef{US-005}\\
+Method / prerequisites & Inspection; resolve \hyperref[Decision:TD-09]{TD-09}.\\
+Stimulus & Provide the proposed service contract, selected template, schema and clause-applicability checklist.\\
+Procedure & Review the contract section by section; trace every proposed temperature/status/time field to its local meaning and selected mission schema authority.\\
+Expected observation & Required contract content and source mappings are inspectable and approved. Full OMS compliance additionally needs all applicable standard obligations, not only these two candidates.\\
+Acceptance & Inspect required template sections, selected revision, element/tier, message mappings and applicable VCRM/checklist evidence. Status/freshness/unit mapping and any UCI extensions need explicit authority; all remain TBD.\\
+Actual result / evidence & \StatusPending; not executed; no pass claimed.\\
+\bottomrule\end{tabularx}
+\Needspace{0.66\textheight}
+\subsection{TC-022: stakeholder exercise}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Planned TC-022\label{Table:PlannedTC022}}\\
+\toprule
+Identifier & \TestCaseID{TC-022}\\
+Links & \UserStoryRef{US-004}; \ValidationRef{VAL-004}; \RequirementRef{REQ-F-004}, \RequirementRef{REQ-F-005}, \RequirementRef{REQ-F-006}, \RequirementRef{REQ-Q-002}\\
+Prerequisites & Agree participant, controlled configuration, scenario and acceptance details. Resolve applicable open limits/policies and approved mission environment where needed.\\
+Stimulus and steps & Present the agreed normal/degraded/replacement/host-platform scenario for the mission operator. Ask the stakeholder to pursue the story goal without coaching; retain actual decisions, observations and feedback.\\
+Acceptance & In agreed Live, invalid, stale, disconnected and Replay scenarios, the mission operator identifies availability, validity and the displayed age with its stated observation event, then makes the agreed use-or-do-not-use decision. Unknown physical measurement age is labelled Unknown; host observation age is not presented as conversion age.\\
+Actual result / evidence & \StatusPending; actual participant, observation and disposition not yet recorded.\\
+\bottomrule\end{tabularx}
+\Needspace{0.66\textheight}
+\subsection{TC-025: stakeholder exercise}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Planned TC-025\label{Table:PlannedTC025}}\\
+\toprule
+Identifier & \TestCaseID{TC-025}\\
+Links & \UserStoryRef{US-007}; \ValidationRef{VAL-007}; \RequirementRef{REQ-F-004}, \RequirementRef{REQ-F-007}, \RequirementRef{REQ-Q-002}\\
+Prerequisites & Agree participant, controlled configuration, scenario and acceptance details. Resolve applicable open limits/policies and approved mission environment where needed.\\
+Stimulus and steps & Present the agreed normal/degraded/replacement/host-platform scenario for the acquisition developer. Ask the stakeholder to pursue the story goal without coaching; retain actual decisions, observations and feedback.\\
+Acceptance & Within approved workload W and the defined finite-buffer envelope, observe acquisition accepting eligible captures while earlier samples remain in processing or delivery. The stakeholder confirms that the delivered stream supports the intended continuous-reading use. Outside the envelope, overload follows the explicit policy; no unbounded loss-free guarantee is implied.\\
+Actual result / evidence & \StatusPending; actual participant, observation and disposition not yet recorded.\\
+\bottomrule\end{tabularx}
+\Needspace{0.66\textheight}
+\subsection{TC-026: stakeholder exercise}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Planned TC-026\label{Table:PlannedTC026}}\\
+\toprule
+Identifier & \TestCaseID{TC-026}\\
+Links & \UserStoryRef{US-008}; \ValidationRef{VAL-008}; \RequirementRef{REQ-C-002}\\
+Prerequisites & Agree participant, controlled configuration, scenario and acceptance details. Resolve applicable open limits/policies and approved mission environment where needed.\\
+Stimulus and steps & Present the agreed normal/degraded/replacement/host-platform scenario for the field engineer. Ask the stakeholder to pursue the story goal without coaching; retain actual decisions, observations and feedback.\\
+Acceptance & On an approved version/architecture/driver configuration for each of macOS, Windows and Linux, the field engineer can start and carry out the agreed acquire, record/replay and recovery workflow using documented setup instructions. Contract meaning remains consistent. Specific versions, equipment, participant and usability acceptance details remain TBD.\\
+Actual result / evidence & \StatusPending; actual participant, observation and disposition not yet recorded.\\
+\bottomrule\end{tabularx}
+\Needspace{0.66\textheight}
+\subsection{TC-023: stakeholder exercise}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Planned TC-023\label{Table:PlannedTC023}}\\
+\toprule
+Identifier & \TestCaseID{TC-023}\\
+Links & \UserStoryRef{US-005}; \ValidationRef{VAL-005}; \RequirementRef{REQ-C-002}, \RequirementRef{REQ-S-002}, \RequirementRef{REQ-I-002}, \RequirementRef{REQ-I-003}\\
+Prerequisites & Agree participant, controlled configuration, scenario and acceptance details. Resolve applicable open limits/policies and approved mission environment where needed.\\
+Stimulus and steps & Present the agreed normal/degraded/replacement/host-platform scenario for the mission integrator. Ask the stakeholder to pursue the story goal without coaching; retain actual decisions, observations and feedback.\\
+Acceptance & Using agreed compatible replacement sensor sources and mission consumers, the integrator demonstrates the same documented data/status connection contract without redesigning it. Configuration/calibration changes and compatibility assumptions are recorded. A mock/replay exercise checks replaceability semantics; actual OMS integration still needs the approved baseline and environment.\\
+Actual result / evidence & \StatusPending; actual participant, observation and disposition not yet recorded.\\
+\bottomrule\end{tabularx}
+\Needspace{0.66\textheight}
+\subsection{TC-024: stakeholder exercise}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Planned TC-024\label{Table:PlannedTC024}}\\
+\toprule
+Identifier & \TestCaseID{TC-024}\\
+Links & \UserStoryRef{US-006}; \ValidationRef{VAL-006}; \RequirementRef{REQ-F-007}, \RequirementRef{REQ-D-002}, \RequirementRef{REQ-F-008}, \RequirementRef{REQ-F-009}\\
+Prerequisites & Agree participant, controlled configuration, scenario and acceptance details. Resolve applicable open limits/policies and approved mission environment where needed.\\
+Stimulus and steps & Present the agreed normal/degraded/replacement/host-platform scenario for the test analyst. Ask the stakeholder to pursue the story goal without coaching; retain actual decisions, observations and feedback.\\
+Acceptance & Using an agreed retained session, the analyst locates the injected overload/disconnect condition and reproduces the relevant record history; usefulness is assessed by a human, not just file equality.\\
+Actual result / evidence & \StatusPending; actual participant, observation and disposition not yet recorded.\\
+\bottomrule\end{tabularx}
+
+\section{Retained Template Guidance and Examples}
 \section{Example Test Cases}
 \begin{tabularx}{\linewidth}{L{2.1cm}L{3.0cm}YL{5.0cm}}
-\caption{Test Case Examples\label{Table:TestCaseExamples}}\\
+\caption{Template Example: Test Case Examples\label{Table:TestCaseExamples}}\\
 \toprule
 \textbf{ID} & \textbf{Mapped Requirement} & \textbf{Procedure} & \textbf{Expected Result}\\
 \midrule

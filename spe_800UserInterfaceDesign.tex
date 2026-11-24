@@ -1,14 +1,11 @@
 \chapter{User Interface Design}
 \ChapterLabel{UserInterfaceDesign}
 
-\begin{dsnNote}[Project status: pending definition]
-No project-specific artifact or result is established in this chapter.
-The following retained template guidance and examples are instructional only.
-Example IDs, priorities, statuses, implementation versions, PASS markings and
-results are not claims about \ProjectName. No project approval, implementation,
-test execution, verification, validation, or release is implied.
-See \hyperref[Table:InitializationGaps]{the reviewed gaps} and
-\hyperref[Section:ProjectExecutionPlan]{the dependency order}.
+\begin{dsnNote}[Project candidates and retained examples]
+The temperature-sensor assignment artifacts below are Candidate / Pending and
+await human acceptance. Later service-request examples retain their original
+IDs for template provenance; they are not this project's implementation or results.
+No passing product evidence or OMS conformance is claimed.
 \end{dsnNote}
 
 \section{Chapter Responsibility}
@@ -19,5 +16,106 @@ Define how people interact with the system and understand its state.
 
 \section{How to Use This Chapter}
 Describe personas, primary screens or workflows, interaction rules, feedback, accessibility, and essential states. Include wireframes or prototypes where they resolve meaningful ambiguity.
+\section{Candidate Local Temperature Contract}
+\label{Section:TempSample}
+\index{temperature sample}
+TempSample v0.1 is a \emph{project proposal}, not an OMS message. A session
+identifies a capture/configuration run. An ordinal sequence is assigned after
+an accepted host capture and increases within that session; restart creates a
+new session. It detects missing records after assignment, not unobserved ADC
+conversions. Width/rollover and encoding are TBD.
+
+The proposed record carries session/sequence identity, raw code (0--255 for a
+captured 8-bit value), sensor/calibration identifiers, temperature (proposed
+unit degrees Celsius), validity, host-read timestamp and clock identity.
+Temperature is null for an invalid conversion. Valid means the approved
+capture contract and calibration checks succeeded; it does not independently
+prove physical sensor accuracy. Invalid covers failed qualification and
+unusable calibration; the actual detection boundary needs controlled hardware
+evidence. A failed capture produces acquisition status, not a fabricated byte.
+
+Local current status separates measurement validity, freshness and acquisition
+health. Fresh/Stale measures elapsed time since the last Valid local publication
+in Live mode; before one exists it is Unknown. Faulted/Disconnected/Recovering/
+Overloaded are proposed health cues, not OMS ServiceStatus enumerations.
+The approved schema must make combinations and null values unambiguous.
+Host read completion (t-read) and first availability at the local consumer
+observation point (t-publish) share an instrumented host monotonic clock.
+Neither is asserted to be the physical conversion event.
+
+The delivery envelope identifies Live versus Replay and the replay-run identity.
+Replay preserves the historical record body and clock context; it cannot be
+presented as a new Live physical observation. Log encoding, timing policy,
+security/retention, sample rate and calibration details remain open.
+These definitions support \RequirementRef{REQ-F-004} through their individual
+trace links, not an assumed approved numeric contract.
+
+
+\paragraph{Availability and age.}
+The availability cue uses the approved acquisition health interpretation.
+An age value identifies its originating observation event, clock and uncertainty.
+The initial host-observation age proposal is elapsed host monotonic time since
+t-read; it is labelled as such. Physical conversion/measurement age is Unknown
+unless TD-02/TD-03 establish the relevant event and transport uncertainty.
+Freshness since the last Valid publication is a different quantity and is not
+silently substituted for physical measurement age. These semantics support
+\UserStoryRef{US-004} without inventing an unobservable hardware timestamp.
+
+\paragraph{Continuous acquisition boundary.}
+\UserStoryRef{US-007} requires acquisition to progress while older samples are
+processed and delivered within the approved workload and capacity envelope.
+
+The candidate \RequirementRef{REQ-F-004} records that behavior; no thread count,
+buffer algorithm or other detailed architecture is selected. At overload,
+\RequirementRef{REQ-F-007} governs the explicit policy rather than an
+unbounded loss-free promise.
+
+\section{OMS Research and Applicability Recommendation}
+\label{Section:OMSResearch}
+The requester requires OMS-oriented requirements. Recommend selecting the
+\emph{mission gateway boundary}, not the ADC/USB link, as the prospective
+OMS integration boundary. The intended external stakeholder is a mission
+temperature/status consumer; the real program/service owner is TBD.
+
+Public source review, accessed November 23, 2026:
+\begin{itemize}
+\item Open Arsenal's Mission Systems Architectures overview provides the resource
+context \cite{SPE800OpenArsenal}. Its Platforms page, last updated October 21,
+2026, presents OMS as a historical foundation incorporated in AMS GRA; that
+does not select this exercise's governing baseline \cite{SPE800Platforms}.
+\item The official D\&D Version Description Document is Version 002.5,
+January 22, 2026. The official OMS Standard is 2.5 Rev M. Section 7.2.1
+contains Tier 1 Service provisions; Sections 8.1 and 9 describe VCRM and
+assessment artifacts \cite{SPE800OMSVDD25,SPE800OMSStandard25}.
+\item The reviewed official CAL documents are OMSC-SPC-001 Rev L and the
+language-agnostic OMSC-SPC-013 Rev B. Review their interface specifications
+after choosing the applicable CAL binding \cite{SPE800CAL25,SPE800CALAgnostic25}.
+\end{itemize}
+The research snapshot is pinned to repository commit
+\par\noindent\texttt{726272bd0390982a759c91a9cf4e13b81c2b510b}.\par The source inventory records
+titles, revisions, URLs, section references, access date and file hashes.
+The course policy PDF at the supplied URL returned HTTP 403 during research;
+its paragraphs 2.8.c and 3.2.e were not independently verified. No policy
+obligation is derived from an inaccessible document.
+
+\paragraph{Two conditional standard-derived candidates.}
+If the gateway is adopted as a Tier 1 OMS Service under that baseline,
+\RequirementRef{REQ-I-002} traces to STD-000043 (CAL messaging), and
+\RequirementRef{REQ-I-003} traces to STD-000042 (Service Contract).
+The gateway element class/tier is a proposal, not an approved architecture
+choice. A Critical Abstraction Layer (CAL) / Universal Command and Control Interface
+(UCI) binding, applicable message set and actual temperature,
+validity, freshness and time mapping still need selection. Those local status
+choices are project-derived; they are not asserted to be mandated OMS fields.
+
+\paragraph{Conformance boundary.}
+The twelve candidates are a teaching slice, not the full set of OMS obligations.
+Select the governing baseline and all applicable RQMT/VR/AC/checklist entries,
+then retain actual evidence in an approved integration environment before any
+conformance disposition. A simulated consumer supports semantic checks and
+validation planning, but cannot establish CAL or full OMS conformance.
+No schema, message name or required compliance tier is invented to fill TD-09.
+
+\section{Retained Template Guidance and Examples}
 \section{Example}
 Persona: a busy operations coordinator needs to submit and track requests quickly. The request screen groups required fields, identifies inline validation errors, confirms successful submission, supports keyboard operation, and exposes empty, loading, error, and completed states.

@@ -1,53 +1,111 @@
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {1.1}{Domain Profile Applicability}}{4}{table.1.1}%
+\contentsline {table}{\numberline {1.1}{Domain Profile Applicability}}{5}{table.1.1}%
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {2.1}{Project Domain Profile Decisions}}{7}{table.2.1}%
-\contentsline {table}{\numberline {2.2}{Initialization Gap Register}}{8}{table.2.2}%
+\contentsline {table}{\numberline {2.2}{Owned Temperature Assignment Decisions}}{8}{table.2.2}%
+\contentsline {table}{\numberline {2.3}{Initialization Gap Register}}{10}{table.2.3}%
 \addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{Temperature Stakeholder Needs}}{14}{table.3.1}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{User Story Register}}{13}{table.4.1}%
+\contentsline {table}{\numberline {4.1}{US-004 --- mission operator}}{16}{table.4.1}%
+\contentsline {table}{\numberline {4.2}{US-007 --- acquisition developer}}{17}{table.4.2}%
+\contentsline {table}{\numberline {4.3}{US-008 --- field engineer}}{18}{table.4.3}%
+\contentsline {table}{\numberline {4.4}{US-005 --- mission integrator}}{19}{table.4.4}%
+\contentsline {table}{\numberline {4.5}{US-006 --- test analyst}}{20}{table.4.5}%
+\contentsline {table}{\numberline {4.6}{Template Example: User Story Register}}{20}{table.4.6}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {5.1}{Requirement Identifier Segments and Family Codes}}{15}{table.5.1}%
-\contentsline {table}{\numberline {5.2}{Requirement Status Definitions}}{16}{table.5.2}%
-\contentsline {table}{\numberline {5.3}{Requirement Families, Subtypes, and Quality Attributes}}{18}{table.5.3}%
-\contentsline {table}{\numberline {5.4}{Business Requirements Register}}{22}{table.5.4}%
-\contentsline {table}{\numberline {5.5}{Functional Requirements Register}}{23}{table.5.5}%
-\contentsline {table}{\numberline {5.6}{Quality Requirements Register}}{23}{table.5.6}%
-\contentsline {table}{\numberline {5.7}{Interface Requirements Register}}{24}{table.5.7}%
-\contentsline {table}{\numberline {5.8}{Security Requirements Register}}{24}{table.5.8}%
-\contentsline {table}{\numberline {5.9}{Data Requirements Register}}{25}{table.5.9}%
-\contentsline {table}{\numberline {5.10}{Constraint Requirements Register}}{25}{table.5.10}%
+\contentsline {table}{\numberline {5.1}{REQ-F-004 candidate}}{23}{table.5.1}%
+\contentsline {table}{\numberline {5.2}{REQ-F-005 candidate}}{24}{table.5.2}%
+\contentsline {table}{\numberline {5.3}{REQ-F-006 candidate}}{25}{table.5.3}%
+\contentsline {table}{\numberline {5.4}{REQ-F-007 candidate}}{26}{table.5.4}%
+\contentsline {table}{\numberline {5.5}{REQ-D-002 candidate}}{27}{table.5.5}%
+\contentsline {table}{\numberline {5.6}{REQ-F-008 candidate}}{28}{table.5.6}%
+\contentsline {table}{\numberline {5.7}{REQ-F-009 candidate}}{29}{table.5.7}%
+\contentsline {table}{\numberline {5.8}{REQ-C-002 candidate}}{30}{table.5.8}%
+\contentsline {table}{\numberline {5.9}{REQ-S-002 candidate}}{31}{table.5.9}%
+\contentsline {table}{\numberline {5.10}{REQ-Q-002 candidate}}{32}{table.5.10}%
+\contentsline {table}{\numberline {5.11}{REQ-I-002 candidate}}{33}{table.5.11}%
+\contentsline {table}{\numberline {5.12}{REQ-I-003 candidate}}{34}{table.5.12}%
+\contentsline {table}{\numberline {5.13}{Template Example: Requirement Identifier Segments and Family Codes}}{35}{table.5.13}%
+\contentsline {table}{\numberline {5.14}{Template Example: Requirement Status Definitions}}{36}{table.5.14}%
+\contentsline {table}{\numberline {5.15}{Template Example: Requirement Families, Subtypes, and Quality Attributes}}{38}{table.5.15}%
+\contentsline {table}{\numberline {5.16}{Template Example: Business Requirements Register}}{42}{table.5.16}%
+\contentsline {table}{\numberline {5.17}{Template Example: Functional Requirements Register}}{43}{table.5.17}%
+\contentsline {table}{\numberline {5.18}{Template Example: Quality Requirements Register}}{43}{table.5.18}%
+\contentsline {table}{\numberline {5.19}{Template Example: Interface Requirements Register}}{44}{table.5.19}%
+\contentsline {table}{\numberline {5.20}{Template Example: Security Requirements Register}}{44}{table.5.20}%
+\contentsline {table}{\numberline {5.21}{Template Example: Data Requirements Register}}{45}{table.5.21}%
+\contentsline {table}{\numberline {5.22}{Template Example: Constraint Requirements Register}}{45}{table.5.22}%
 \addvspace {10\p@ }
-\addvspace {10\p@ }
-\addvspace {10\p@ }
-\addvspace {10\p@ }
-\contentsline {table}{\numberline {9.1}{Example Class Responsibilities Register}}{32}{table.9.1}%
-\addvspace {10\p@ }
-\addvspace {10\p@ }
-\addvspace {10\p@ }
-\addvspace {10\p@ }
-\addvspace {10\p@ }
-\contentsline {table}{\numberline {14.1}{Test Case Examples}}{39}{table.14.1}%
-\addvspace {10\p@ }
-\contentsline {table}{\numberline {15.1}{Traceability Register}}{41}{table.15.1}%
-\addvspace {10\p@ }
-\contentsline {table}{\numberline {16.1}{Verification Register}}{42}{table.16.1}%
-\addvspace {10\p@ }
-\contentsline {table}{\numberline {17.1}{Validation Register}}{45}{table.17.1}%
-\addvspace {10\p@ }
-\addvspace {10\p@ }
-\contentsline {table}{\numberline {A.1}{Document-Authoring Requirements}}{48}{table.A.1}%
-\addvspace {10\p@ }
-\contentsline {table}{\numberline {B.1}{Embedded-Systems Core-Chapter Tailoring Map}}{58}{table.B.1}%
-\contentsline {table}{\numberline {B.2}{Embedded-System Requirement Categories}}{59}{table.B.2}%
-\contentsline {table}{\numberline {B.3}{Candidate Embedded-System Architecture Views}}{61}{table.B.3}%
-\contentsline {table}{\numberline {B.4}{Generic Embedded Resource Budget}}{62}{table.B.4}%
-\addvspace {10\p@ }
-\contentsline {table}{\numberline {C.1}{Repository AI Bootstrap Files}}{69}{table.C.1}%
-\contentsline {table}{\numberline {C.2}{AI Skills Register}}{72}{table.C.2}%
-\contentsline {table}{\numberline {C.3}{AI-Assisted Change Completion Checklist}}{85}{table.C.3}%
+\contentsline {table}{\numberline {6.1}{Acquire and monitor temperature candidate use case}}{48}{table.6.1}%
+\contentsline {table}{\numberline {6.2}{Record and replay a session candidate use case}}{49}{table.6.2}%
+\contentsline {table}{\numberline {6.3}{Recover acquisition safely candidate use case}}{50}{table.6.3}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
+\contentsline {table}{\numberline {9.1}{Example Class Responsibilities Register}}{58}{table.9.1}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {G.1}{Document Update History}}{100}{table.G.1}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {14.1}{Planned TC-010}}{65}{table.14.1}%
+\contentsline {table}{\numberline {14.2}{Planned TC-011}}{66}{table.14.2}%
+\contentsline {table}{\numberline {14.3}{Planned TC-012}}{67}{table.14.3}%
+\contentsline {table}{\numberline {14.4}{Planned TC-013}}{68}{table.14.4}%
+\contentsline {table}{\numberline {14.5}{Planned TC-014}}{69}{table.14.5}%
+\contentsline {table}{\numberline {14.6}{Planned TC-015}}{70}{table.14.6}%
+\contentsline {table}{\numberline {14.7}{Planned TC-016}}{71}{table.14.7}%
+\contentsline {table}{\numberline {14.8}{Planned TC-017}}{72}{table.14.8}%
+\contentsline {table}{\numberline {14.9}{Planned TC-018}}{73}{table.14.9}%
+\contentsline {table}{\numberline {14.10}{Planned TC-019}}{74}{table.14.10}%
+\contentsline {table}{\numberline {14.11}{Planned TC-020}}{75}{table.14.11}%
+\contentsline {table}{\numberline {14.12}{Planned TC-021}}{76}{table.14.12}%
+\contentsline {table}{\numberline {14.13}{Planned TC-022}}{77}{table.14.13}%
+\contentsline {table}{\numberline {14.14}{Planned TC-025}}{78}{table.14.14}%
+\contentsline {table}{\numberline {14.15}{Planned TC-026}}{79}{table.14.15}%
+\contentsline {table}{\numberline {14.16}{Planned TC-023}}{80}{table.14.16}%
+\contentsline {table}{\numberline {14.17}{Planned TC-024}}{81}{table.14.17}%
+\contentsline {table}{\numberline {14.18}{Template Example: Test Case Examples}}{81}{table.14.18}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {15.1}{Temperature Requirements Trace}}{84}{table.15.1}%
+\contentsline {table}{\numberline {15.2}{Story Validation Coverage}}{84}{table.15.2}%
+\contentsline {table}{\numberline {15.3}{Template Example: Traceability Register}}{86}{table.15.3}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {16.1}{VER-010 planned verification}}{88}{table.16.1}%
+\contentsline {table}{\numberline {16.2}{VER-011 planned verification}}{89}{table.16.2}%
+\contentsline {table}{\numberline {16.3}{VER-012 planned verification}}{89}{table.16.3}%
+\contentsline {table}{\numberline {16.4}{VER-013 planned verification}}{90}{table.16.4}%
+\contentsline {table}{\numberline {16.5}{VER-014 planned verification}}{90}{table.16.5}%
+\contentsline {table}{\numberline {16.6}{VER-015 planned verification}}{91}{table.16.6}%
+\contentsline {table}{\numberline {16.7}{VER-016 planned verification}}{91}{table.16.7}%
+\contentsline {table}{\numberline {16.8}{VER-017 planned verification}}{92}{table.16.8}%
+\contentsline {table}{\numberline {16.9}{VER-018 planned verification}}{92}{table.16.9}%
+\contentsline {table}{\numberline {16.10}{VER-019 planned verification}}{93}{table.16.10}%
+\contentsline {table}{\numberline {16.11}{VER-020 planned verification}}{93}{table.16.11}%
+\contentsline {table}{\numberline {16.12}{VER-021 planned verification}}{94}{table.16.12}%
+\contentsline {table}{\numberline {16.13}{Template Example: Verification Register}}{94}{table.16.13}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {17.1}{VAL-004 planned validation}}{97}{table.17.1}%
+\contentsline {table}{\numberline {17.2}{VAL-007 planned validation}}{98}{table.17.2}%
+\contentsline {table}{\numberline {17.3}{VAL-008 planned validation}}{99}{table.17.3}%
+\contentsline {table}{\numberline {17.4}{VAL-005 planned validation}}{100}{table.17.4}%
+\contentsline {table}{\numberline {17.5}{VAL-006 planned validation}}{101}{table.17.5}%
+\contentsline {table}{\numberline {17.6}{Template Example: Validation Register}}{101}{table.17.6}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{Document-Authoring Requirements}}{105}{table.A.1}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {B.1}{Embedded-Systems Core-Chapter Tailoring Map}}{115}{table.B.1}%
+\contentsline {table}{\numberline {B.2}{Embedded-System Requirement Categories}}{116}{table.B.2}%
+\contentsline {table}{\numberline {B.3}{Candidate Embedded-System Architecture Views}}{118}{table.B.3}%
+\contentsline {table}{\numberline {B.4}{Generic Embedded Resource Budget}}{119}{table.B.4}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {C.1}{Repository AI Bootstrap Files}}{126}{table.C.1}%
+\contentsline {table}{\numberline {C.2}{AI Skills Register}}{129}{table.C.2}%
+\contentsline {table}{\numberline {C.3}{AI-Assisted Change Completion Checklist}}{142}{table.C.3}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {G.1}{Document Update History}}{158}{table.G.1}%
