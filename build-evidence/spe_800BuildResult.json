@@ -42,9 +42,9 @@
   },
   "index_input_hashes": {
     "idx": "cf0b84ebff1c6d962092af4db51d0e0d5bd27e43a438ded56e31c3435bef62da",
-    "glo": "ccb4d368b079e2571d08803272789800359579e786317646f910e24d252dcaab",
-    "acn": "c3f8e616f1bdf6090f4804abbd443934b6973b0f3df4af737fcb6aa84bf3fe5f"
+    "glo": "dfc2a6bb5a9113c8d0f59d53de6ef898e0f5c81fa316ea18510f82c83e420f26",
+    "acn": "bea267c9bb8f7d9fdf7a9be975ba06cc504afefd6cbbcde0d10242f554670d78"
   },
   "index_page_references_stable": true,
-  "pdf_sha256": "f44f7601c7587e2238fa0152e5083f7b5ea9446687ff69615a76a25eb6747c73"
+  "pdf_sha256": "5af608c11d12e883743a1c67e139dc1d17c9a289e52758f3c0b2589e79774da9"
 }

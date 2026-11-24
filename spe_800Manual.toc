@@ -1,9 +1,9 @@
-\contentsline {chapter}{Template Attribution}{iii}{chapter*.2}%
+\contentsline {chapter}{Template Attribution}{iii}{chapter*.3}%
 \contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Chapter Responsibility}{1}{section.1.1}%
 \contentsline {section}{\numberline {1.2}How to Use This Chapter}{1}{section.1.2}%
 \contentsline {section}{\numberline {1.3}Project Initialization Status}{1}{section.1.3}%
-\contentsline {paragraph}{Current revision and evidence.}{1}{section*.6}%
+\contentsline {paragraph}{Current revision and evidence.}{1}{section*.7}%
 \contentsline {section}{\numberline {1.4}Mission Need and Purpose}{2}{section.1.4}%
 \contentsline {section}{\numberline {1.5}Assignment Scope and Exclusions}{2}{section.1.5}%
 \contentsline {section}{\numberline {1.6}Audience and Responsibility}{2}{section.1.6}%
@@ -20,10 +20,10 @@
 \contentsline {section}{\numberline {2.2}How to Use This Chapter}{7}{section.2.2}%
 \contentsline {section}{\numberline {2.3}Domain Profile Selection}{7}{section.2.3}%
 \contentsline {section}{\numberline {2.4}Team Ownership and Assignment Plan}{8}{section.2.4}%
-\contentsline {paragraph}{Scope and effort.}{8}{section*.7}%
+\contentsline {paragraph}{Scope and effort.}{8}{section*.8}%
 \contentsline {section}{\numberline {2.5}Temperature Assignment Decisions}{8}{section.2.5}%
 \contentsline {section}{\numberline {2.6}Team Review and Contribution Log}{9}{section.2.6}%
-\contentsline {paragraph}{Embedded profile disposition.}{9}{section*.38}%
+\contentsline {paragraph}{Embedded profile disposition.}{9}{section*.39}%
 \contentsline {section}{\numberline {2.7}Retained Initialization Planning Context}{9}{section.2.7}%
 \contentsline {section}{\numberline {2.8}Reviewed Initialization Gaps}{9}{section.2.8}%
 \contentsline {section}{\numberline {2.9}Execution and Review Plan}{11}{section.2.9}%
@@ -99,11 +99,11 @@
 \contentsline {section}{\numberline {8.1}Chapter Responsibility}{54}{section.8.1}%
 \contentsline {section}{\numberline {8.2}How to Use This Chapter}{54}{section.8.2}%
 \contentsline {section}{\numberline {8.3}Candidate Local Temperature Contract}{54}{section.8.3}%
-\contentsline {paragraph}{Availability and age.}{55}{section*.207}%
-\contentsline {paragraph}{Continuous acquisition boundary.}{55}{section*.208}%
+\contentsline {paragraph}{Availability and age.}{55}{section*.208}%
+\contentsline {paragraph}{Continuous acquisition boundary.}{55}{section*.209}%
 \contentsline {section}{\numberline {8.4}OMS Research and Applicability Recommendation}{55}{section.8.4}%
-\contentsline {paragraph}{Two conditional standard-derived candidates.}{56}{section*.209}%
-\contentsline {paragraph}{Conformance boundary.}{56}{section*.210}%
+\contentsline {paragraph}{Two conditional standard-derived candidates.}{56}{section*.210}%
+\contentsline {paragraph}{Conformance boundary.}{56}{section*.211}%
 \contentsline {section}{\numberline {8.5}Retained Template Guidance and Examples}{56}{section.8.5}%
 \contentsline {section}{\numberline {8.6}Example}{56}{section.8.6}%
 \contentsline {chapter}{\numberline {9}Logical View}{57}{chapter.9}%
@@ -215,11 +215,11 @@
 \contentsline {section}{\numberline {C.1}Chapter Responsibility}{123}{section.C.1}%
 \contentsline {section}{\numberline {C.2}How to Use This Appendix}{123}{section.C.2}%
 \contentsline {section}{\numberline {C.3}Governing Principles}{123}{section.C.3}%
-\contentsline {paragraph}{Consistent terminology.}{124}{section*.400}%
-\contentsline {paragraph}{Linked architecture references.}{124}{section*.401}%
+\contentsline {paragraph}{Consistent terminology.}{124}{section*.401}%
+\contentsline {paragraph}{Linked architecture references.}{124}{section*.402}%
 \contentsline {section}{\numberline {C.4}AI Quick Start}{124}{section.C.4}%
 \contentsline {section}{\numberline {C.5}Repository AI Bootstrap}{125}{section.C.5}%
-\contentsline {paragraph}{AI Skills and tasks.}{126}{section*.402}%
+\contentsline {paragraph}{AI Skills and tasks.}{126}{section*.403}%
 \contentsline {section}{\numberline {C.6}Guide Activity}{127}{section.C.6}%
 \contentsline {section}{\numberline {C.7}AI Skills Register}{127}{section.C.7}%
 \contentsline {section}{\numberline {C.8}Task-Specific Context Packs}{131}{section.C.8}%
@@ -249,7 +249,7 @@
 \contentsline {subsection}{\numberline {C.10.13}Review Consistency}{138}{subsection.C.10.13}%
 \contentsline {subsection}{\numberline {C.10.14}Compile or Troubleshoot}{139}{subsection.C.10.14}%
 \contentsline {section}{\numberline {C.11}Example AI Requests and Prompts}{139}{section.C.11}%
-\contentsline {paragraph}{Prompt formatting.}{139}{section*.473}%
+\contentsline {paragraph}{Prompt formatting.}{139}{section*.474}%
 \contentsline {subsection}{\numberline {C.11.1}Initialize the Architecture Book}{139}{subsection.C.11.1}%
 \contentsline {subsection}{\numberline {C.11.2}Tailor an Embedded System}{140}{subsection.C.11.2}%
 \contentsline {subsection}{\numberline {C.11.3}Create Repository AI Bootstrap Files}{140}{subsection.C.11.3}%
@@ -283,6 +283,8 @@
 \contentsline {section}{\numberline {E.6}Revised Build Interaction}{155}{section.E.6}%
 \contentsline {section}{\numberline {E.7}Temperature Assignment Draft Interaction}{155}{section.E.7}%
 \contentsline {section}{\numberline {E.8}User-Supplied Story Revision}{155}{section.E.8}%
+\contentsline {section}{\numberline {E.9}Title Metadata Update}{156}{section.E.9}%
+\contentsline {paragraph}{Cover status removal.}{156}{section*.475}%
 \contentsline {chapter}{\numberline {F}Test Evidence}{157}{appendix.F}%
 \contentsline {section}{\numberline {F.1}Chapter Responsibility}{157}{section.F.1}%
 \contentsline {section}{\numberline {F.2}How to Use This Appendix}{157}{section.F.2}%
@@ -290,7 +292,7 @@
 \contentsline {chapter}{\numberline {G}Document History}{158}{appendix.G}%
 \contentsline {section}{\numberline {G.1}Chapter Responsibility}{158}{section.G.1}%
 \contentsline {section}{\numberline {G.2}How to Use This Appendix}{158}{section.G.2}%
-\contentsline {chapter}{Glossary}{167}{section*.474}%
-\contentsline {chapter}{Acronyms}{168}{section*.476}%
-\contentsline {chapter}{Bibliography}{169}{appendix*.478}%
-\contentsline {chapter}{Index}{171}{section*.479}%
+\contentsline {chapter}{Glossary}{168}{section*.476}%
+\contentsline {chapter}{Acronyms}{169}{section*.478}%
+\contentsline {chapter}{Bibliography}{170}{appendix*.480}%
+\contentsline {chapter}{Index}{172}{section*.481}%
