@@ -1,0 +1,113 @@
+spe_800_project - Week 1 capability and context review
+Date: November 9, 2026
+
+RESULT
+Complete PDF compiled: 133 pages. All 26 include entries retained.
+Repository: C:\Users\Melanie\Documents\NG_CLASS\spe_800_repo
+Project file namespace remains spe_800. The requested dsnIntroduction.tex,
+dsnDevelopmentPlan.tex and dsnSystemContext.tex correspond to the namespaced
+spe_800Introduction.tex, spe_800DevelopmentPlan.tex and spe_800SystemContext.tex.
+Embedded Systems is Applicable, superseding the prior TBD disposition.
+
+CONTENT UPDATED
+Introduction: mission need, purpose, scope, exclusions, role-level audience and
+the initial capability baseline for all three human-supplied scenarios:
+  - Potentiometer -> ADC0804 -> 8-bit value -> FTDI245R read. Topics captured:
+    sampling, conversion latency, scaling/calibration and validity.
+  - Oscillator -> 4-bit or 8-bit 74xx counter -> FTDI245R read. Topics captured:
+    sampling, missed transitions, timestamps, synchronization,
+    expected-versus-observed behavior and timing-reference integrity.
+  - One FTDI245R sends an 8-bit stream; a second receives. Topics captured:
+    framing, baud-rate/throughput model as applicable, drops, synchronization,
+    buffering, integrity and producer/consumer behavior.
+These are capability intent and future elaboration topics. No formal
+requirements, numeric acceptance thresholds or architecture decisions were
+created from the scenario descriptions. Representative RF/radar/acoustic/radio,
+jamming/interference, passive-sensing and GPS examples remain instructional
+stand-ins, with domain-specific functions excluded from this increment.
+
+Development Plan: Applicable profile decision and all five supplied triggers
+(dedicated hardware; sensors/real-time events; host-OS driver/library interaction;
+sampling/conversion timing; bounded host resources). Hardware, firmware/device
+configuration, host-software/toolchain and review/sustainment responsibilities
+are described with assignees TBD. Host/toolchain assumptions, sustainment notes,
+open risks R01-R08 and the updated gap register are recorded. No custom firmware
+or specific host OS is assumed. Document tooling is distinguished from product
+toolchain choices.
+
+System Context: working host-side software boundary for review, hardware/host
+and downstream dependencies, external relationships, data/timing/calibration
+contract questions and boundary assumptions. Detailed allocation remains
+deferred. Supporting abstract/date/status, prompt log and linked document
+history were synchronized with the authorized change.
+
+DEFERRED WORK PRESERVED
+Only 7 authored files changed:
+  spe_800Abstract.tex
+  spe_800AIPromptLog.tex
+  spe_800DevelopmentPlan.tex
+  spe_800DocumentHistory.tex
+  spe_800Introduction.tex
+  spe_800Manual.tex
+  spe_800SystemContext.tex
+All 100 other pre-existing authored files retained identical SHA-256
+hashes. This includes requirements, all architecture-view chapters and diagram
+sources, implementation, tests, traceability, verification, validation and test
+evidence. A full PDF regeneration necessarily changes generated artifacts and
+page/reference numbers. It adds no product verification evidence.
+Scope-guard hashes are retained in build-evidence/spe_800ScopeGuard.json.
+
+UNRESOLVED HUMAN DECISIONS
+1. Named document owner, organization, project version, users, operators,
+   hardware/firmware/host-software/sustainment assignees and review authorities.
+2. Exact FTDI part designation and boards/revisions; supported parallel
+   read/write mode and host API. Bit-bang support has not been asserted.
+   Electrical levels, wiring, power, handshaking, access and lab availability.
+3. Selected 74xx counter part and width, oscillator characteristics, rollover
+   interpretation and expected-versus-observed comparison rules.
+4. Analog reference/ranges, scaling, conversion-completion contract, calibration
+   method/reference/provenance and data-validity/stale-data meaning.
+5. Sampling and conversion/transport latency targets, clock/timestamp origin,
+   synchronization and reference-integrity criteria; all quantitative bounds.
+6. Host OS/version/resources, driver/library/API versions, language/compiler,
+   SDK/build/dependency choices, workload and approved access/configuration.
+7. Channel wiring/protocol/framing, rate model, buffering and host budgets,
+   integrity checks, dropped-byte detection, resynchronization and recovery.
+8. Sustainment owner, support/retention periods, calibration schedule, spares,
+   component/vendor lifecycle, firmware/configuration changes and recovery.
+9. Risk ratings, mitigation owners/approvals, safety/security/environmental
+   constraints, standards, review/acceptance gates, release scope and schedule.
+10. Controlled hardware/interface evidence and the missing FTDI walkthrough.
+The supplied mission and three-scenario coverage are now recorded; they are
+not still presented as unknown. Independent human technical review and later
+requirements/architecture/evidence work remain pending.
+
+BUILD AND REVIEW EVIDENCE
+Tectonic 0.17.0 integrated TeX/BibTeX build plus project index generator.
+The existing spe_800BuildTectonic.py build route was reused without changes.
+All build command return codes: zero. Final log: no LaTeX warnings/errors,
+undefined references/citations, duplicate-label/missing-file warnings,
+overfull/underfull boxes or oversized floats. Main BibTeX log: no errors.
+All 14 citation keys resolve to 14 bibliography entries.
+All 1127 internal PDF links resolve; 598 named destinations are valid.
+Index/glossary/acronym page references stabilized. All four supplied-evidence
+hashes match. All 133 pages were rendered. Contact-sheet overview and
+full-size checks of changed tables, mission/scope, profile, responsibilities,
+assumptions, risks and context showed no clipping or overlap.
+One actual AI agent performed development and self-review; no independent
+human review, implementation verification or stakeholder validation is claimed.
+PDF SHA-256: a754b43d300ddbb103c136042c7864ab9b91a192ee8df04bc940010b5eb155b9
+
+REBUILD
+From the repository, with Python and Tectonic 0.17.0 available:
+  python spe_800BuildTectonic.py --tectonic <path-to-tectonic.exe>
+The optional --cache-dir selects an existing/writable typesetting-resource
+cache. Actual commands and return codes are in build-evidence/spe_800BuildResult.json.
+
+DELIVERABLES
+spe_800WeekOne.pdf - complete new review PDF (repository build: spe_800Manual.pdf).
+spe_800WeekOneSources.zip - updated sources, retained evidence, build scripts,
+scope guard, final logs and report; excludes Git metadata and intermediates.
+spe_800WeekOneAudit.json - delivered build/review metrics (repository: spe_800SourceAudit.json).
+No commit, push, pull request, technical baseline acceptance or release
+authorization was performed.

@@ -1,14 +1,12 @@
 \chapter{User Stories}
 \ChapterLabel{UserStories}
 
-\begin{dsnNote}[Project status: pending definition]
-No project-specific artifact or result is established in this chapter.
-The following retained template guidance and examples are instructional only.
-Example IDs, priorities, statuses, implementation versions, PASS markings and
-results are not claims about \ProjectName. No project approval, implementation,
-test execution, verification, validation, or release is implied.
-See \hyperref[Table:InitializationGaps]{the reviewed gaps} and
-\hyperref[Section:ProjectExecutionPlan]{the dependency order}.
+\begin{dsnNote}[Project candidates and retained examples]
+All work is planned. Requirements and user stories are Open; verification,
+validation and checks are Planned except the two explicitly confirmed OMS
+checks, which are Blocked. No product work is complete or approved.
+Later service-request examples retain their IDs as instructional material,
+with their completion markings reset; they are not project results.
 \end{dsnNote}
 
 \index{user story}
@@ -24,9 +22,130 @@ Capture stakeholder goals in accessible language. Stories express value and
 acceptance intent; precise obligations belong in Requirements. Give each story
 a stable ID, a priority, and links to one or more requirements that implement it.
 
+\Needspace{10\baselineskip}
+\section{Temperature User Stories}
+\label{Section:TemperatureStories}
+Eight active project stories remain Open. Existing acquisition, analyst, operator
+and integrator stories are enhanced for the five-gap review; \UserStoryRef{US-011} adds
+security coverage. Acceptance criteria remain proposed, not executed evidence.
+See \hyperref[Section:FiveGapClosure]{the current gap disposition and TBDs}.
+\Needspace{0.60\textheight}
+\subsection{Mission or field operator}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{US-004 --- mission or field operator\label{Table:TemperatureStories}}\\
+\toprule
+Identifier / need & \UserStoryID{US-004}; \hyperref[Need:SN-001]{SN-001}\\
+Lifecycle status & \ReqStatusOpen\\
+User story & As a mission or field operator, I need current sensor readings with availability, validity, age and a trustworthy quality indication so that I can decide whether a displayed value is usable.\\
+Source / proposed priority & Enhanced existing operator story with user-requested field quality indication; \gls{must}\\
+Proposed acceptance & In Live, invalid, stale, discontinuous, disconnected and Replay scenarios, the operator interprets the value and its availability, validity, labelled host age, freshness and continuity indication and makes the agreed use-or-do-not-use decision. Unknown physical measurement age is labelled Unknown. Delivery or decode success alone must not be presented as proof of physical accuracy. A known integrity failure, unknown required check or stale age prevents a Live value from being identified as usable under the approved usability policy; distinguish that judgement from the preserved original validity field.\\
+Requirements & \RequirementRef{REQ-F-004}, \RequirementRef{REQ-F-005}, \RequirementRef{REQ-F-006}, \RequirementRef{REQ-Q-002}, \RequirementRef{REQ-D-003}, \RequirementRef{REQ-Q-003}, \RequirementRef{REQ-F-014}, \RequirementRef{REQ-I-006}, \RequirementRef{REQ-F-015}, \RequirementRef{REQ-F-016}\\
+Use cases & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}\\
+Validation / check & \ValidationRef{VAL-004}; \TestCaseRef{TC-022}; \StatusPlanned\\
+\bottomrule\end{tabularx}
+\Needspace{0.60\textheight}
+\subsection{Acquisition developer}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{US-007 --- acquisition developer\label{Table:StoryUS007}}\\
+\toprule
+Identifier / need & \UserStoryID{US-007}; \hyperref[Need:SN-004]{SN-004}\\
+Lifecycle status & \ReqStatusOpen\\
+User story & As an acquisition developer, I need USB reads, sample processing and output writes to make concurrent progress under the approved workload so that mission software receives a responsive stream without an undetected stage stall.\\
+Source / proposed priority & Existing acquisition story enhanced for explicit three-stage concurrency; \gls{must}\\
+Proposed acceptance & Under W = [TBD], independently delay each stage within its service envelope and observe the other stages progress while eligible work and capacity exist. Confirm bounded overload behavior and delivery latency. Stage progress limits, service envelope, buffers and overload policy remain TBD; no thread count or scheduling mechanism is selected.\\
+Requirements & \RequirementRef{REQ-F-004}, \RequirementRef{REQ-F-007}, \RequirementRef{REQ-Q-002}, \RequirementRef{REQ-C-003}, \RequirementRef{REQ-I-004}, \RequirementRef{REQ-I-005}, \RequirementRef{REQ-F-012}, \RequirementRef{REQ-Q-004}\\
+Use cases & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}\\
+Validation / check & \ValidationRef{VAL-007}; \TestCaseRef{TC-025}; \StatusPlanned\\
+\bottomrule\end{tabularx}
+\Needspace{0.60\textheight}
+\subsection{Field engineer}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{US-008 --- field engineer\label{Table:StoryUS008}}\\
+\toprule
+Identifier / need & \UserStoryID{US-008}; \hyperref[Need:SN-005]{SN-005}\\
+Lifecycle status & \ReqStatusOpen\\
+User story & As a field engineer, I need the sensor subsystem to run on macOS, Windows, and Linux so that I can use the computers available in the field.\\
+Source / proposed priority & User-supplied wording; acceptance and allocation proposed; \gls{must}\\
+Proposed acceptance & On an approved version/architecture/driver configuration for each of macOS, Windows and Linux, the field engineer can start and carry out the agreed acquire, record/replay and recovery workflow using documented setup instructions. Contract meaning remains consistent. Specific versions, equipment, participant and usability acceptance details remain TBD.\\
+Requirements & \RequirementRef{REQ-C-002}, \RequirementRef{REQ-C-003}\\
+Use cases & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}\\
+Validation / check & \ValidationRef{VAL-008}; \TestCaseRef{TC-026}; \StatusPlanned\\
+\bottomrule\end{tabularx}
+\Needspace{0.60\textheight}
+\subsection{Mission integrator}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{US-005 --- mission integrator\label{Table:StoryUS005}}\\
+\toprule
+Identifier / need & \UserStoryID{US-005}; \hyperref[Need:SN-002]{SN-002}\\
+Lifecycle status & \ReqStatusOpen\\
+User story & As a mission integrator, I need a documented sensor data and status interface so that I can replace a sensor or mission consumer without redesigning their connection.\\
+Source / proposed priority & User-supplied wording; acceptance and allocation proposed; \gls{must}\\
+Proposed acceptance & Using agreed compatible replacement sensor sources and mission consumers, the integrator demonstrates the same documented data/status connection contract without redesigning it. Configuration/calibration changes and compatibility assumptions are recorded. A mock/replay exercise checks replaceability semantics; actual OMS integration still needs the approved baseline and environment. Exercise interchangeable Reader adapters and replaceable sink implementations using the documented core contracts; SDK-specific types do not cross the core boundary. With sample arrival stopped, the mission consumer still receives the agreed health/status transitions and periodic snapshots, or a visible status-delivery failure. Message and timing choices remain TBD.\\
+Requirements & \RequirementRef{REQ-C-002}, \RequirementRef{REQ-S-002}, \RequirementRef{REQ-I-002}, \RequirementRef{REQ-I-003}, \RequirementRef{REQ-D-003}, \RequirementRef{REQ-C-003}, \RequirementRef{REQ-I-004}, \RequirementRef{REQ-I-005}, \RequirementRef{REQ-F-013}, \RequirementRef{REQ-F-014}, \RequirementRef{REQ-I-006}, \RequirementRef{REQ-S-004}, \RequirementRef{REQ-S-005}\\
+Use cases & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}\\
+Validation / check & \ValidationRef{VAL-005}; \TestCaseRef{TC-023}; \StatusPlanned\\
+\bottomrule\end{tabularx}
+\Needspace{0.60\textheight}
+\subsection{Test analyst}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{US-006 --- test analyst\label{Table:StoryUS006}}\\
+\toprule
+Identifier / need & \UserStoryID{US-006}; \hyperref[Need:SN-003]{SN-003}\\
+Lifecycle status & \ReqStatusOpen\\
+User story & As a test analyst, I need timely recording and controlled replay through the sensor-source contract so that I can simulate or virtualize the sensor, debug faults and reproduce observations without repeating the physical event.\\
+Source / proposed priority & Existing analyst story enhanced for recording timeliness, pacing and sensor virtualization; \gls{must}\\
+Proposed acceptance & Record a controlled Live session under W, then substitute file replay for the live sensor without changing downstream core contracts. Check recording completion against R = [TBD], exercise the approved pacing profile and its pause/stop/end behavior, and reproduce the relevant fault/quality history. Original record bodies and time remain preserved; Replay is explicit and is not current Live sensing. Pacing profiles, timing error, durability and run coverage remain TBD.\\
+Requirements & \RequirementRef{REQ-F-007}, \RequirementRef{REQ-D-002}, \RequirementRef{REQ-F-008}, \RequirementRef{REQ-F-009}, \RequirementRef{REQ-D-003}, \RequirementRef{REQ-I-004}, \RequirementRef{REQ-I-005}, \RequirementRef{REQ-Q-004}, \RequirementRef{REQ-F-013}, \RequirementRef{REQ-F-015}\\
+Use cases & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}\\
+Validation / check & \ValidationRef{VAL-006}; \TestCaseRef{TC-024}; \StatusPlanned\\
+\bottomrule\end{tabularx}
+\Needspace{0.60\textheight}
+\subsection{Operator or maintainer}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{US-009 --- operator or maintainer\label{Table:StoryUS009}}\\
+\toprule
+Identifier / need & \UserStoryID{US-009}; \hyperref[Need:SN-006]{SN-006}\\
+Lifecycle status & \ReqStatusOpen\\
+User story & As an operator or maintainer, I need acquisition to stop in a controlled manner after my stop request or a fault requiring shutdown so that I can leave the subsystem in its defined safe stopped state and recover deliberately.\\
+Source / proposed priority & New user-requested stop/fault story; safe-state details TBD; \gls{must}\\
+Proposed acceptance & Starting from Running or Faulted, request stop or inject a shutdown-requiring fault. The stakeholder can distinguish Stopping, Stopped and stop failure; Stopped is shown only when the agreed stop procedure has succeeded. Buffered-data disposition, hardware safe state, cancellation limit and restart authorization are TBD. Recovery does not occur merely because the fault disappears.\\
+Requirements & \RequirementRef{REQ-F-009}, \RequirementRef{REQ-F-010}, \RequirementRef{REQ-F-011}, \RequirementRef{REQ-F-016}, \RequirementRef{REQ-S-004}\\
+Use cases & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}\\
+Validation / check & \ValidationRef{VAL-009}; \TestCaseRef{TC-034}; \StatusPlanned\\
+\bottomrule\end{tabularx}
+\Needspace{0.60\textheight}
+\subsection{Maintainer}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{US-010 --- maintainer\label{Table:StoryUS010}}\\
+\toprule
+Identifier / need & \UserStoryID{US-010}; \hyperref[Need:SN-007]{SN-007}\\
+Lifecycle status & \ReqStatusOpen\\
+User story & As a maintainer, I need a visible FTDI SDK read-error or sink-failure indication so that I can diagnose the failure and restart acquisition safely.\\
+Source / proposed priority & New user-requested maintainer diagnosis story; \gls{must}\\
+Proposed acceptance & Inject a live-adapter SDK read error and a replaceable-sink failure separately. The maintainer identifies the failing boundary and available diagnostic context, distinguishes failure from no sample yet, end of input and cancellation, and follows the agreed stop/requalification procedure before restart. Actual display and diagnostic codes are TBD. Diagnose corruption/integrity rejection and stalled health delivery without confusing them with a usable sample or a successful write.\\
+Requirements & \RequirementRef{REQ-F-009}, \RequirementRef{REQ-F-011}, \RequirementRef{REQ-I-004}, \RequirementRef{REQ-I-005}, \RequirementRef{REQ-F-014}, \RequirementRef{REQ-I-006}, \RequirementRef{REQ-F-015}, \RequirementRef{REQ-F-016}, \RequirementRef{REQ-S-005}\\
+Use cases & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}\\
+Validation / check & \ValidationRef{VAL-010}; \TestCaseRef{TC-035}; \StatusPlanned\\
+\bottomrule\end{tabularx}
+\Needspace{0.60\textheight}
+\subsection{Authorized operator or mission integrator}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{US-011 --- authorized operator or mission integrator\label{Table:StoryUS011}}\\
+\toprule
+Identifier / need & \UserStoryID{US-011}; \hyperref[Need:SN-008]{SN-008}\\
+Lifecycle status & \ReqStatusOpen\\
+User story & As an authorized operator or mission integrator, I need sensor data, status and acquisition controls to enforce approved access and integrity policies so that unauthorized parties cannot obtain protected information, modify trusted information or control acquisition.\\
+Source / proposed priority & New story covering the user-authorized security gap; \gls{must}\\
+Proposed acceptance & Exercise permitted, denied, unauthenticated and revoked identities at data/status/log/replay access and configuration/start/stop/restart/replay control boundaries. Tamper with protected information and commands under the approved threat model. Confirm denial or rejection without protected disclosure, trusted modification or unauthorized control, and confirm internal fault shutdown remains possible. Roles, trust boundaries, mechanisms, exceptions, revocation timing and test model remain TBD.\\
+Requirements & \RequirementRef{REQ-S-002}, \RequirementRef{REQ-S-003}, \RequirementRef{REQ-S-004}, \RequirementRef{REQ-S-005}\\
+Use cases & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}\\
+Validation / check & \ValidationRef{VAL-011}; \TestCaseRef{TC-046}; \StatusPlanned\\
+\bottomrule\end{tabularx}
+
+\section{Retained Template Guidance and Examples}
 \section{User Story Register}
 \begin{tabularx}{\linewidth}{L{1.9cm}YL{1.8cm}L{3.4cm}}
-\caption{User Story Register\label{Table:UserStories}}\\
+\caption{Template Example: User Story Register\label{Table:UserStories}}\\
 \toprule
 \textbf{ID} & \textbf{Story and Acceptance Criteria} & \textbf{Priority} & \textbf{Requirement(s)}\\
 \midrule
@@ -41,9 +160,9 @@ a stable ID, a priority, and links to one or more requirements that implement it
 \endfoot
 \bottomrule
 \endlastfoot
-\UserStoryID{US-001} & As a customer, I want to submit a service request so that the responsible team can act on it. Acceptance: valid data produces a unique request identifier on every supported client. & \gls{must} & \RequirementRef{REQ-F-001}, \RequirementRef{REQ-C-001}\\
-\UserStoryID{US-002} & As a customer, I want to view my request status so that I understand its progress. Acceptance: the current status and most recent update appear within the specified response time, and the transition history is retained. & \gls{should} & \RequirementRef{REQ-F-002}, \RequirementRef{REQ-Q-001}, \RequirementRef{REQ-D-001}, \RequirementRef{REQ-C-001}\\
-\UserStoryID{US-003} & As an operations analyst, I want to export request history so that I can perform approved analysis. Acceptance: an authorized actor prepares complete history within five minutes in the approved versioned format without changing source records. & \gls{would} & \RequirementRef{REQ-B-001}, \RequirementRef{REQ-F-003}, \RequirementRef{REQ-I-001}, \RequirementRef{REQ-S-001}, \RequirementRef{REQ-D-001}, \RequirementRef{REQ-C-001}\\
+\UserStoryID{US-001} & \textbf{Status: Open.} As a customer, I want to submit a service request so that the responsible team can act on it. Acceptance: valid data produces a unique request identifier on every supported client. & \gls{must} & \RequirementRef{REQ-F-001}, \RequirementRef{REQ-C-001}\\
+\UserStoryID{US-002} & \textbf{Status: Open.} As a customer, I want to view my request status so that I understand its progress. Acceptance: the current status and most recent update appear within the specified response time, and the transition history is retained. & \gls{should} & \RequirementRef{REQ-F-002}, \RequirementRef{REQ-Q-001}, \RequirementRef{REQ-D-001}, \RequirementRef{REQ-C-001}\\
+\UserStoryID{US-003} & \textbf{Status: Open.} As an operations analyst, I want to export request history so that I can perform approved analysis. Acceptance: an authorized actor prepares complete history within five minutes in the approved versioned format without changing source records. & \gls{would} & \RequirementRef{REQ-B-001}, \RequirementRef{REQ-F-003}, \RequirementRef{REQ-I-001}, \RequirementRef{REQ-S-001}, \RequirementRef{REQ-D-001}, \RequirementRef{REQ-C-001}\\
 \end{tabularx}
 
 \section{Review Rules}

@@ -27,6 +27,9 @@
 \usepackage{pdflscape}
 \usepackage{tcolorbox}
 \usepackage{makeidx}
+\usepackage{xurl}
+\usepackage{needspace}
+\usepackage{float}
 \usepackage[colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
 \usepackage[acronym,toc]{glossaries}
 
@@ -43,16 +46,17 @@
 % Replace the values below when starting a project.
 \newcommand{\FileNamespace}{spe\_800}
 \newcommand{\ProjectName}{spe\_800\_project}
-\newcommand{\DocumentVersion}{TBD}
-\newcommand{\DocumentStatus}{Draft initialization -- decisions pending}
-\newcommand{\DocumentOwner}{TBD}
-\newcommand{\Organization}{TBD}
-\newcommand{\DocumentDate}{November 8, 2026}
+\newcommand{\DocumentVersion}{0.1.01}
+\newcommand{\DocumentStatus}{Section 2.9 candidate package -- human review pending}
+\newcommand{\DocumentOwner}{Melanie Harju and James Meyer}
+\newcommand{\DocumentGroup}{Group 5}
+\newcommand{\Organization}{Stevens EDU}
+\newcommand{\DocumentDate}{November 24, 2026}
 \newcommand{\VERSION}{Version \DocumentVersion}
 
 \hypersetup{
   pdftitle={spe\_800\_project - System and Software Architecture Design},
-  pdfauthor={TBD},
+  pdfauthor={Melanie Harju and James Meyer},
   pdfcreator={Darian Muresan, Ph.D., with OpenAI Codex and Anthropic Claude Code},
   pdfsubject={Project initialization from ArchitectureDesignTemplate 2.33},
   pdfkeywords={software architecture, requirements, traceability, verification, validation}
@@ -88,6 +92,8 @@
 \newcommand{\ChapterLabel}[1]{\label{Chapter:#1}}
 \newcommand{\ChapterRef}[1]{\hyperref[Chapter:#1]{Chapter~\ref*{Chapter:#1}}}
 \newcommand{\StatusPass}{\textbf{\footnotesize\textcolor{dsnGreen}{PASS}}}
+\newcommand{\StatusPlanned}{\textbf{\footnotesize\textcolor{dsnGray}{Planned}}}
+\newcommand{\StatusBlocked}{\textbf{\footnotesize\textcolor{dsnRed}{Blocked}}}
 \newcommand{\StatusPending}{\textbf{\footnotesize\textcolor{dsnGray}{PENDING}}}
 \newcommand{\StatusFail}{\textbf{\footnotesize\textcolor{dsnRed}{FAIL}}}
 \newcommand{\ReqStatusOpen}{\textbf{\textcolor{dsnGray}{Open}}}
@@ -186,8 +192,10 @@
 \glsaddall
 \printglossaries
 
+\begingroup\raggedright
 \bibliographystyle{IEEEtran}
 \bibliography{spe_800References}
+\endgroup
 \cleardoublepage
 \phantomsection
 \ChapterLabel{Index}

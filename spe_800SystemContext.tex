@@ -8,31 +8,58 @@ Define the system boundary and its relationship to the surrounding environment.
 
 \section{How to Use This Chapter}
 Define the problem, stakeholders, system boundary, external actors and systems, assumptions, dependencies, and exclusions. Add a context diagram when it clarifies interactions.
-\section{Example}
-\textit{[User role]} needs to \textit{[achieve outcome]} because \textit{[current problem]}. The system manages \textit{[owned capability]}; \textit{[external system]} remains outside the boundary and provides \textit{[interface]}. Record its owner, data exchanged, and failure assumptions.
+\section{Temperature Assignment Boundary}
+\label{Section:TemperatureBoundary}
+The project software boundary covers acquisition qualification, local record/status
+publication, recording/replay, controlled stop and fault recovery. A proposed gateway connects the
+local product to an OMS-facing mission consumer. These are candidate allocations,
+not a detailed component architecture. The physical sensor/ADC, FT245R, host OS
+and driver are dependencies; the mission platform/CAL is a separate integration
+dependency. This follows the distinction illustrated by the course manual's
+Figure 2.3 \cite[Section 2.5]{SPE800Student144}.
 
-\section{Project Context and Evidence}
+There are two contracts: ADC/USB capture and local TempSample semantics on one
+side, and the selected mission service contract on the other. USB data does
+not establish OMS conformance. An unspecified analog sensor cannot yet support
+a temperature accuracy claim. Clock/control wiring, sensor identity and calibration
+are resolved through \hyperref[Section:TemperatureDecisions]{the open decisions}.
+
+\Needspace{13\baselineskip}
+\section{Stakeholder Need Register}
+\label{Section:TemperatureNeeds}
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Temperature Stakeholder Needs\label{Table:TemperatureNeeds}}\\
+\toprule
+\ArtifactID{Need}{SN-001} --- Mission operator & Decide whether a current sensor reading is usable from its value, availability, validity, age and trustworthy quality/continuity indication.\\
+\ArtifactID{Need}{SN-002} --- Mission integrator & Replace a compatible sensor or mission consumer without redesigning their documented data/status connection.\\
+\ArtifactID{Need}{SN-003} --- Test analyst & Record within the selected bound and replay a paced virtual sensor for simulation, diagnosis and debugging.\\
+\ArtifactID{Need}{SN-004} --- Acquisition developer & Require concurrent progress of reads, processing and writes, with explicit overload behavior under the approved envelope.\\
+\ArtifactID{Need}{SN-005} --- Field engineer & Operate the subsystem on macOS, Windows and Linux using the computers available in the field.\\
+\ArtifactID{Need}{SN-006} --- Operator or maintainer & Stop acquisition after a request or shutdown fault, confirm its defined safe state and restart deliberately.\\
+\ArtifactID{Need}{SN-007} --- Maintainer & Distinguish FTDI SDK read error from sink failure and obtain visible diagnostic context for safe restart.\\
+\ArtifactID{Need}{SN-008} --- Authorized operator / integrator & Protect sensor data, status, retained/replayed records and acquisition controls from unauthorized access or modification.\\
+\bottomrule\end{tabularx}
+
+The mission-operator, developer, field-engineer and integrator needs reflect
+the requester-supplied stories; the test-analyst need remains a nonconflicting
+candidate. Assigned owners are Melanie Harju and James Meyer. Actual validation
+participants remain TBD. See
+\hyperref[Table:TemperatureStories]{the active story register}.
+
+\section{Evidence Boundary}
 \label{Section:ProjectEvidence}
-The human requester confirmed the adjacent course PDFs and sensor diagram as
-intended evidence. The syllabus and Week 1 deck establish course context and
-candidate systems, not an approved project selection
-\cite{SPE800Syllabus,SPE800WeekOne}. The accompanying modeling manual is
-background methodology \cite{SPE800ModelingManual}; its project-specific use is TBD.
-Signed or unsigned agreements are not used as technical system evidence.
+The supplied student manual, Week 1/2 slides and FTDI guides are retained with
+source hashes. The old D2XX guide is Version 1.3 (2012), not confirmation of
+current host compatibility \cite{SPE800D2XX13}. The bit-bang note supports both
+asynchronous and synchronous modes for FT245R; selecting and wiring a mode is
+still a project decision. TN 167 describes FIFO operation, which is a distinct
+handshaked path; the ADC cannot be assumed to generate the needed control
+sequence \cite{SPE800FTBitBang,SPE800FTFIFO}.
+No temperature-sensor datasheet, ADC wiring/control evidence, actual calibration,
+implementation or test result has yet been supplied for this project.
 
-The supplied diagram \cite{SPE800SensorDiagram} names Sensor, SensorHandler,
-DisplayInterface and Display. It depicts directed relationships between them;
-it supplies no controlled protocol, deployment, timing, ownership, or approval
-record. These names remain candidate concepts, not approved project components.
-The physical sensor, transport, host software boundary, consumers, operators,
-service tools, power sources and upstream/downstream systems remain TBD.
-The original image is retained as evidence, not represented as an authored
-architecture diagram; future project diagrams must use TikZ.
-
-\paragraph{Source control.}
-The evidence manifest records original paths, retained copies and SHA-256 hashes.
-It establishes provenance, not source authority or approval. The Week 1 deck
-references an FTDI walkthrough not located in the supplied folder. No approval,
-datasheet, schema, hazard/threat analysis, implementation, or executed test record
-has been supplied as a controlled project baseline.
-See \hyperref[Table:InitializationGaps]{the gap register} before dependent work.
+\paragraph{Trust and mission-health boundary.}
+Protected boundaries include selected local and mission-facing data/status interfaces,
+logs/replay and actor control operations. Their access matrix and integrity
+protections remain TBD. Health generation and consumer delivery are distinct
+from sample arrival and from local diagnostic visibility.

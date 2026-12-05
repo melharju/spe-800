@@ -33,12 +33,80 @@ development plan.
 \bottomrule
 \endlastfoot
 \hyperref[Chapter:EmbeddedSystemsProfile]{Embedded Systems} &
-TBD &
-Human requester; November 8, 2026. System scope is not yet established. Retain the profile and its concerns in the review context.\\
+Applicable &
+Physical temperature sensor, ADC0804 and FT245R depend on host software, timing and bounded resources. Joint owners: Melanie Harju and James Meyer; November 23, 2026.\\
 \end{tabularx}
 \normalsize
 
-\section{Example}
+\section{Team Ownership and Assignment Plan}
+\label{Section:TemperatureTeam}
+The named joint project/document owners are \textbf{Melanie Harju} and
+\textbf{James Meyer}. Both are the decision contacts for this draft's open items.
+Assigned owners for hardware, firmware and device configuration, host software,
+integration, validation coordination and review coordination are Melanie Harju
+and James Meyer. Actual validation participants and independent peer-review
+role assignments remain TBD. Joint ownership
+does not establish that either person approved a requirement or executed a test.
+The AI performed source research, candidate drafting, mapping, document build
+and self-review. Actual individual student contributions are pending confirmation.
+
+\paragraph{Scope and effort.}
+Apply \hyperref[Skill:AIS-05]{AIS-05}, \hyperref[Skill:AIS-06]{AIS-06},
+\hyperref[Skill:AIS-07]{AIS-07}, \hyperref[Skill:AIS-09]{AIS-09},
+\hyperref[Skill:AIS-13]{AIS-13} and \hyperref[Skill:AIS-14]{AIS-14}
+through \ChapterRef{AIImplementationWorkflow}. One agent is the single writer
+for the linked registers; no delegation or independent AI review is claimed.
+Research/drafting is estimated at 8,000--16,000 tokens and build/review at
+3,000--7,000 tokens, with uncertainty from source and layout issues.
+This is a candidate teaching package, not a completed product baseline.
+
+\section{Temperature Assignment Decisions}
+\label{Section:TemperatureDecisions}
+Every item below is open, owned jointly by Melanie Harju and James Meyer;
+external/program approval authorities remain TBD. No numerical limit is approved.
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Owned Temperature Assignment Decisions\label{Table:TemperatureDecisions}}\\
+\toprule
+\phantomsection\label{Decision:TD-01}TD-01 --- Sensor and calibration & Select the analog temperature sensor, operating range, reference/conditioning, calibration function and profile identity, numerical tolerance and physical accuracy evidence.\\
+\phantomsection\label{Decision:TD-02}TD-02 --- Capture/interface contract & Select FT245R board/mode, eight-data-bit wiring and separate ADC start/ready/read control; define read length/handshaking, failure indications and electrical compatibility. Do not assume spare data pins or FT232R CBUS.\\
+\phantomsection\label{Decision:TD-03}TD-03 --- Clock and timing & Approve host observation points/timebase, freshness S, publication latency L, measurement uncertainty and observation resolution. Host-read time is not ADC conversion time.\\
+\phantomsection\label{Decision:TD-04}TD-04 --- Load and overload & Approve capture rate, burst/workload W, consumer service assumptions, finite capacity and overflow/loss accounting policy.\\
+\phantomsection\label{Decision:TD-05}TD-05 --- Record/replay & Approve log encoding/integrity, retention, recording failure policy and replay timing/clock context. Historical record bodies remain distinguishable from Live delivery.\\
+\phantomsection\label{Decision:TD-06}TD-06 --- Recovery acceptance & Approve disconnect/fault detection and reopen/configuration/calibration/capture checks that gate Valid resumption.\\
+\phantomsection\label{Decision:TD-07}TD-07 --- Host matrix & The required families are macOS, Windows and Linux. Select approved versions, processor architectures and driver/library configurations for each; verify current compatibility from approved sources.\\
+\phantomsection\label{Decision:TD-08}TD-08 --- Access policy & Approve identities/roles and mechanism protecting calibration/configuration writes, recording access and test fixtures.\\
+\phantomsection\label{Decision:TD-09}TD-09 --- OMS authority and mapping & Select baseline revision, element class/tier, mission consumer/platform owner, CAL/API/UCI versions, message/type mapping, template and complete applicable VCRM/checklist; resolve current OMS/AMS GRA program guidance.\\
+\phantomsection\label{Decision:TD-10}TD-10 --- Human acceptance and contributions & Assign initial AI director and independent peer reviewer; record review of at least three requirements, coverage, findings/corrections and acceptance. Actual contributions and approvals are not inferred.\\
+\phantomsection\label{Decision:TD-11}TD-11 --- Record and continuity schema & Define raw-byte/frame format, decoded-tag provenance and extraction, ADC-code extraction, continuity classes and evidence, unknown/not-applicable fields, sequence/reset/rollover and replay treatment. Status: Open.\\
+\phantomsection\label{Decision:TD-12}TD-12 --- Controlled stop and diagnostic policy & Define hardware/process safe stopped state, shutdown fault classes, read cancellation, drain/discard and in-flight policy, time bounds, sink/resource closure, failure escalation, visible diagnostic context, latching/clear and restart authorization. Status: Open.\\
+\phantomsection\label{Decision:TD-13}TD-13 --- Core adapter contracts & Define Reader typed outcomes and mode-specific end/cancellation semantics, immutable record ownership, sink success/failure/partial-write/retry and durability semantics, neutral core types and three-platform build/adapter matrix. Status: Open.\\
+\phantomsection\label{Decision:TD-14}TD-14 --- Integrity and usable-value policy & Approve boundary fault model, detectable corruption classes/checks, coverage/residual risks, rejection diagnostics and the quality/health/continuity matrix for usable Live claims. Mechanisms and criteria remain TBD. Status: Open.\\
+\phantomsection\label{Decision:TD-15}TD-15 --- Recording and replay timing & Approve R, recording completion/durability event, storage service envelope/failure policy, replay pacing profiles/controls, clock transforms, timing tolerance and late-output policy. All unapproved values remain TBD. Status: Open.\\
+\phantomsection\label{Decision:TD-16}TD-16 --- Independent mission health & Approve health state/snapshot schema, reportable transitions, H, assessment clock/identity, status delivery bound and ordering/reconnect/failure policy; map to selected mission contract through TD-09. All unapproved values remain TBD. Status: Open.\\
+\phantomsection\label{Decision:TD-17}TD-17 --- Data status and control security & Approve trust/threat model, protected read/control boundaries, identity/role/access matrix, public exceptions, integrity/origin mechanisms, credentials/key lifecycle, revocation, diagnostics and internal fault-stop behavior. All policy details remain TBD. Status: Open.\\
+\bottomrule\end{tabularx}
+
+\section{Team Review and Contribution Log}
+\label{Section:TemperatureReview}
+\begingroup\raggedright
+Initial AI director: TBD. Independent teammate reviewer: TBD (a different
+person). Planned review targets: \RequirementRef{REQ-F-004} for capture
+feasibility/atomicity, \RequirementRef{REQ-Q-002} for timing measurability, and
+\RequirementRef{REQ-I-002} for conditional OMS authority. Also review all
+story-to-validation and requirement-to-verification mappings and diagram links.
+Reviewer findings, AI corrections, review date and human acceptance are pending;
+this list is a review agenda, not a completed review.\par\endgroup
+
+\paragraph{Embedded profile disposition.}
+Embedded Systems remains Applicable: physical temperature sensing, dedicated
+ADC/FT245R hardware, host driver/library interaction, conversion/capture timing
+and bounded resources affect behavior. The current twenty-nine candidates address an expanded
+assignment slice. Power/thermal, environmental, manufacturing, field update,
+component-lifecycle and detailed safety/security concerns remain open assessment
+items; none is silently marked Not Applicable. Complete profile tailoring
+and full product requirements are not claimed.
+
+\section{Retained Initialization Planning Context}
 The product owner prioritizes outcomes; the architect owns significant design decisions; developers implement approved work; and the test lead retains evidence. Typical gates are needs reviewed, requirements baselined, architecture approved, evidence complete, and release approved. Example risk: an external service may be unavailable; define the failure response and test it before release.
 
 \section{Reviewed Initialization Gaps}
@@ -47,7 +115,7 @@ The human requester reviewed G01--G11 and authorized supported draft initializat
 with unresolved items retained as TBD on November 8, 2026. E01--E05 expand the
 Embedded Systems concerns already presented during review. Review of this list
 does not resolve its missing facts or approve a product baseline. Each unresolved
-decision owner is TBD; the requester is the current clarification contact.
+decision contacts and assigned owners are Melanie Harju and James Meyer jointly. The temperature-specific decisions above supersede unresolved scope items for this assignment.
 
 \begin{tabularx}{\linewidth}{L{0.8cm}L{3.0cm}Y}
 \caption{Initialization Gap Register\label{Table:InitializationGaps}}\\
@@ -56,14 +124,14 @@ decision owner is TBD; the requester is the current clarification contact.
 \toprule ID & Concern & Required decision or evidence\\\midrule
 \endhead
 \bottomrule\endlastfoot
-\phantomsection\label{Gap:G01}G01 & Metadata & Namespace confirmed as spe\_800. Owner, organization, document version and named decision authorities remain TBD.\\
-\phantomsection\label{Gap:G02}G02 & Purpose and scope & Mission, selected scenario, intended users, capabilities, exclusions, environment and release boundary remain TBD.\\
+\phantomsection\label{Gap:G01}G01 & Metadata & Namespace confirmed as spe\_800. Owners are Melanie Harju and James Meyer. Group 5 and document version 0.1.01 are confirmed. Organization is Stevens EDU; external approval authorities remain TBD.\\
+\phantomsection\label{Gap:G02}G02 & Purpose and scope & The Section 2.9 focus is analog temperature sensing; see \hyperref[Section:TemperatureScope]{scope}. Product release and quantitative acceptance remain TBD.\\
 \phantomsection\label{Gap:G03}G03 & Stakeholders & Identify users, operators, maintainers, reviewers and authorized approvers.\\
-\phantomsection\label{Gap:G04}G04 & System boundary & Allocate ownership of sensor electronics, interface hardware, host software, drivers, processing, display and logging.\\
-\phantomsection\label{Gap:G05}G05 & Interfaces & Supply controlled protocols, data formats, units, rates, initialization, timeouts, errors and owners.\\
+\phantomsection\label{Gap:G04}G04 & System boundary & Assigned owners: Melanie Harju and James Meyer for sensor electronics, interface hardware, host software, drivers, processing, display and logging. Detailed allocation remains TBD.\\
+\phantomsection\label{Gap:G05}G05 & Interfaces & Assigned interface owners: Melanie Harju and James Meyer. Controlled protocols, formats, units, rates, initialization, timeouts and errors remain TBD.\\
 \phantomsection\label{Gap:G06}G06 & Constraints & Confirm hardware revisions, OS, language, toolchain, dependencies, standards, schedule and approved repository.\\
 \phantomsection\label{Gap:G07}G07 & Quality attributes & Approve measurable sampling, latency, jitter, accuracy, loss, synchronization, resource, reliability, security and recovery targets.\\
-\phantomsection\label{Gap:G08}G08 & Risks & Assess disconnects, stale or invalid data, overflow, clock drift, concurrency, hardware access and dependency compatibility; assign risk owners.\\
+\phantomsection\label{Gap:G08}G08 & Risks & Assigned risk owners: Melanie Harju and James Meyer. Assess disconnects, stale or invalid data, overflow, clock drift, concurrency, hardware access and dependency compatibility.\\
 \phantomsection\label{Gap:G09}G09 & Evidence & Obtain project brief, schematics, datasheets, interface records, analyses, code and test records. Referenced FTDI walkthrough was not found in supplied folder.\\
 \phantomsection\label{Gap:G10}G10 & Approvals & Identify scope, requirements, architecture, safety/security, evidence, validation and release authorities and review gates.\\
 \phantomsection\label{Gap:G11}G11 & Build environment & Document build completed under the revised plan; see \hyperref[Section:ProjectBuildExecution]{build evidence}. Product-toolchain decisions and product test results remain unresolved.\\
@@ -98,3 +166,109 @@ diagrams, build scripts and retained assets use the confirmed prefix.
 \texttt{AGENTS.md} and \texttt{SKILL.md} retain discovery-mandated names.
 Externally maintained Cornell and IEEE class/style files retain their original
 names to preserve their interfaces. They do not define another project namespace.
+
+\section{Earlier User-Supplied Story Update}
+\label{Section:SuppliedStoryUpdate}
+On November 23, 2026 the requester supplied four story wordings: mission operator,
+acquisition developer, field engineer and mission integrator. The operator and
+integrator wording supersedes the earlier candidates for the same concepts;
+their IDs remain \UserStoryRef{US-004} and \UserStoryRef{US-005}. The new stories
+are \UserStoryRef{US-007} and \UserStoryRef{US-008}. The nonconflicting analyst
+story \UserStoryRef{US-006} remains. That earlier revision contained five active stories; the current expansion below supersedes its counts.
+
+That earlier requirement count was twelve. \RequirementRef{REQ-F-004} now explicitly
+addresses acquisition progressing during downstream work under W.
+\RequirementRef{REQ-C-002} now explicitly names macOS, Windows and Linux;
+\hyperref[Decision:TD-07]{TD-07} concerns their versions/configurations rather than choosing fewer families.
+Age, availability and compatible replacement acceptance are clarified without
+inventing numerical bounds, physical timestamps, detailed architecture or results.
+Joint owners remain Melanie Harju and James Meyer. One agent performs the
+dependent register edits and self-review; no delegation or independent review
+is claimed. Drafting is estimated at 4,000--8,000 tokens and build/review at
+2,000--5,000 tokens, roughly 15--30 minutes subject to layout corrections.
+
+\section{Planned Work and Confirmed OMS Blockers}
+\label{Section:ConfirmedOMSBlockers}
+\index{status!Planned}\index{status!Blocked}
+On November 24, 2026 the requester confirmed that all work remains planned.
+Requirements and stories are Open, without implementation versions. Checks
+are Planned (specified but not executed), except the following human-confirmed
+Blocked checks. Blocked describes an execution prerequisite, not a failed result.
+No other check is assigned Blocked without a human decision.
+
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Human-Confirmed OMS Execution Blockers\label{Table:ConfirmedOMSBlockers}}\\
+\toprule Checks & Unblock decisions and inputs\\\midrule
+\VerificationRef{VER-020}; \TestCaseRef{TC-020} & Resolve \hyperref[Decision:TD-09]{TD-09}: approve the governing baseline and applicability/class/tier, select the CAL binding and implementation, identify the OMS platform/consumer, and supply a configured integration environment and message case.\\
+\VerificationRef{VER-021}; \TestCaseRef{TC-021} & Resolve \hyperref[Decision:TD-09]{TD-09}: approve baseline/applicability, Service Contract template and schema revisions, temperature/status/time mappings, and the complete applicable checklist; supply the proposed contract for inspection.\\
+\bottomrule\end{tabularx}
+Joint decision owners remain Melanie Harju and James Meyer; external program
+authorities remain TBD. These requirements remain Candidate/Open while their
+associated checks are Blocked. All numerical limits and unapproved values
+remain TBD. The prior inherited two-second example is replaced by [TBD] in
+both its quality requirement and corresponding planned check.
+
+\section{Acquisition Contract and Fault-Handling Expansion}
+\label{Section:AcquisitionExpansion}
+The November 24, 2026 request enhances \UserStoryRef{US-004} for trustworthy field quality
+and adds \UserStoryRef{US-009} for controlled stop/recovery and \UserStoryRef{US-010} for maintenance
+diagnosis. The active set is seven stories, three use cases and nineteen
+requirements. Existing status/latency/recovery candidates are enhanced; new
+provenance, SDK-neutral compilation, delivered-age, sink and Reader contracts
+receive distinct IDs. \UseCaseRef{UC-006} includes Running/Faulted preconditions and
+requested/fault-triggered stopping, with restart as an authorized branch.
+
+The nineteen-item candidate set extends the earlier twelve-item course slice.
+Whether the submission must retain a twelve-item subset remains a human
+course-scope decision; requested coverage is not silently discarded. Tag
+meaning, continuity, timing reference and thresholds, shutdown actions and
+adapter details remain owned TBDs. Numeric limits are not invented. Only
+\VerificationRef{VER-020}/\TestCaseRef{TC-020} and \VerificationRef{VER-021}/\TestCaseRef{TC-021} remain Blocked as already confirmed; new
+checks are Planned. All requirements/stories are Open.
+
+One agent uses AIS-05/06/07/09/13/14 under Appendix D; no delegation is needed
+for the coupled registers. Estimated drafting/review effort is 10,000--18,000
+tokens and build/layout review 3,000--6,000 tokens, depending on table layout.
+Architecture implementation views and product execution evidence are deferred.
+Human peer review, acceptance and full OMS conformance remain unresolved.
+
+\paragraph{Questions awaiting human input.}
+Status: Open. Confirm whether the decoded tag is separate metadata, packed
+bits or an undefined schema; no spare ADC bits are assumed. Confirm buffered
+sample drain/discard policy and the physical/process safe stopped state.
+Confirm whether host observation means read completion; until confirmed the
+exact event remains TBD. Delivery success means positive acceptance at the
+selected local sink boundary, with durability and downstream processing
+guarantees still TBD. These placeholders do not block drafting or imply
+approval of executable acceptance criteria.
+
+\section{Five-Gap Coverage Update}
+\label{Section:FiveGapClosure}
+The requester authorized closure of five reviewed coverage gaps on November
+24, 2026. This revision has eight active stories, twenty-nine candidate
+requirements and the same three use cases. Existing stories are enhanced;
+\UserStoryRef{US-011} adds security. Prior IDs and the two confirmed OMS blocker pairs are
+preserved. The candidate pool extends the earlier course slice; selecting a
+smaller submission subset remains a human decision.
+
+\begin{tabularx}{\linewidth}{L{3.0cm}Y}
+\caption{Five-Gap Requirement Coverage\label{Table:FiveGapCoverage}}\\
+\toprule Gap & Candidate obligations and planned checks\\\midrule
+Concurrent stage progress & \RequirementRef{REQ-F-012}; \TestCaseRef{TC-036}; overload \RequirementRef{REQ-F-007} and latency \RequirementRef{REQ-Q-002} remain linked.\\
+Timely recording and virtual replay & \RequirementRef{REQ-Q-004} / \TestCaseRef{TC-037} and \RequirementRef{REQ-F-013} / \TestCaseRef{TC-038}; enhanced \RequirementRef{REQ-D-002} and \RequirementRef{REQ-F-008} preserve content.\\
+Mission health without samples & \RequirementRef{REQ-F-014} / \TestCaseRef{TC-039} and \RequirementRef{REQ-I-006} / \TestCaseRef{TC-040}; actual OMS integration remains the previously Blocked \TestCaseRef{TC-020}.\\
+Corruption and usable-value gating & \RequirementRef{REQ-F-015} / \TestCaseRef{TC-041} and \RequirementRef{REQ-F-016} / \TestCaseRef{TC-042}; mechanisms and residual coverage are TBD.\\
+Protected reads, controls and integrity & \RequirementRef{REQ-S-003} / \TestCaseRef{TC-043}, \RequirementRef{REQ-S-004} / \TestCaseRef{TC-044} and \RequirementRef{REQ-S-005} / \TestCaseRef{TC-045}; \RequirementRef{REQ-S-002} continues configuration-write protection.\\
+\bottomrule\end{tabularx}
+All requirement/story status fields are Open. New verification, validation and
+tests are Planned; none is executed. Only \VerificationRef{VER-020}/\TestCaseRef{TC-020} and \VerificationRef{VER-021}/\TestCaseRef{TC-021}
+remain human-confirmed Blocked. Numeric bounds, workload/service budgets,
+recording durability, replay profiles, health schema and reporting intervals,
+integrity coverage, security mechanisms and approval criteria remain owned
+TBD decisions \hyperref[Decision:TD-14]{TD-14}--TD-17 and the linked earlier decisions.
+
+One agent applies AIS-05/06/07/09/13/14 through Appendix D. Estimated drafting
+and source review is 9,000--16,000 tokens, with 3,000--6,000 for complete build
+and visual/link checks. No independent human review or product verification
+is inferred from document checks; architecture implementation views remain
+deferred. Joint decision owners remain Melanie Harju and James Meyer.

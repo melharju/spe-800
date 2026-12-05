@@ -1,0 +1,83 @@
+{
+  "date": "2026-11-24",
+  "version": "0.1.01",
+  "project_stories": 7,
+  "project_requirements": 19,
+  "project_use_cases": 3,
+  "enhanced_story": "US-004",
+  "new_stories": [
+    "US-009",
+    "US-010"
+  ],
+  "new_requirements": [
+    "REQ-F-010",
+    "REQ-F-011",
+    "REQ-D-003",
+    "REQ-C-003",
+    "REQ-Q-003",
+    "REQ-I-004",
+    "REQ-I-005"
+  ],
+  "all_requirement_story_statuses": "Open",
+  "project_verification_planned": 17,
+  "project_verification_blocked": [
+    "VER-020",
+    "VER-021"
+  ],
+  "project_validation_planned": 7,
+  "project_checks_planned": 24,
+  "project_checks_blocked": [
+    "TC-020",
+    "TC-021"
+  ],
+  "reciprocal_mappings_checked": true,
+  "ids_unique": true,
+  "product_results": "No execution or completion claimed",
+  "pdf_pages": 223,
+  "internal_links": 2477,
+  "invalid_named_destinations": 0,
+  "latex_warnings": 0,
+  "main_bibtex_errors": 0,
+  "diagram_page": 74,
+  "use_case_pages": {
+    "UC-004": 75,
+    "UC-005": 76,
+    "UC-006": 77
+  },
+  "review_pages": {
+    "US-004": 34,
+    "US-009": 39,
+    "US-010": 40,
+    "REQ-F-010": 55,
+    "REQ-F-011": 56,
+    "REQ-D-003": 57,
+    "REQ-C-003": 58,
+    "REQ-Q-003": 59,
+    "REQ-I-004": 60,
+    "REQ-I-005": 61,
+    "REQ-F-006": 45,
+    "REQ-Q-002": 52,
+    "TC-027": 104,
+    "TC-028": 105,
+    "TC-029": 106,
+    "TC-030": 107,
+    "TC-031": 108,
+    "TC-032": 109,
+    "TC-033": 110,
+    "VAL-009": 148,
+    "VAL-010": 149
+  },
+  "pdf_sha256": "45785d3aab18df40e8489b38d85f76eebf21e3bde8ac19a2d540e528d2f95aee",
+  "human_decisions": [
+    "tag encoding and ADC extraction",
+    "continuity classification and evidence",
+    "hardware/process safe stop state and drain/discard policy",
+    "clock reference and uncertainty",
+    "S/L/W and resource bounds",
+    "SDK-neutral toolchain and adapters",
+    "sink acceptance/retry/durability guarantees",
+    "actual stakeholders and approval roles",
+    "OMS baseline/mapping and integration environment",
+    "course submission subset if twelve-item cap remains applicable"
+  ]
+}

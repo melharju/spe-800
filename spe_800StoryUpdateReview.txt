@@ -1,0 +1,72 @@
+User-story update review - November 23, 2026
+Joint owners: Melanie Harju and James Meyer
+
+STORY DISPOSITION
+US-004: exact user-supplied mission-operator story replaces its overlapping
+earlier candidate wording. ID retained for the same concept.
+US-005: exact user-supplied mission-integrator story replaces its overlapping
+earlier candidate wording. ID retained for the same concept.
+US-007: new acquisition-developer story.
+US-008: new field-engineer story.
+US-006: existing nonconflicting test-analyst record/replay story retained.
+Five active project stories result. Old operator/integrator wording is not
+in the active register. Original template examples remain explicitly labelled.
+No identifier was reused or renumbered.
+
+EXACT USER-SUPPLIED WORDING
+US-004: As a mission operator, I need to see current sensor values and their availability, validity, and age so that I can decide whether to use a reading.
+US-007: As an acquisition developer, I need sensor acquisition to continue while prior samples are processed and delivered so that mission software receives a continuous stream of readings.
+US-008: As a field engineer, I need the sensor subsystem to run on macOS, Windows, and Linux so that I can use the computers available in the field.
+US-005: As a mission integrator, I need a documented sensor data and status interface so that I can replace a sensor or mission consumer without redesigning their connection.
+
+DEPENDENT UPDATES
+The candidate set remains twelve requirements. REQ-F-004 now explicitly
+requires capture/publication to progress without waiting for prior processing
+or delivery, inside the approved workload and finite-resource envelope.
+REQ-C-002 explicitly requires macOS, Windows and Linux; TD-07 now concerns
+approved versions/configurations for all three, not choosing only two families.
+The local contract distinguishes availability, validity, host observation age,
+freshness and unknown physical measurement age. No hardware conversion timestamp
+is invented. Integrator validation now evaluates compatible sensor/consumer
+replacement without redesigning the documented connection.
+
+Needs, source stories, use cases, checks, verification and validation have
+reciprocal links. New planned entries VAL-007/TC-025 cover continuous acquisition;
+VAL-008/TC-026 cover field use across the three named OS families. Existing
+operator/integrator validation entries were updated, not replaced by fake results.
+Requirements remain Candidate/Open with no implemented version; all product
+verification and validation remains Pending/Not executed. Acceptance conditions
+are proposed even though story wording is user-supplied.
+
+CHECKS
+Full PDF: 189 pages; all 26 front-matter/chapter include entries retained.
+1849 internal PDF targets resolve; all three diagram-to-use-case links reach
+their corresponding tables. All active artifact IDs are unique. Every story
+maps to its need, requirements and validation; every requirement maps to source
+stories, use cases, a planned verification and supporting check. No project
+orphan entries were found. Final LaTeX log has no warnings/errors, unresolved
+references, overfull/underfull or float warnings. The main bibliography has
+no errors and all 20 citation keys resolve. Tectonic's nonfatal chapter-aux
+bibliography diagnostics are distinguished from the validated main bibliography.
+All 13 retained evidence hashes match. Architecture views, implementation,
+retained product test evidence and release sources were not changed.
+All pages rendered; changed story, requirement, context, diagram and validation
+pages were visually checked. No observed clipping or overlapping content remains.
+
+OPEN HUMAN DECISIONS
+The three OS families and story goals are supplied. Exact versions, hardware,
+drivers, workload W, capture/clock observations, timing/age bounds, capacity and
+overflow policy, calibration, compatible replacement targets, actual validation
+participants, human review/acceptance and OMS conformance decisions remain open.
+Neither product execution nor full OMS compliance is claimed.
+
+SOURCE SNAPSHOT
+SHA-256: ca730ea103367233b56339eee204409b4825da78214ef8594aae120237181779
+PDF SHA-256: f44f7601c7587e2238fa0152e5083f7b5ea9446687ff69615a76a25eb6747c73
+No new Git commit/push was made; spe_800SourceInventory.json identifies the
+uncommitted reviewable source snapshot. Student peer review remains pending.
+
+DELIVERABLES
+spe_800UpdatedUserStories.pdf - complete revised manual.
+spe_800UpdatedUserStoriesSources.zip - sources, evidence, inventory and review.
+spe_800StoryUpdateReview.txt - this report.

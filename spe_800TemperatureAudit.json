@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-23",
+  "owners": [
+    "Melanie Harju",
+    "James Meyer"
+  ],
+  "pdf_pages": 178,
+  "candidate_stories": 3,
+  "candidate_use_cases": 3,
+  "candidate_requirements": 12,
+  "planned_verification_entries": 12,
+  "planned_validation_entries": 3,
+  "planned_check_specifications": 15,
+  "artifact_links": "Reciprocal story/need/use-case/requirement/check/verification/validation coverage checked; no orphan project entries",
+  "diagram_to_table_links": {
+    "UC-004": "section*.179",
+    "UC-005": "section*.182",
+    "UC-006": "section*.185"
+  },
+  "latex_warnings": 0,
+  "main_bibtex_errors": 0,
+  "bibtex_diagnostic_note": "Tectonic also attempts included-chapter auxiliary files without bibliography declarations and emits nonfatal diagnostics; the main bibliography and all cited keys were separately validated.",
+  "citation_keys": 20,
+  "internal_pdf_links": 1717,
+  "invalid_pdf_targets": [],
+  "acronyms_in_final_pdf": "ADC, CAL, OMS, UCI confirmed after final PDF conversion",
+  "index_stable": true,
+  "evidence_files_hash_checked": 13,
+  "oms_status": "Candidate requirements traced to conditional OMS 2.5 Rev M clauses; governing baseline, class/tier, CAL/UCI mapping and complete conformance evidence not selected/established",
+  "review_status": "AI self-review only; independent human review and acceptance pending",
+  "product_tests": "Not executed",
+  "source_revision_sha256": "5d9baef440d7c6a14378b3bfdaf53aac5313f87fe90e4c6ffd79dd6ae683ca0f",
+  "pdf_sha256": "a470ebce311ac69f55bb7eeaf2ade749ed9be02cee23a94ba9115893cc2870bf"
+}
