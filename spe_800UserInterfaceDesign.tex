@@ -72,12 +72,42 @@ safe actions. Stopped requires confirmed completion; restart requires the
 separate authorization/requalification gate. All such policy details remain
 \hyperref[Decision:TD-06]{TD-06}/\hyperref[Decision:TD-12]{TD-12}. Work-status values are only Open, Planned and Blocked.
 
+\paragraph{Five-gap contract additions.}
+\index{concurrent stage progress}\index{sensor virtualization}\index{integrity assessment}
+Reader reads, processing and Writer output must show concurrent progress under
+the selected workload and service envelope. Scheduling details remain TBD. Recording
+has a separate acceptance-to-completion bound R = [TBD] and selected durability
+meaning. Replay scheduling follows an approved pacing profile with preserved
+historical record bodies and explicit Replay identity; downstream core contracts
+remain unchanged. Profile controls and timing tolerance are TBD.
+
+Health generation is independent of sample arrival: transition snapshots and
+periodic H = [TBD] snapshots carry their own assessment identity/time context.
+The status interface distinguishes delivery success/failure and exposes failure
+locally; a failed channel cannot prove remote receipt. Exact health schema,
+clock mapping and mission/CAL mapping remain \hyperref[Decision:TD-16]{TD-16}/\hyperref[Decision:TD-09]{TD-09}.
+
+Integrity checks and origin protection require approved fault/threat models.
+No checksum or spare tag bits are assumed to exist on the raw ADC/USB path.
+Checks cannot claim detection beyond the selected mechanism's evidence.
+Required failed/unknown checks and stale age prevent a usable Live claim under
+the selected quality matrix. Preserve historical validity/provenance; associate
+later rejection/usability assessments separately rather than rewriting history.
+
+Read access to protected values/status/logs/replay and actor-issued
+configuration/start/stop/restart/replay controls require their approved
+authorizations. Selected data/status/control integrity and origin checks precede
+trusted use or execution. Roles, public exceptions, keys/identity propagation,
+revocation and mechanisms remain TBD. Internal fault shutdown remains distinct
+from external caller permission. Work status remains Open, Planned or Blocked.
+
 \section{OMS Research and Applicability Recommendation}
 \label{Section:OMSResearch}
 The requester requires OMS-oriented requirements. Recommend selecting the
 \emph{mission gateway boundary}, not the ADC/USB link, as the prospective
 OMS integration boundary. The intended external stakeholder is a mission
-temperature/status consumer; the real program/service owner is TBD.
+temperature/status consumer. Assigned project mission-service interface owners
+are Melanie Harju and James Meyer; external approval authorities remain TBD.
 
 Public source review, accessed November 23, 2026:
 \begin{itemize}
@@ -111,7 +141,7 @@ validity, freshness and time mapping still need selection. Those local status
 choices are project-derived; they are not asserted to be mandated OMS fields.
 
 \paragraph{Conformance boundary.}
-The nineteen candidates cover a project slice, not the full set of OMS obligations.
+The twenty-nine candidates cover a project slice, not the full set of OMS obligations.
 Select the governing baseline and all applicable RQMT/VR/AC/checklist entries,
 then retain actual evidence in an approved integration environment before any
 conformance disposition. A simulated consumer supports semantic checks and

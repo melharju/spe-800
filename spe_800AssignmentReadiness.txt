@@ -1,18 +1,19 @@
-Acquisition expansion review - November 24, 2026
-Version 0.1.01; Group 5; owners Melanie Harju and James Meyer.
-Seven active project stories, nineteen candidate requirements, three use cases.
-US-004 enhanced for trustworthy field quality; US-009 controlled stop/recovery
-and US-010 maintainer diagnostics added. Seven new requirements complement
-enhanced existing quality/latency/recovery requirements. Every requirement
-has reciprocal originating-story, use-case, test and verification links.
-All requirements/stories Open; all new checks/validation Planned. Only the
-previously human-confirmed VER-020/TC-020 and VER-021/TC-021 remain Blocked.
-No product execution, physical accuracy, human acceptance or OMS conformance
-is claimed. Document build/mapping checks are not product verification.
-Tag encoding, continuity rules, stop actions, buffer disposition, observation
-event, timing/workload limits, SDK-neutral toolchain, sink delivery semantics,
-actual participants/approvals and OMS choices remain owned TBD decisions.
-The expanded candidate pool exceeds the earlier twelve-item course slice;
-selecting a constrained submission subset needs a human course-scope decision.
-See spe_800AcquisitionExpansionAudit.json for counts and PDF hash. Earlier
-dated audit reports describe superseded source snapshots.
+Five-gap document review - November 24, 2026
+Version 0.1.01; Group 5; Stevens EDU. Owners Melanie Harju and James Meyer.
+Eight active stories, twenty-nine candidate requirements, three use cases.
+Existing acquisition/analyst/operator/integrator stories enhanced; US-011
+adds security. Ten new requirements and their checks cover all five reviewed
+concerns: stage concurrency, recording/paced virtual replay, mission health
+without samples, integrity/usability, protected reads/controls/information.
+All requirements/stories Open; new verification/validation/checks Planned.
+Only VER-020/TC-020 and VER-021/TC-021 remain previously confirmed Blocked.
+Reciprocal story/requirement/use-case/test/verification/validation mappings
+and stable IDs were checked. Complete PDF built with stable indexes and
+resolved links. Product implementation and evidence are not claimed.
+Unapproved R/H/L/S, stage progress limits, workload/service budgets, durability,
+replay profiles, health schema, fault/threat models, integrity mechanisms,
+usability/access policies, credentials and approvals remain owned TBDs.
+The enlarged candidate pool extends the earlier twelve-item course slice.
+Detailed architecture views and product execution evidence were unchanged.
+See spe_800FiveGapAudit.json for counts, links and final PDF hash.
+Older dated audit reports describe superseded snapshots.

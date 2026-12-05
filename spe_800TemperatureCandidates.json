@@ -16,7 +16,7 @@
         "TD-04"
       ],
       "text": "For every eligible ADC capture while acquisition is enabled under the approved workload W, the acquisition subsystem shall publish one local TempSample conforming to \\hyperref[Section:TempSample]{the local contract} without waiting for processing or delivery of earlier samples.",
-      "why": "The mission operator needs qualified readings; the acquisition developer needs capture to progress while earlier readings are processed or delivered. No thread, queue algorithm or scheduling architecture is selected.",
+      "why": "Acquisition must continue during downstream work; REQ-F-012 adds explicit progress of all three stages without selecting a thread or scheduling design.",
       "accept": "For controlled eligible captures within W, observe one matching contract-complete sample per accepted capture, including when earlier records remain in processing or delivery. Delay the consumer only within the agreed finite-buffer envelope. Invalid/incomplete reads cannot produce Valid temperature. Availability, validity and labelled host-observation age are interpretable from the contract; physical measurement age remains Unknown until its observation basis is established. Accepted capture means a complete eligible observation admitted at the Reader/core boundary; sink delivery success is a separate outcome. No sample yet, error, end of input or cancellation produces a fabricated sample.",
       "method": "Test",
       "stim": "Use the controlled ADC fixture, delay processing/delivery within W, and apply known codes, partial captures and driver errors.",
@@ -80,7 +80,7 @@
       ],
       "text": "For each current displayed or delivered temperature value, the local status publisher shall expose its associated availability, validity, labelled host observation age, freshness and continuity classification through the documented quality interface.",
       "why": "Enhances the existing stale-status candidate for the field/mission operator instead of adding a duplicate operator story. Freshness uses REQ-Q-003; sensor accuracy is a separate evidence claim.",
-      "accept": "Use controlled Valid, Invalid, unavailable, stale, discontinuous and unknown-age records. The indication matches the selected schema and the associated record identity. Missing observations or unknown timing remain explicit; no numeric value is labelled usable solely because decoding or delivery succeeded. Schema, continuity rules, quality combination semantics and operator decision criteria remain TBD.",
+      "accept": "Use controlled Valid, Invalid, unavailable, stale, discontinuous and unknown-age records. The indication matches the selected schema and the associated record identity. Missing observations or unknown timing remain explicit; no numeric value is labelled usable solely because decoding or delivery succeeded. Schema, continuity rules, quality combination semantics and operator decision criteria remain TBD. Freshness, integrity assessment and usability are associated with the same record; REQ-F-016 governs usable Live claims. Mission health without sample arrival is covered by REQ-F-014 and REQ-I-006.",
       "method": "Test",
       "stim": "Supply known records and status transitions, including missing calibration, missing timing context and a discontinuity.",
       "steps": "Compare each exposed value/quality tuple with its accepted input and approved quality rules; check the stale boundary under TC-031.",
@@ -110,7 +110,7 @@
       ],
       "text": "When the configured acquisition buffer reaches capacity, the subsystem shall apply the approved overflow policy defined in \\hyperref[Section:TemperatureDecisions]{TD-04}.",
       "why": "Finite buffering cannot guarantee loss-free delivery under unbounded load.",
-      "accept": "Under the approved arrival/burst/service envelope, each overflow disposition matches the chosen policy and its required loss/status accounting. Capacity, policy and counter semantics remain TBD. Continuity labels must not imply detection of ADC losses that the capture interface cannot observe; classification rules are TD-11.",
+      "accept": "Under the approved arrival/burst/service envelope, each overflow disposition matches the chosen policy and its required loss/status accounting. Capacity, policy and counter semantics remain TBD. Continuity labels must not imply detection of ADC losses that the capture interface cannot observe; classification rules are TD-11. Include stalls in Reader, processing, Writer and recording service; distinguish an approved backpressure/drop disposition from an unexplained stall. All stage service and capacity bounds remain TBD.",
       "method": "Test",
       "stim": "Generate controlled bursts while throttling the consumer to fill the configured buffer.",
       "steps": "Record input identities, queue occupancy, dispositions and reported loss/status; compare with the approved policy.",
@@ -140,7 +140,7 @@
       ],
       "text": "During an enabled recording session within the approved workload envelope, the recorder shall persist every TempSample record delivered to its recording input in the approved session-log format.",
       "why": "A retained input history supports repeatable engineering investigation.",
-      "accept": "Compare recording-input records with retained session records for exact content, order and identities; recording/storage-failure behavior and format remain TBD. Retained records include the provenance fields required by REQ-D-003 without changing their meanings.",
+      "accept": "Compare recording-input records with retained session records for exact content, order and identities; recording/storage-failure behavior and format remain TBD. Retained records include the provenance fields required by REQ-D-003 without changing their meanings. Recording timeliness and completion/durability semantics are governed by REQ-Q-004 and TD-15; mere eventual file presence is insufficient.",
       "method": "Test",
       "stim": "Provide a known bounded record stream with validity/status changes; include an agreed storage-failure case.",
       "steps": "Capture the recorder input, read the retained log independently and compare records and session metadata.",
@@ -169,7 +169,7 @@
       ],
       "text": "The replay source shall deliver the stored TempSample records in their recorded order through the local publication contract while preserving their recorded content.",
       "why": "Analysts need to reproduce observations without silently rewriting sample identity or history.",
-      "accept": "Compare replayed record bodies with the stored session byte-for-byte or by canonical field comparison; the delivery envelope identifies Replay mode and a new replay-run identity. Live freshness must not be inferred from historical clock values. File replay uses the Reader outcome contract in REQ-I-005 and preserves raw byte, decoded tag, ADC code, original host observation time and continuity classification.",
+      "accept": "Compare replayed record bodies with the stored session byte-for-byte or by canonical field comparison; the delivery envelope identifies Replay mode and a new replay-run identity. Live freshness must not be inferred from historical clock values. File replay uses the Reader outcome contract in REQ-I-005 and preserves raw byte, decoded tag, ADC code, original host observation time and continuity classification. The replay source also follows REQ-F-013 pacing and supplies sensor virtualization through the interchangeable Reader contract; downstream core code is unchanged.",
       "method": "Test",
       "stim": "Select a controlled recording containing Valid, Invalid and status-transition records.",
       "steps": "Replay it twice, compare record bodies/order to the original and inspect the Replay delivery envelope.",
@@ -200,7 +200,7 @@
       ],
       "text": "After a disconnect, source read error, sink failure or shutdown fault, the subsystem shall resume Valid Live publication only after the approved restart authorization and recovery acceptance sequence has completed successfully.",
       "why": "Stop and diagnosis stories require deliberate restart, not automatic resumption when a fault clears.",
-      "accept": "Inject each fault category, perform the agreed stop procedure, and attempt restart with each required authorization/configuration/calibration/source/sink prerequisite independently unsatisfied. No Valid Live publication precedes successful requalification; previous buffered records cannot masquerade as new Live captures. Authorization, fault severity and the restart sequence remain TBD.",
+      "accept": "Inject each fault category, perform the agreed stop procedure, and attempt restart with each required authorization/configuration/calibration/source/sink prerequisite independently unsatisfied. No Valid Live publication precedes successful requalification; previous buffered records cannot masquerade as new Live captures. Authorization, fault severity and the restart sequence remain TBD. Requalification includes the required integrity and usability checks; known rejected or stale buffered observations cannot re-enter as usable Live samples.",
       "method": "Test",
       "stim": "Inject disconnect, source read error, sink failure and shutdown fault; vary restart authorization and requalification checks.",
       "steps": "Trace stop/restart requests and publication identities; reject each unsatisfied prerequisite and then exercise a successful planned path.",
@@ -264,7 +264,7 @@
       ],
       "text": "The configuration update boundary shall reject calibration or acquisition-configuration writes from identities lacking the approved configuration-write authorization.",
       "why": "Uncontrolled settings can invalidate temperature meaning and repeatability.",
-      "accept": "Authorized/unauthorized identity-role cases yield the approved access matrix outcomes, and rejected operations leave the controlled configuration unchanged. The authorization mechanism and roles remain TBD.",
+      "accept": "Authorized/unauthorized identity-role cases yield the approved access matrix outcomes, and rejected operations leave the controlled configuration unchanged. The authorization mechanism and roles remain TBD. Related protected read and lifecycle-control boundaries are covered by REQ-S-003 and REQ-S-004; fault-triggered internal shutdown is not denied by an external caller-access check.",
       "method": "Test and inspection",
       "stim": "Attempt a known configuration write using permitted, unprivileged and unauthenticated contexts.",
       "steps": "Inspect the approved access policy, perform the write attempts and compare configuration before and after each rejection.",
@@ -272,7 +272,8 @@
       "ver": "VER-018",
       "tc": "TC-018",
       "stories": [
-        "US-005"
+        "US-005",
+        "US-011"
       ],
       "lifecycle_status": "Open",
       "approval_maturity": "Candidate",
@@ -458,7 +459,7 @@
       ],
       "text": "Each accepted sample record shall preserve its raw byte, decoded tag, ADC code, host observation time and continuity classification according to the approved record schema.",
       "why": "Raw transport content and interpreted fields must remain distinguishable through buffer, delivery, recording and replay.",
-      "accept": "Use approved tagged/untagged input vectors and compare raw byte, tag, ADC code, observation time and continuity fields at acceptance, buffer exit, sink input and replay. Encoding, tag provenance, ADC extraction, continuity classifications, unknown/not-applicable representation and clock metadata remain TBD. Do not assume an 8-bit ADC code shares its byte with tag bits.",
+      "accept": "Use approved tagged/untagged input vectors and compare raw byte, tag, ADC code, observation time and continuity fields at acceptance, buffer exit, sink input and replay. Encoding, tag provenance, ADC extraction, continuity classifications, unknown/not-applicable representation and clock metadata remain TBD. Do not assume an 8-bit ADC code shares its byte with tag bits. Later integrity or usability assessments are associated metadata or rejection outcomes; immutable historical record bodies are not rewritten to conceal a fault.",
       "method": "Test and inspection",
       "stim": "Provide approved raw-byte/frame vectors with defined decoding and continuity outcomes, including unknown or invalid cases.",
       "steps": "Independently decode the fixture under the selected schema and compare every provenance field across each boundary and retained replay.",
@@ -608,6 +609,348 @@
       "implementation_version": null,
       "verification_status": "Planned",
       "check_status": "Planned"
+    },
+    {
+      "id": "REQ-F-012",
+      "title": "Maintain concurrent stage progress",
+      "story": "US-007",
+      "stories": [
+        "US-007"
+      ],
+      "ucs": [
+        "UC-004",
+        "UC-005"
+      ],
+      "alloc": "USB read, processing and Writer stages",
+      "dep": [
+        "TD-03",
+        "TD-04",
+        "TD-13"
+      ],
+      "text": "Under the approved acquisition workload W, USB reads, sample processing and output writes shall make concurrent progress whenever their required input, capacity and service are available, within the approved stage progress bounds [TBD].",
+      "why": "Continuing reads alone does not prove processing and writes can progress concurrently. This specifies observable overlap and progress, not a particular thread design.",
+      "accept": "Instrument each stage; delay each in turn within its approved service envelope and demonstrate overlapping progress of the others with eligible work/capacity. Outside that envelope apply REQ-F-007 overload/backpressure policy and expose the resulting status. Stage windows, W, service assumptions, capacity and stall detection limits are TBD.",
+      "method": "Analysis and test",
+      "stim": "Use identifiable samples and independently controlled read, processing and sink delays, including a burst reaching capacity.",
+      "steps": "Correlate per-stage progress events and record identities; compare overlap and progress windows against the approved envelope; verify overload separately.",
+      "expected": "All three stages demonstrate concurrent progress under the defined conditions; capacity exhaustion has an explained policy outcome rather than an unexplained stall.",
+      "ver": "VER-029",
+      "tc": "TC-036",
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
+    },
+    {
+      "id": "REQ-Q-004",
+      "title": "Bound recording completion time",
+      "story": "US-006",
+      "stories": [
+        "US-006",
+        "US-007"
+      ],
+      "ucs": [
+        "UC-004",
+        "UC-005"
+      ],
+      "alloc": "Live recording input to retained log",
+      "dep": [
+        "TD-03",
+        "TD-04",
+        "TD-05",
+        "TD-15"
+      ],
+      "text": "During an enabled Live recording session under the approved workload W, the recorder shall complete recording of each record accepted at its recording input within R = [TBD] of that acceptance event.",
+      "why": "Makes real-time recording measurable independently of the local sample-delivery deadline.",
+      "accept": "Measure recording-input acceptance and approved recording-completion events for each covered record. Every covered interval meets R = [TBD] with clock uncertainty included. Select whether completion means buffered write, closed-log availability or durable persistence; durability, storage-service bounds, capacity and failure disposition remain TBD. An uncompleted record is not reported recorded.",
+      "method": "Analysis and test",
+      "stim": "Run an identifiable bounded stream with controlled storage delays, a capacity case and a storage failure.",
+      "steps": "Compare retained records and input identities, measure completion intervals, and distinguish completed, rejected and failed recording outcomes.",
+      "expected": "Recording meets the selected timing/durability contract within W; storage failure is visible and cannot count as timely success.",
+      "ver": "VER-030",
+      "tc": "TC-037",
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
+    },
+    {
+      "id": "REQ-F-013",
+      "title": "Replay with controlled sensor pacing",
+      "story": "US-006",
+      "stories": [
+        "US-006",
+        "US-005"
+      ],
+      "ucs": [
+        "UC-005"
+      ],
+      "alloc": "File-replay adapter as virtual sensor",
+      "dep": [
+        "TD-03",
+        "TD-05",
+        "TD-13",
+        "TD-15"
+      ],
+      "text": "The file-replay adapter shall present retained sample records through the same Reader source contract as the live adapter according to the selected approved replay pacing profile.",
+      "why": "Explicitly supports simulation and sensor virtualization; replay preserves historical content while scheduling a new delivery stream.",
+      "accept": "Substitute replay without changing Reader-buffer-Writer core code. Compare original record order/content and planned delivery times under every approved pacing profile, including its pause, stop, end-of-input and cancellation rules. Profiles, speed controls, supported clock transforms and timing tolerance are TBD. Replay mode and run identity stay explicit; original host observation time is preserved.",
+      "method": "Test and demonstration",
+      "stim": "Use a controlled session containing known intervals, gaps, invalid samples and fault/status changes.",
+      "steps": "Run the selected pacing profiles with an instrumented clock, pause/cancel/end cases, and compare downstream contract observations with the approved schedule and original records.",
+      "expected": "Replay is a replaceable virtual sensor with controlled timing and preserved history; it does not masquerade as current physical sensing.",
+      "ver": "VER-031",
+      "tc": "TC-038",
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
+    },
+    {
+      "id": "REQ-F-014",
+      "title": "Generate health independently of samples",
+      "story": "US-004",
+      "stories": [
+        "US-004",
+        "US-005",
+        "US-010"
+      ],
+      "ucs": [
+        "UC-004",
+        "UC-006"
+      ],
+      "alloc": "Acquisition health/status publisher",
+      "dep": [
+        "TD-03",
+        "TD-06",
+        "TD-16"
+      ],
+      "text": "While the application is running, the health publisher shall generate a current health/status snapshot on each reportable state transition and at the approved periodic interval H = [TBD], independently of sensor sample arrival.",
+      "why": "No-data, disconnect and fault conditions must not silence health generation simply because the sample stream stopped.",
+      "accept": "Stop samples at startup and during Live operation; inject disconnect, source/sink errors, overload and stop/recovery transitions. Compare snapshots with the approved state model and transition/periodic timing limits. H, reportable transitions, latching and timing uncertainty remain TBD. No prior sample means explicit unknown/unavailable sample context, not invented temperature or age.",
+      "method": "Test",
+      "stim": "Use a controlled clock and fixture state transitions with both active and absent sample arrivals.",
+      "steps": "Observe snapshot generation and identities independently of sample events; check startup, prolonged no-data and stop/fault cases before delivery checks.",
+      "expected": "Health generation continues without samples; reportable transitions and periodic snapshots meet the selected rules.",
+      "ver": "VER-032",
+      "tc": "TC-039",
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
+    },
+    {
+      "id": "REQ-I-006",
+      "title": "Expose mission-consumer health delivery",
+      "story": "US-005",
+      "stories": [
+        "US-005",
+        "US-004",
+        "US-010"
+      ],
+      "ucs": [
+        "UC-004",
+        "UC-006"
+      ],
+      "alloc": "Health publisher to mission-consumer interface",
+      "dep": [
+        "TD-03",
+        "TD-09",
+        "TD-13",
+        "TD-16"
+      ],
+      "text": "The mission status interface shall deliver generated health/status snapshots to the configured mission-consumer endpoint through the documented status contract with distinct delivery-success and delivery-failure outcomes.",
+      "why": "Local operator diagnostics alone do not establish a mission-facing health interface, especially without samples.",
+      "accept": "Contract includes subsystem/session identity, mode, snapshot sequence and assessment time/clock context, acquisition health, availability, latest-sample validity/freshness/age/continuity when known, and diagnostic cause when applicable. Exact schema, delivery bound [TBD], ordering/reconnect rules and OMS mapping remain TBD. Simulate failed status delivery and expose it locally; do not promise remote receipt through a failed channel. Actual CAL integration remains TC-020, Blocked.",
+      "method": "Inspection and contract test",
+      "stim": "Use a fixture consumer with accepting, delayed, failed and reconnecting status endpoints, including an interval with no samples.",
+      "steps": "Inspect the selected schema, compare delivered fields and ordering with generated snapshots, observe explicit failure locally and distinguish fixture semantics from actual OMS integration.",
+      "expected": "A mission consumer can interpret health without receiving samples; success/failure is explicit. Fixture success is not OMS conformance evidence.",
+      "ver": "VER-033",
+      "tc": "TC-040",
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
+    },
+    {
+      "id": "REQ-F-015",
+      "title": "Detect defined sample corruption",
+      "story": "US-004",
+      "stories": [
+        "US-004",
+        "US-006",
+        "US-010"
+      ],
+      "ucs": [
+        "UC-004",
+        "UC-005",
+        "UC-006"
+      ],
+      "alloc": "Acquisition-to-replay integrity assessment",
+      "dep": [
+        "TD-02",
+        "TD-05",
+        "TD-11",
+        "TD-14"
+      ],
+      "text": "The application shall apply the approved integrity checks at the designated capture, buffer, delivery and retained-record/replay boundaries and identify samples failing those checks as integrity-rejected before they can be used.",
+      "why": "Preserving fields and making records immutable do not themselves detect corrupted inputs, transport or storage.",
+      "accept": "Approve a boundary-specific fault model, check coverage, rejection/diagnostic behavior and malformed/truncated/altered-record vectors. Every injected in-model detectable fault is rejected at the designated boundary; association with original identity/provenance remains inspectable. Mechanisms, fault classes and residual undetectable faults are TBD. Do not claim detection of arbitrary analog errors or an altered raw ADC byte without a supporting detection mechanism.",
+      "method": "Analysis, inspection and test",
+      "stim": "Inject approved altered, malformed or truncated observations/records at each designated boundary, with unmodified controls.",
+      "steps": "Trace each injected fault through selected checks and rejection outcomes; compare coverage analysis and verify known rejected data cannot pass the usability gate.",
+      "expected": "Detection and rejection match the approved fault model; uncovered classes are explicitly assessed rather than claimed detected.",
+      "ver": "VER-034",
+      "tc": "TC-041",
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
+    },
+    {
+      "id": "REQ-F-016",
+      "title": "Gate usable Live values on trust",
+      "story": "US-004",
+      "stories": [
+        "US-004",
+        "US-009",
+        "US-010"
+      ],
+      "ucs": [
+        "UC-004",
+        "UC-006"
+      ],
+      "alloc": "Displayed/delivered value usability boundary",
+      "dep": [
+        "TD-01",
+        "TD-03",
+        "TD-11",
+        "TD-14"
+      ],
+      "text": "The application shall identify a Live value as usable only when its required capture, decoding, calibration and integrity checks have passed, its age satisfies the approved freshness bound, and its quality context satisfies the approved usability policy.",
+      "why": "Freshness, original validity and integrity are distinct; a preserved historical Valid field alone must not authorize current use.",
+      "accept": "Exercise the approved quality/health/continuity decision matrix. A known failed required check, unknown required check or age, integrity rejection, stale value, or Replay record presented for Live use cannot be labelled usable. Exact matrix, continuity/health thresholds and S are TBD. Preserve immutable historical content and report current assessments separately; fault clearing and re-publication do not bypass requalification.",
+      "method": "Test and stakeholder demonstration",
+      "stim": "Use controlled valid/fresh, stale, corrupt, unknown, discontinuous, unavailable, Replay and recovered observations.",
+      "steps": "Compare visible/delivered usability decisions and reasons against the approved matrix, including stale buffered data after recovery and repeated delivery.",
+      "expected": "Known untrusted observations cannot be presented as usable Live values; underlying status meanings remain explicit.",
+      "ver": "VER-035",
+      "tc": "TC-042",
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
+    },
+    {
+      "id": "REQ-S-003",
+      "title": "Authorize protected data and status access",
+      "story": "US-011",
+      "stories": [
+        "US-011"
+      ],
+      "ucs": [
+        "UC-004",
+        "UC-005",
+        "UC-006"
+      ],
+      "alloc": "Data/status/log/replay read boundaries",
+      "dep": [
+        "TD-08",
+        "TD-17"
+      ],
+      "text": "The application shall permit access to protected sensor data, status and retained or replayed records only when the requester has the approved read authorization for that interface and operation.",
+      "why": "Extends configuration-write protection to unauthorized information access at local and mission-facing boundaries.",
+      "accept": "Exercise permitted, denied, unauthenticated and revoked identities against each protected local/mission data, status, log and replay read boundary. Denied access returns no protected content. Identity propagation, role matrix, public exceptions, revocation behavior, coverage and mechanisms remain TBD; a fixture identity is not production authentication evidence. The protected set includes every sensor data, status, log/replay read interface in scope; any public exception needs explicit approval, and none is currently approved.",
+      "method": "Analysis, inspection and test",
+      "stim": "Use non-sensitive fixtures and permitted/denied/unauthenticated/revoked caller contexts at each selected read boundary.",
+      "steps": "Inspect policy enforcement placement and execute the access matrix, including direct log/replay access and configured mission endpoints.",
+      "expected": "Observed access follows the approved policy without protected disclosure on denied cases.",
+      "ver": "VER-036",
+      "tc": "TC-043",
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
+    },
+    {
+      "id": "REQ-S-004",
+      "title": "Authorize acquisition control actions",
+      "story": "US-011",
+      "stories": [
+        "US-011",
+        "US-009",
+        "US-005"
+      ],
+      "ucs": [
+        "UC-004",
+        "UC-005",
+        "UC-006"
+      ],
+      "alloc": "Actor control and configuration boundary",
+      "dep": [
+        "TD-08",
+        "TD-12",
+        "TD-17"
+      ],
+      "text": "The application shall reject actor-issued configuration, start, stop, restart and replay-control requests that lack the approved authorization for the requested action.",
+      "why": "Protects lifecycle controls beyond configuration writes; internally required fault shutdown must remain possible.",
+      "accept": "Exercise permitted, denied, unauthenticated and revoked requests for each control operation. Rejected requests do not change controlled configuration or acquisition/replay state. The approved policy must preserve internally triggered fault shutdown independently of external caller permissions. Roles, emergency-access policy, revocation timing and trust boundaries remain TBD.",
+      "method": "Analysis, inspection and test",
+      "stim": "Attempt each control with permitted and denied identities, then inject an internal shutdown fault while an external request is denied.",
+      "steps": "Compare before/after configuration and lifecycle state with the approved access matrix; confirm internal stop behavior and authorized restart gate.",
+      "expected": "Unauthorized external control is rejected without disabling required internal fault handling.",
+      "ver": "VER-037",
+      "tc": "TC-044",
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
+    },
+    {
+      "id": "REQ-S-005",
+      "title": "Protect information and command integrity",
+      "story": "US-011",
+      "stories": [
+        "US-011",
+        "US-005",
+        "US-010"
+      ],
+      "ucs": [
+        "UC-004",
+        "UC-005",
+        "UC-006"
+      ],
+      "alloc": "Protected data/status/control trust boundaries",
+      "dep": [
+        "TD-08",
+        "TD-09",
+        "TD-14",
+        "TD-17"
+      ],
+      "text": "At each approved trust boundary, the application shall enforce the selected integrity and origin-authentication controls for protected sensor data, status and control messages so that unauthorized modifications are rejected before trusted use or control execution.",
+      "why": "Authorization checks alone do not establish protection against changed or forged records, status or commands.",
+      "accept": "Under the approved threat model, modify or forge protected data/status/commands at local, transport and retained-record boundaries in scope. Known failed required protection checks prevent trusted use or command execution. Algorithm, credentials/key handling, provisioning, replay-attack protection where applicable, logging, recovery and residual threat coverage remain TBD. Immutable in-process records or a checksum alone do not prove origin authentication.",
+      "method": "Threat analysis, inspection and test",
+      "stim": "Use non-sensitive protected fixture messages and in-model tampering/forgery attempts, with valid authorized controls.",
+      "steps": "Inspect the selected boundary protections, inject the approved attacks, and compare rejection, diagnostics and unchanged trusted/control state with the threat model.",
+      "expected": "Selected protections reject the specified unauthorized changes before use; out-of-model threats are not claimed prevented.",
+      "ver": "VER-038",
+      "tc": "TC-045",
+      "lifecycle_status": "Open",
+      "approval_maturity": "Candidate",
+      "implementation_version": null,
+      "verification_status": "Planned",
+      "check_status": "Planned"
     }
   ],
   "stories": [
@@ -617,7 +960,7 @@
       "role": "mission or field operator",
       "goal": "judge the usability of current readings from their trustworthy quality indication",
       "value": "decide whether a displayed sensor value is usable",
-      "accept": "In Live, invalid, stale, discontinuous, disconnected and Replay scenarios, the operator interprets the value and its availability, validity, labelled host age, freshness and continuity indication and makes the agreed use-or-do-not-use decision. Unknown physical measurement age is labelled Unknown. Delivery or decode success alone must not be presented as proof of physical accuracy.",
+      "accept": "In Live, invalid, stale, discontinuous, disconnected and Replay scenarios, the operator interprets the value and its availability, validity, labelled host age, freshness and continuity indication and makes the agreed use-or-do-not-use decision. Unknown physical measurement age is labelled Unknown. Delivery or decode success alone must not be presented as proof of physical accuracy. A known integrity failure, unknown required check or stale age prevents a Live value from being identified as usable under the approved usability policy; distinguish that judgement from the preserved original validity field.",
       "val": "VAL-004",
       "vtc": "TC-022",
       "uc": [
@@ -631,7 +974,11 @@
         "REQ-F-006",
         "REQ-Q-002",
         "REQ-D-003",
-        "REQ-Q-003"
+        "REQ-Q-003",
+        "REQ-F-014",
+        "REQ-I-006",
+        "REQ-F-015",
+        "REQ-F-016"
       ],
       "text": "As a mission or field operator, I need current sensor readings with availability, validity, age and a trustworthy quality indication so that I can decide whether a displayed value is usable.",
       "origin": "Enhanced existing operator story with user-requested field quality indication",
@@ -642,12 +989,12 @@
     {
       "id": "US-007",
       "need": "SN-004",
-      "text": "As an acquisition developer, I need sensor acquisition to continue while prior samples are processed and delivered so that mission software receives a continuous stream of readings.",
+      "text": "As an acquisition developer, I need USB reads, sample processing and output writes to make concurrent progress under the approved workload so that mission software receives a responsive stream without an undetected stage stall.",
       "role": "acquisition developer",
-      "goal": "keep acquisition running while prior samples are processed and delivered",
-      "value": "provide mission software with a continuous stream of readings",
-      "origin": "User-supplied wording; acceptance and allocation proposed",
-      "accept": "Within approved workload W and the defined finite-buffer envelope, observe acquisition accepting eligible captures while earlier samples remain in processing or delivery. The stakeholder confirms that the delivered stream supports the intended continuous-reading use. Outside the envelope, overload follows the explicit policy; no unbounded loss-free guarantee is implied.",
+      "goal": "obtain concurrent progress of USB reads, processing and output writes",
+      "value": "provide a responsive stream without an undetected stage stall",
+      "origin": "Existing acquisition story enhanced for explicit three-stage concurrency",
+      "accept": "Under W = [TBD], independently delay each stage within its service envelope and observe the other stages progress while eligible work and capacity exist. Confirm bounded overload behavior and delivery latency. Stage progress limits, service envelope, buffers and overload policy remain TBD; no thread count or scheduling mechanism is selected.",
       "val": "VAL-007",
       "vtc": "TC-025",
       "req": [
@@ -656,7 +1003,9 @@
         "REQ-Q-002",
         "REQ-C-003",
         "REQ-I-004",
-        "REQ-I-005"
+        "REQ-I-005",
+        "REQ-F-012",
+        "REQ-Q-004"
       ],
       "uc": [
         "UC-004",
@@ -697,7 +1046,7 @@
       "role": "mission integrator",
       "goal": "use a documented sensor data and status interface",
       "value": "replace a sensor or mission consumer without redesigning their connection",
-      "accept": "Using agreed compatible replacement sensor sources and mission consumers, the integrator demonstrates the same documented data/status connection contract without redesigning it. Configuration/calibration changes and compatibility assumptions are recorded. A mock/replay exercise checks replaceability semantics; actual OMS integration still needs the approved baseline and environment. Exercise interchangeable Reader adapters and replaceable sink implementations using the documented core contracts; SDK-specific types do not cross the core boundary.",
+      "accept": "Using agreed compatible replacement sensor sources and mission consumers, the integrator demonstrates the same documented data/status connection contract without redesigning it. Configuration/calibration changes and compatibility assumptions are recorded. A mock/replay exercise checks replaceability semantics; actual OMS integration still needs the approved baseline and environment. Exercise interchangeable Reader adapters and replaceable sink implementations using the documented core contracts; SDK-specific types do not cross the core boundary. With sample arrival stopped, the mission consumer still receives the agreed health/status transitions and periodic snapshots, or a visible status-delivery failure. Message and timing choices remain TBD.",
       "val": "VAL-005",
       "vtc": "TC-023",
       "uc": [
@@ -713,7 +1062,12 @@
         "REQ-D-003",
         "REQ-C-003",
         "REQ-I-004",
-        "REQ-I-005"
+        "REQ-I-005",
+        "REQ-F-013",
+        "REQ-F-014",
+        "REQ-I-006",
+        "REQ-S-004",
+        "REQ-S-005"
       ],
       "text": "As a mission integrator, I need a documented sensor data and status interface so that I can replace a sensor or mission consumer without redesigning their connection.",
       "origin": "User-supplied wording; acceptance and allocation proposed",
@@ -725,9 +1079,9 @@
       "id": "US-006",
       "need": "SN-003",
       "role": "test analyst",
-      "goal": "record and replay temperature observations and degraded acquisition behavior",
-      "value": "reproduce and diagnose an observed problem without repeating the physical event",
-      "accept": "Using an agreed retained session, the analyst locates the injected overload/disconnect condition and reproduces the relevant record history; usefulness is assessed by a human, not just file equality. Retained provenance and continuity information remain unchanged through replay; historical time is not presented as current Live age.",
+      "goal": "record observations in time and replay them as a virtual sensor using controlled pacing",
+      "value": "simulate the sensor and reproduce normal or degraded observations for debugging",
+      "accept": "Record a controlled Live session under W, then substitute file replay for the live sensor without changing downstream core contracts. Check recording completion against R = [TBD], exercise the approved pacing profile and its pause/stop/end behavior, and reproduce the relevant fault/quality history. Original record bodies and time remain preserved; Replay is explicit and is not current Live sensing. Pacing profiles, timing error, durability and run coverage remain TBD.",
       "val": "VAL-006",
       "vtc": "TC-024",
       "uc": [
@@ -742,10 +1096,13 @@
         "REQ-F-009",
         "REQ-D-003",
         "REQ-I-004",
-        "REQ-I-005"
+        "REQ-I-005",
+        "REQ-Q-004",
+        "REQ-F-013",
+        "REQ-F-015"
       ],
-      "text": "As a test analyst, I want to record and replay temperature observations and degraded acquisition behavior so that I can reproduce and diagnose an observed problem without repeating the physical event.",
-      "origin": "Retained candidate; no conflict with the supplied stories",
+      "text": "As a test analyst, I need timely recording and controlled replay through the sensor-source contract so that I can simulate or virtualize the sensor, debug faults and reproduce observations without repeating the physical event.",
+      "origin": "Existing analyst story enhanced for recording timeliness, pacing and sensor virtualization",
       "lifecycle_status": "Open",
       "validation_status": "Planned",
       "validation_check_status": "Planned"
@@ -764,7 +1121,9 @@
       "req": [
         "REQ-F-009",
         "REQ-F-010",
-        "REQ-F-011"
+        "REQ-F-011",
+        "REQ-F-016",
+        "REQ-S-004"
       ],
       "uc": [
         "UC-004",
@@ -783,14 +1142,19 @@
       "goal": "distinguish a source read error from a sink failure and diagnose acquisition",
       "value": "diagnose the failure and restart acquisition safely",
       "origin": "New user-requested maintainer diagnosis story",
-      "accept": "Inject a live-adapter SDK read error and a replaceable-sink failure separately. The maintainer identifies the failing boundary and available diagnostic context, distinguishes failure from no sample yet, end of input and cancellation, and follows the agreed stop/requalification procedure before restart. Actual display and diagnostic codes are TBD.",
+      "accept": "Inject a live-adapter SDK read error and a replaceable-sink failure separately. The maintainer identifies the failing boundary and available diagnostic context, distinguishes failure from no sample yet, end of input and cancellation, and follows the agreed stop/requalification procedure before restart. Actual display and diagnostic codes are TBD. Diagnose corruption/integrity rejection and stalled health delivery without confusing them with a usable sample or a successful write.",
       "val": "VAL-010",
       "vtc": "TC-035",
       "req": [
         "REQ-F-009",
         "REQ-F-011",
         "REQ-I-004",
-        "REQ-I-005"
+        "REQ-I-005",
+        "REQ-F-014",
+        "REQ-I-006",
+        "REQ-F-015",
+        "REQ-F-016",
+        "REQ-S-005"
       ],
       "uc": [
         "UC-004",
@@ -800,8 +1164,34 @@
       "lifecycle_status": "Open",
       "validation_status": "Planned",
       "validation_check_status": "Planned"
+    },
+    {
+      "id": "US-011",
+      "need": "SN-008",
+      "role": "authorized operator or mission integrator",
+      "text": "As an authorized operator or mission integrator, I need sensor data, status and acquisition controls to enforce approved access and integrity policies so that unauthorized parties cannot obtain protected information, modify trusted information or control acquisition.",
+      "goal": "protect sensor data, status and acquisition controls against unauthorized access or modification",
+      "value": "prevent unauthorized disclosure, modification and acquisition control",
+      "origin": "New story covering the user-authorized security gap",
+      "accept": "Exercise permitted, denied, unauthenticated and revoked identities at data/status/log/replay access and configuration/start/stop/restart/replay control boundaries. Tamper with protected information and commands under the approved threat model. Confirm denial or rejection without protected disclosure, trusted modification or unauthorized control, and confirm internal fault shutdown remains possible. Roles, trust boundaries, mechanisms, exceptions, revocation timing and test model remain TBD.",
+      "val": "VAL-011",
+      "vtc": "TC-046",
+      "lifecycle_status": "Open",
+      "validation_status": "Planned",
+      "validation_check_status": "Planned",
+      "req": [
+        "REQ-S-002",
+        "REQ-S-003",
+        "REQ-S-004",
+        "REQ-S-005"
+      ],
+      "uc": [
+        "UC-004",
+        "UC-005",
+        "UC-006"
+      ]
     }
   ],
-  "story_revision_note": "2026-11-24: US-004 enhanced for field quality; US-009 stop/recovery and US-010 maintainer diagnosis added. Stable prior IDs retained; no duplicate quality story.",
+  "story_revision_note": "2026-11-24 five-gap update: enhance operator, acquisition, analyst and integrator stories; add US-011 security. Eight active stories, twenty-nine requirements, three use cases. All prior IDs preserved.",
   "status_decision": "2026-11-24: all requirements/stories Open; checks Planned except human-confirmed VER-020/TC-020 and VER-021/TC-021 Blocked; nothing executed."
 }

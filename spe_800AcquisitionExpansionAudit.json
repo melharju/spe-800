@@ -33,8 +33,8 @@
   "reciprocal_mappings_checked": true,
   "ids_unique": true,
   "product_results": "No execution or completion claimed",
-  "pdf_pages": 222,
-  "internal_links": 2474,
+  "pdf_pages": 223,
+  "internal_links": 2477,
   "invalid_named_destinations": 0,
   "latex_warnings": 0,
   "main_bibtex_errors": 0,
@@ -67,7 +67,7 @@
     "VAL-009": 148,
     "VAL-010": 149
   },
-  "pdf_sha256": "8a05a9d560bc3db8068e1a9a05d26d595bae231de70e20603775c70dd03f5592",
+  "pdf_sha256": "45785d3aab18df40e8489b38d85f76eebf21e3bde8ac19a2d540e528d2f95aee",
   "human_decisions": [
     "tag encoding and ADC extraction",
     "continuity classification and evidence",

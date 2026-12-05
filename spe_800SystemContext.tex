@@ -32,17 +32,18 @@ are resolved through \hyperref[Section:TemperatureDecisions]{the open decisions}
 \toprule
 \ArtifactID{Need}{SN-001} --- Mission operator & Decide whether a current sensor reading is usable from its value, availability, validity, age and trustworthy quality/continuity indication.\\
 \ArtifactID{Need}{SN-002} --- Mission integrator & Replace a compatible sensor or mission consumer without redesigning their documented data/status connection.\\
-\ArtifactID{Need}{SN-003} --- Test analyst & Reproduce and diagnose normal and degraded observations from retained records.\\
-\ArtifactID{Need}{SN-004} --- Acquisition developer & Keep acquisition progressing while prior samples are processed and delivered so mission software receives a continuous stream within the approved operating envelope.\\
+\ArtifactID{Need}{SN-003} --- Test analyst & Record within the selected bound and replay a paced virtual sensor for simulation, diagnosis and debugging.\\
+\ArtifactID{Need}{SN-004} --- Acquisition developer & Require concurrent progress of reads, processing and writes, with explicit overload behavior under the approved envelope.\\
 \ArtifactID{Need}{SN-005} --- Field engineer & Operate the subsystem on macOS, Windows and Linux using the computers available in the field.\\
 \ArtifactID{Need}{SN-006} --- Operator or maintainer & Stop acquisition after a request or shutdown fault, confirm its defined safe state and restart deliberately.\\
 \ArtifactID{Need}{SN-007} --- Maintainer & Distinguish FTDI SDK read error from sink failure and obtain visible diagnostic context for safe restart.\\
+\ArtifactID{Need}{SN-008} --- Authorized operator / integrator & Protect sensor data, status, retained/replayed records and acquisition controls from unauthorized access or modification.\\
 \bottomrule\end{tabularx}
 
 The mission-operator, developer, field-engineer and integrator needs reflect
 the requester-supplied stories; the test-analyst need remains a nonconflicting
-candidate. Melanie Harju and James Meyer remain joint owners. Actual validation
-participants and individual responsibility assignments are TBD. See
+candidate. Assigned owners are Melanie Harju and James Meyer. Actual validation
+participants remain TBD. See
 \hyperref[Table:TemperatureStories]{the active story register}.
 
 \section{Evidence Boundary}
@@ -56,3 +57,9 @@ handshaked path; the ADC cannot be assumed to generate the needed control
 sequence \cite{SPE800FTBitBang,SPE800FTFIFO}.
 No temperature-sensor datasheet, ADC wiring/control evidence, actual calibration,
 implementation or test result has yet been supplied for this project.
+
+\paragraph{Trust and mission-health boundary.}
+Protected boundaries include selected local and mission-facing data/status interfaces,
+logs/replay and actor control operations. Their access matrix and integrity
+protections remain TBD. Health generation and consumer delivery are distinct
+from sample arrival and from local diagnostic visibility.

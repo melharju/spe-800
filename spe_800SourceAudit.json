@@ -1,31 +1,39 @@
 {
   "date": "2026-11-24",
   "version": "0.1.01",
-  "project_stories": 7,
-  "project_requirements": 19,
+  "project_stories": 8,
+  "project_requirements": 29,
   "project_use_cases": 3,
-  "enhanced_story": "US-004",
-  "new_stories": [
-    "US-009",
+  "enhanced_stories": [
+    "US-004",
+    "US-005",
+    "US-006",
+    "US-007",
     "US-010"
   ],
+  "new_stories": [
+    "US-011"
+  ],
   "new_requirements": [
-    "REQ-F-010",
-    "REQ-F-011",
-    "REQ-D-003",
-    "REQ-C-003",
-    "REQ-Q-003",
-    "REQ-I-004",
-    "REQ-I-005"
+    "REQ-F-012",
+    "REQ-Q-004",
+    "REQ-F-013",
+    "REQ-F-014",
+    "REQ-I-006",
+    "REQ-F-015",
+    "REQ-F-016",
+    "REQ-S-003",
+    "REQ-S-004",
+    "REQ-S-005"
   ],
   "all_requirement_story_statuses": "Open",
-  "project_verification_planned": 17,
+  "project_verification_planned": 27,
   "project_verification_blocked": [
     "VER-020",
     "VER-021"
   ],
-  "project_validation_planned": 7,
-  "project_checks_planned": 24,
+  "project_validation_planned": 8,
+  "project_checks_planned": 35,
   "project_checks_blocked": [
     "TC-020",
     "TC-021"
@@ -33,41 +41,47 @@
   "reciprocal_mappings_checked": true,
   "ids_unique": true,
   "product_results": "No execution or completion claimed",
-  "pdf_pages": 222,
-  "internal_links": 2474,
+  "pdf_pages": 265,
+  "internal_links": 3239,
   "invalid_named_destinations": 0,
   "latex_warnings": 0,
   "main_bibtex_errors": 0,
-  "diagram_page": 74,
+  "diagram_page": 90,
   "use_case_pages": {
-    "UC-004": 75,
-    "UC-005": 76,
-    "UC-006": 77
+    "UC-004": 91,
+    "UC-005": 92,
+    "UC-006": 93
   },
   "review_pages": {
-    "US-004": 34,
-    "US-009": 39,
-    "US-010": 40,
-    "REQ-F-010": 55,
-    "REQ-F-011": 56,
-    "REQ-D-003": 57,
-    "REQ-C-003": 58,
-    "REQ-Q-003": 59,
-    "REQ-I-004": 60,
-    "REQ-I-005": 61,
-    "REQ-F-006": 45,
-    "REQ-Q-002": 52,
-    "TC-027": 104,
-    "TC-028": 105,
-    "TC-029": 106,
-    "TC-030": 107,
-    "TC-031": 108,
-    "TC-032": 109,
-    "TC-033": 110,
-    "VAL-009": 148,
-    "VAL-010": 149
+    "US-004": 39,
+    "US-005": 42,
+    "US-006": 43,
+    "US-007": 40,
+    "US-011": 46,
+    "REQ-F-012": 68,
+    "REQ-Q-004": 69,
+    "REQ-F-013": 70,
+    "REQ-F-014": 71,
+    "REQ-I-006": 72,
+    "REQ-F-015": 73,
+    "REQ-F-016": 74,
+    "REQ-S-003": 75,
+    "REQ-S-004": 76,
+    "REQ-S-005": 77,
+    "TC-036": 128,
+    "TC-037": 129,
+    "TC-038": 130,
+    "TC-039": 131,
+    "TC-040": 132,
+    "TC-041": 133,
+    "TC-042": 134,
+    "TC-043": 135,
+    "TC-044": 136,
+    "TC-045": 137,
+    "TC-046": 145,
+    "VAL-011": 190
   },
-  "pdf_sha256": "8a05a9d560bc3db8068e1a9a05d26d595bae231de70e20603775c70dd03f5592",
+  "pdf_sha256": "9c8987a2e9f48b51b1bb356fe7c48eadb808a6668acff45fa9ff5463f8365e99",
   "human_decisions": [
     "tag encoding and ADC extraction",
     "continuity classification and evidence",
@@ -78,6 +92,63 @@
     "sink acceptance/retry/durability guarantees",
     "actual stakeholders and approval roles",
     "OMS baseline/mapping and integration environment",
-    "course submission subset if twelve-item cap remains applicable"
-  ]
+    "course submission subset if twelve-item cap remains applicable",
+    "R recording limit and durability/completion event",
+    "replay pacing profiles and tolerance",
+    "H health interval, transition/delivery limits and schema",
+    "TD-14 fault coverage, integrity checks and usability policy",
+    "TD-17 read/control access policy, threat model and origin/integrity mechanisms"
+  ],
+  "five_gap_coverage": {
+    "concurrency": {
+      "requirements": [
+        "REQ-F-012"
+      ],
+      "checks": [
+        "TC-036"
+      ]
+    },
+    "recording_replay": {
+      "requirements": [
+        "REQ-Q-004",
+        "REQ-F-013"
+      ],
+      "checks": [
+        "TC-037",
+        "TC-038"
+      ]
+    },
+    "mission_health": {
+      "requirements": [
+        "REQ-F-014",
+        "REQ-I-006"
+      ],
+      "checks": [
+        "TC-039",
+        "TC-040"
+      ]
+    },
+    "integrity_usability": {
+      "requirements": [
+        "REQ-F-015",
+        "REQ-F-016"
+      ],
+      "checks": [
+        "TC-041",
+        "TC-042"
+      ]
+    },
+    "security": {
+      "requirements": [
+        "REQ-S-003",
+        "REQ-S-004",
+        "REQ-S-005"
+      ],
+      "checks": [
+        "TC-043",
+        "TC-044",
+        "TC-045"
+      ]
+    }
+  }
 }

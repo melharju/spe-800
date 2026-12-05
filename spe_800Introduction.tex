@@ -24,7 +24,7 @@ The supplied project name is \texttt{spe\_800\_project}. The confirmed file
 namespace is \texttt{spe\_800}. This draft preserves the complete lifecycle
 structure of template version 2.33; that number identifies the source template,
 not an approved product release. The project document version is 0.1.01; the team is Group 5.
-The document owners are Melanie Harju and James Meyer; the organization remains TBD. See
+The document owners are Melanie Harju and James Meyer; the organization is Stevens EDU. See
 \hyperref[Section:InitializationGaps]{the reviewed gap register} and
 \hyperref[Table:ProjectDomainProfiles]{the profile decision}.
 
@@ -60,7 +60,7 @@ maps to this scenario pending board identification. Bit-bang modes are supported
 by the supplied FTDI note, but FT232R-only CBUS features are not assumed for
 FT245R \cite[Sections 1--3]{SPE800FTBitBang}.
 
-This revision includes needs/stories, a small use-case model, nineteen candidate
+This revision includes needs/stories, a small use-case model, twenty-nine candidate
 requirements, local/mission contract proposals, tests/check specifications,
 planned verification and validation, traceability, and owned open decisions.
 It supersedes the earlier deferral only for these Section 2.9 artifacts.
@@ -237,9 +237,11 @@ compatible with the system and software life-cycle process frameworks in
 The active register preserves the supplied acquisition-developer, field-engineer
 and mission-integrator goals. The overlapping mission-operator story is enhanced
 for field quality indication; separate stop and maintainer diagnosis stories
-are added. The analyst record/replay story is retained. Seven active stories
+are added. The analyst record/replay story is retained. Eight active stories
 are Open; see \hyperref[Section:TemperatureStories]{the register}.
-Age, encoding, shutdown policy and workload bounds are explicit open decisions.
+The five-gap update adds explicit stage progress, timed recording, paced virtual
+replay, independent mission health, integrity/usability and security coverage.
+Age, encoding, shutdown, timing and security policies remain open decisions.
 macOS, Windows and Linux remain required host families; versions, toolchains
 and driver configurations are TBD. Evidence activities are Planned except
 the two previously confirmed OMS blocker pairs.
