@@ -1,20 +1,24 @@
 \glossarysection[\glossarytoctitle]{\glossarytitle}\glossarypreamble
 \begin{theglossary}\glossaryheader
-\glsgroupheading{A}\relax \glsresetentrylist
-\glossentry{adc}{\glossaryentrynumbers{\relax \setentrycounter[]{page}\glsnumberformat{241}}}
-\glossentry{ai}{\glossaryentrynumbers{\relax \setentrycounter[]{page}\glsnumberformat{241}}}
-\glsgroupskip
-\glsgroupheading{C}\relax \glsresetentrylist
-\glossentry{cal}{\glossaryentrynumbers{\relax \setentrycounter[]{page}\glsnumberformat{241}}}
-\glsgroupskip
-\glsgroupheading{O}\relax \glsresetentrylist
-\glossentry{oms}{\glossaryentrynumbers{\relax \setentrycounter[]{page}\glsnumberformat{241}}}
-\glsgroupskip
-\glsgroupheading{U}\relax \glsresetentrylist
-\glossentry{uci}{\glossaryentrynumbers{\relax \setentrycounter[]{page}\glsnumberformat{241}}}
-\glossentry{ui}{\glossaryentrynumbers{\relax \setentrycounter[]{page}\glsnumberformat{241}}}
-\glossentry{uml}{\glossaryentrynumbers{\relax \setentrycounter[]{page}\glsnumberformat{241}}}
-\glsgroupskip
-\glsgroupheading{V}\relax \glsresetentrylist
-\glossentry{vnv}{\glossaryentrynumbers{\relax \setentrycounter[]{page}\glsnumberformat{241}}}
+\glsgroupheading{A}\relax \glsresetentrylist %
+\glossentry{adc}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{256}}}%
+\glossentry{ai}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{256}}}\glsgroupskip
+\glsgroupheading{C}\relax \glsresetentrylist %
+\glossentry{cal}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{256}}}\glsgroupskip
+\glsgroupheading{O}\relax \glsresetentrylist %
+\glossentry{oms}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{256}}}\glsgroupskip
+\glsgroupheading{U}\relax \glsresetentrylist %
+\glossentry{uci}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{256}}}%
+\glossentry{ui}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{256}}}%
+\glossentry{uml}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{256}}}\glsgroupskip
+\glsgroupheading{V}\relax \glsresetentrylist %
+\glossentry{vnv}{\glossaryentrynumbers{\relax 
+		\setentrycounter[]{page}\glsnumberformat{256}}}%
 \end{theglossary}\glossarypostamble

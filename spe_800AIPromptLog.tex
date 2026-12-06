@@ -11,6 +11,26 @@ Use this log when AI assistance materially affects requirements, architecture, c
 \section{Example Record}
 Date: \textit{[timestamp]}; Tool and model: \textit{[name]}; Input: \textit{[requirements and constraints supplied]}; Task: \textit{[requested output]}; Human review and corrections: \textit{[summary]}; Unresolved assumptions: \textit{[list or none]}.
 
+\section{FTDI Architecture Views Revision}
+\label{Section:AcquisitionViewsInteraction}
+December 5, 2026: the requester asked for an initial UML architecture for a
+host application that acquires sensor data through an FTDI interface and
+records it to a file, with concurrent acquisition/recording, operator Start,
+Stop and status observation, and an explicit SDK read-error response. The
+agent integrated the four views into the existing architecture manual rather
+than submitting separate drawings: a goal-oriented use-case diagram and
+recording table, a class diagram with a responsibility register, a sequence
+diagram with representative loop and error alternative, and a lifecycle state
+machine. TikZ was retained as the authoritative drawing source and all
+connectors were routed orthogonally under the linked authoring policy.
+Composition is proposed only for controller-owned session parts; the worker
+and recorder's relationships to the buffer remain ordinary associations.
+The selected error policy is observable, latched fault plus controlled
+shutdown; retry classification, buffer capacity/overflow, SDK cancellation,
+and file durability remain unresolved decisions. The final PDF build and
+rendered-page review are document checks, not product verification or human
+architecture approval.
+
 \section{Requirement Scope or Family Extension Record}
 When an AI-assisted change proposes a requirement scope or family that is not
 already defined, record the proposed uppercase code, full name, decision

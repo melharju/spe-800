@@ -1,14 +1,12 @@
 \chapter{Logical View}
 \ChapterLabel{LogicalView}
 
-\begin{dsnNote}[Project status: pending definition]
-No project-specific artifact or result is established in this chapter.
-The following retained template guidance and examples are instructional only.
-Example IDs, priorities, statuses, implementation versions, PASS markings and
-results are not claims about \ProjectName. No project approval, implementation,
-test execution, verification, validation, or release is implied.
-See \hyperref[Table:InitializationGaps]{the reviewed gaps} and
-\hyperref[Section:ProjectExecutionPlan]{the dependency order}.
+\begin{dsnNote}[Candidate logical view -- human review pending]
+The logical model below is a proposed conceptual allocation for the FTDI
+sensor-host application. Names and responsibilities are candidate design
+artifacts, not an approved implementation class hierarchy. The authoritative
+definitions are the linked responsibility rows; the process view defines
+runtime behavior.
 \end{dsnNote}
 
 \section{Chapter Responsibility}
@@ -19,6 +17,54 @@ Define the concepts, classes, interfaces, and responsibilities of the design.
 
 \section{How to Use This Chapter}
 Model the domain concepts, responsibilities, relationships, data ownership, and invariants without committing to code-level structure. Use a class, entity, or conceptual diagram where useful. For every class and interface in a class diagram, list its primary responsibility in a titled and labeled register, as required by \hyperref[Requirement:DOCCLASS001]{DOC-CLASS-001}. Reference that register from the logical view and keep it synchronized with the diagram. Under \hyperref[Requirement:DOCLINK001]{DOC-LINK-001}, give each class or interface row a stable label and link class names in diagrams and prose to that row.
+\section{Proposed Acquisition Class Model}
+\label{Section:AcquisitionClassModel}
+Figure~\ref{Figure:AcquisitionClassDiagram} is the initial UML class view.
+It shows dependency and ownership relationships only; it does not prescribe
+language-level inheritance. Every class or interface shown is defined exactly
+once in \hyperref[Table:AcquisitionClassResponsibilities]{the class
+responsibility register}.
+
+\begin{figure}[H]
+  \centering
+  \input{TikZ/spe_800LogicalView/spe_800AcquisitionClassDiagram.tex}
+  \caption[UML class diagram]{UML class diagram (stable label Figure:AcquisitionClassDiagram): which responsibilities, operations, ownership boundaries, and multiplicities support concurrent acquisition and recording?}
+  \label{Figure:AcquisitionClassDiagram}
+\end{figure}
+
+{\small
+\begin{tabularx}{\linewidth}{L{3.8cm}L{2.1cm}Y}
+\caption{Acquisition class responsibility register\label{Table:AcquisitionClassResponsibilities}}\\
+\toprule
+Class or interface & Kind & Primary responsibility\\
+\midrule
+\phantomsection\label{Class:OperatorUI}\hyperref[Class:OperatorUI]{\textit{OperatorUI}} & Boundary & Accept Start and Stop commands and render the latest lifecycle, recording and diagnostic status without owning worker state.\\
+\phantomsection\label{Class:AcquisitionController}\hyperref[Class:AcquisitionController]{\textit{AcquisitionController}} & Coord. & Own the session lifecycle, validate commands, coordinate worker shutdown and translate worker outcomes into application status.\\
+\phantomsection\label{Class:AcquisitionWorker}\hyperref[Class:AcquisitionWorker]{\textit{AcquisitionWorker}} & Active component & Repeatedly obtain source outcomes and publish complete immutable records to the buffer while responding to stop and cancellation requests.\\
+\phantomsection\label{Class:IFtdiReader}\hyperref[Class:IFtdiReader]{\textit{IFtdiReader}} & Interface & Define the SDK-neutral source contract and distinguish a record, no data yet, source error, end of input and cancellation.\\
+\phantomsection\label{Class:FTDIAdapter}\hyperref[Class:FTDIAdapter]{\textit{FTDIAdapter}} & Adapter & Encapsulate FTDI SDK handles, calls and error codes and map them to the \hyperref[Class:IFtdiReader]{IFtdiReader} contract.\\
+\phantomsection\label{Class:SensorRecord}\hyperref[Class:SensorRecord]{\textit{SensorRecord}} & Value object & Carry the immutable raw/decoded sample content and provenance required by the approved record contract.\\
+\phantomsection\label{Class:SampleBuffer}\hyperref[Class:SampleBuffer]{\textit{SampleBuffer}} & Queue & Provide bounded, thread-safe ordering between acquisition and recording and expose capacity/overflow disposition.\\
+\phantomsection\label{Class:FileRecorder}\hyperref[Class:FileRecorder]{\textit{FileRecorder}} & Active component & Consume buffered records, write the session file, report accepted/written/failed outcomes and close the file in the selected stop policy.\\
+\phantomsection\label{Class:StatusPublisher}\hyperref[Class:StatusPublisher]{\textit{StatusPublisher}} & Publisher & Publish lifecycle, progress, buffer and diagnostic snapshots to the UI and configured status consumer independently of sample delivery.\\
+\phantomsection\label{Class:AcquisitionState}\hyperref[Class:AcquisitionState]{\textit{AcquisitionState}} & Enum & Name the externally observable lifecycle states (Idle, Starting, Acquiring, StopRequested, Stopping, Stopped and Faulted) and prevent ambiguous transitions such as reporting Stopped before shutdown completion.\\
+\bottomrule
+\end{tabularx}\par}
+
+The register is the definition target for class references in this chapter,
+the component view and the process diagrams. The proposed allocation is driven
+by \hyperref[Architecture:ARC-001]{ARC-001} and
+\hyperref[Architecture:ARC-002]{ARC-002}; SDK isolation and typed outcomes
+remain subject to \hyperref[Decision:TD-13]{TD-13}.
+The filled diamonds in the diagram express composition from
+\hyperref[Class:AcquisitionController]{AcquisitionController} to the worker,
+recorder and buffer: these session parts are created and disposed with the
+controller-managed session. The worker and recorder have ordinary associations
+to the buffer, not ownership; collaboration alone does not transfer lifetime.
+The displayed multiplicities are initial structural proposals, not approved
+capacity or workload limits. In particular, many records may pass through one
+buffer and one recorder per session, while the buffer's finite capacity remains
+an open decision at \hyperref[Decision:TD-04]{TD-04}.
 \section{Example}
 \hyperref[Class:Request]{\textit{Request}} has an identifier, submitter, status, and submitted time. A request has one or more \hyperref[Class:RequestItem]{\textit{Request Items}}. Invariants: every identifier is unique; every request has a valid status; an approved request cannot return to Draft without an authorized transition.
 

@@ -12,6 +12,6 @@
   "independent_review_record": "spe_800IndependentReview.json",
   "human_acceptance": "TBD",
   "source_commit_changed": false,
-  "reviewed_working_pdf_sha256": "95eb50e4efea0473d3d8baade2f4a22a25c0f0f13a1ec3303bdf5f48aa64e552",
-  "final_pdf_independently_reviewed": true
+  "reviewed_working_pdf_sha256": "4A49529BB7527F12CF87D6CE8F8196DD32C37C70BCBE4BC28ACA31D8A60907D1",
+  "final_pdf_independently_reviewed": false
 }

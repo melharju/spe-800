@@ -13,7 +13,7 @@
 \usepackage{xcolor}
 \usepackage{graphicx}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,calc,fit,positioning,shapes.geometric}
+\usetikzlibrary{arrows.meta,calc,fit,positioning,shapes.geometric,shapes.multipart}
 \usepackage{fancyhdr}
 \usepackage{amsmath,amssymb}
 \usepackage{array}
@@ -82,7 +82,9 @@
 \newcommand{\RequirementRef}[1]{\ArtifactRef{Requirement}{#1}}
 \newcommand{\UseCaseID}[1]{\ArtifactID{UseCase}{#1}}
 \newcommand{\UseCaseRef}[1]{\ArtifactRef{UseCase}{#1}}
-\newcommand{\ArchitectureID}[1]{\ArtifactID{Architecture}{#1}}
+% Architecture decision rows may carry an explicit label in a table so that
+% the row's definition and its display ID remain separate.
+\newcommand{\ArchitectureID}[1]{\texttt{#1}\index{Architecture!#1}}
 \newcommand{\ArchitectureRef}[1]{\ArtifactRef{Architecture}{#1}}
 \newcommand{\TestCaseID}[1]{\ArtifactID{TestCase}{#1}}
 \newcommand{\TestCaseRef}[1]{\ArtifactRef{TestCase}{#1}}

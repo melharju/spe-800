@@ -71,6 +71,62 @@ No implementation version or executed result is claimed.
 \UserStoryRef{US-011} & \hyperref[Need:SN-008]{SN-008}; \ValidationRef{VAL-011}; \TestCaseRef{TC-046}; \RequirementRef{REQ-S-002}, \RequirementRef{REQ-S-003}, \RequirementRef{REQ-S-004}, \RequirementRef{REQ-S-005}\\
 \bottomrule\end{tabularx}
 
+\section{Sensor Acquisition Architecture Traceability}
+\label{Section:AcquisitionArchitectureTraceability}
+The following is the canonical cross-reference for the requested architecture
+package. Definitions remain in their owning view or register: the primary use
+case is defined in \hyperref[Table:AcquisitionRecordingUseCase]{Table~\ref*{Table:AcquisitionRecordingUseCase}},
+architecture choices in \hyperref[Table:AcquisitionArchitectureDecisions]{the
+architecture decision register}, assumptions in
+\hyperref[Table:AcquisitionAssumptions]{the assumption register}, classes in
+\hyperref[Table:AcquisitionClassResponsibilities]{the responsibility
+register}, runtime behavior in \hyperref[Figure:AcquisitionSequence]{the
+sequence} and \hyperref[Figure:AcquisitionState]{the state model}, and review
+findings in \hyperref[Table:AcquisitionArchitectureReviewFindings]{the review
+register}. This table links those definitions without restating them.
+
+\begin{landscape}
+\small
+\begin{tabularx}{\linewidth}{L{3.2cm}L{1.8cm}L{2.2cm}L{3.3cm}Y}
+\caption{Sensor acquisition architecture traceability\label{Table:AcquisitionArchitectureTraceability}}\\
+\toprule
+Source story / driving requirement(s) & Use case definition & Architecture decision(s) & View or register definition & Open review / assumption links\\
+\midrule
+\UserStoryRef{US-007}; \RequirementRef{REQ-F-004}, \RequirementRef{REQ-F-012} & \UseCaseRef{UC-004} & \hyperref[Architecture:ARC-002]{ARC-002} & \hyperref[Figure:AcquisitionClassDiagram]{class view}; \hyperref[Table:AcquisitionClassResponsibilities]{class register}; \hyperref[Figure:AcquisitionSequence]{sequence} & \hyperref[Assumption:A-003]{A-003}; \hyperref[ArchitectureReviewFinding:ARF-001]{ARF-001}; \hyperref[Decision:TD-04]{TD-04}\\
+\UserStoryRef{US-006}; \RequirementRef{REQ-F-007}, \RequirementRef{REQ-D-002}, \RequirementRef{REQ-Q-004} & \UseCaseRef{UC-005} & \hyperref[Architecture:ARC-002]{ARC-002} & \hyperref[Figure:InitialAcquisitionArchitecture]{component view}; \hyperref[Figure:AcquisitionSequence]{sequence} & \hyperref[Assumption:A-004]{A-004}; \hyperref[Assumption:A-005]{A-005}; \hyperref[ArchitectureReviewFinding:ARF-003]{ARF-003}; \hyperref[Decision:TD-05]{TD-05}, \hyperref[Decision:TD-15]{TD-15}\\
+\UserStoryRef{US-009}, \UserStoryRef{US-010}; \RequirementRef{REQ-F-009}, \RequirementRef{REQ-F-010}, \RequirementRef{REQ-F-011} & \UseCaseRef{UC-006} & \hyperref[Architecture:ARC-003]{ARC-003} & \hyperref[Figure:AcquisitionState]{state model}; \hyperref[Section:AcquisitionStopAndReadError]{stop/error behavior} & \hyperref[Assumption:A-002]{A-002}; \hyperref[ArchitectureReviewFinding:ARF-002]{ARF-002}; \hyperref[Decision:TD-02]{TD-02}, \hyperref[Decision:TD-12]{TD-12}\\
+\UserStoryRef{US-005}, \UserStoryRef{US-007}; \RequirementRef{REQ-C-003}, \RequirementRef{REQ-I-005} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005} & \hyperref[Architecture:ARC-001]{ARC-001} & \hyperref[Class:IFtdiReader]{reader contract}; \hyperref[Class:FTDIAdapter]{adapter responsibility}; \hyperref[Figure:AcquisitionClassDiagram]{class view} & \hyperref[Assumption:A-002]{A-002}; \hyperref[Decision:TD-13]{TD-13}\\
+\UserStoryRef{US-004}, \UserStoryRef{US-005}; \RequirementRef{REQ-F-014}, \RequirementRef{REQ-I-006} & \UseCaseRef{UC-004}, \UseCaseRef{UC-006} & \hyperref[Architecture:ARC-003]{ARC-003} & \hyperref[Class:StatusPublisher]{status responsibility}; \hyperref[Figure:AcquisitionSequence]{sequence} & \hyperref[ArchitectureReviewFinding:ARF-002]{ARF-002}; \hyperref[Decision:TD-16]{TD-16}\\
+\bottomrule
+\end{tabularx}
+\end{landscape}
+
+\subsection{Representative design-element support}
+\label{Section:AcquisitionDesignElementSupport}
+The following small crosswalk explains how the structural, interaction and
+lifecycle views jointly support representative obligations. It is an
+allocation rationale, not a verification result. Requirement rows matching the
+pattern \texttt{REQ-*} are verified against an implementation and controlled evidence;
+user-story rows matching \texttt{US-*}
+rows are validated with stakeholders in the intended context. The linked
+\texttt{VER-*}, \texttt{TC-*}, and \texttt{VAL-*} entries
+are planned evidence definitions and have not passed merely because the
+architecture is documented.
+\begin{landscape}
+\small
+\begin{tabularx}{\linewidth}{L{2.6cm}L{3.9cm}L{4.2cm}L{4.2cm}Y}
+\caption{Representative design-element support crosswalk\label{Table:AcquisitionDesignElementSupport}}\\
+\toprule
+\textbf{Canonical obligation} & \textbf{Class view allocation} & \textbf{Sequence view support} & \textbf{State view support} & \textbf{Intended evidence and status}\\
+\midrule
+\UserStoryRef{US-007}; \RequirementRef{REQ-F-004}, \RequirementRef{REQ-F-012} & \hyperref[Class:AcquisitionWorker]{AcquisitionWorker} produces complete immutable records; \hyperref[Class:SampleBuffer]{SampleBuffer} separates producer and consumer; \hyperref[Class:FileRecorder]{FileRecorder} consumes independently. & \hyperref[Figure:AcquisitionSequence]{AcquisitionSequence} repeats representative reads, puts, takes and writes while the worker reads the next record; data changes hands at the buffer. & \hyperref[Figure:AcquisitionState]{AcquisitionState} keeps the session in Acquiring until stop or fault and prevents Stopped before downstream completion. & Verification: \VerificationRef{VER-010}, \VerificationRef{VER-029}; \TestCaseRef{TC-010}, \TestCaseRef{TC-036}; validation: \ValidationRef{VAL-007}/\TestCaseRef{TC-025}. Planned; not executed.\\
+\UserStoryRef{US-009}, \UserStoryRef{US-010}; \RequirementRef{REQ-F-009}, \RequirementRef{REQ-F-010}, \RequirementRef{REQ-F-011} & \hyperref[Class:AcquisitionController]{AcquisitionController} coordinates stop; \hyperref[Class:AcquisitionWorker]{AcquisitionWorker}, \hyperref[Class:SampleBuffer]{SampleBuffer} and \hyperref[Class:FileRecorder]{FileRecorder} expose the shutdown collaboration. & The stop path requests cancellation, completes the buffer, drains accepted pending records under the selected policy, then flushes/closes the file before reporting completion. & \hyperref[Figure:AcquisitionState]{AcquisitionState} distinguishes StopRequested, Stopping, Stopped and Faulted; a requested stop is not completed shutdown. & Verification: \VerificationRef{VER-016}, \VerificationRef{VER-022}; \TestCaseRef{TC-016}, \TestCaseRef{TC-027}; validation: \ValidationRef{VAL-009}/\TestCaseRef{TC-034}. Planned; pending-data policy and timing remain TBD.\\
+\UserStoryRef{US-005}, \UserStoryRef{US-007}; \RequirementRef{REQ-C-003}, \RequirementRef{REQ-I-005} & \hyperref[Class:IFtdiReader]{IFtdiReader} is the SDK-neutral contract; \hyperref[Class:FTDIAdapter]{FTDIAdapter} maps SDK outcomes and error context without exposing SDK types to the core. & The read alternative distinguishes a normal \hyperref[Class:SensorRecord]{SensorRecord} from a typed SourceError delivered through the worker to the controller; no fabricated record is sent. & A source error enters the latched Faulted path; clearing the error alone does not resume Live acquisition. & Verification: \VerificationRef{VER-025}, \VerificationRef{VER-028}; \TestCaseRef{TC-026}, \TestCaseRef{TC-033}; validation: \ValidationRef{VAL-005}, \ValidationRef{VAL-007}. Planned; SDK mapping, cancellation and retry classification remain unresolved.\\
+\UserStoryRef{US-004}, \UserStoryRef{US-005}; \RequirementRef{REQ-F-014}, \RequirementRef{REQ-I-006} & \hyperref[Class:StatusPublisher]{StatusPublisher} owns lifecycle, progress, buffer and diagnostic snapshots without owning sample delivery. & The controller returns final Stopped or Faulted status and the process-view prose permits status publication when no sample is available; periodic snapshot cadence is intentionally unspecified. & Lifecycle state names provide the status vocabulary, including Stopping versus Stopped and Faulted. & Verification: \VerificationRef{VER-032}; \TestCaseRef{TC-039}; validation: \ValidationRef{VAL-004}, \ValidationRef{VAL-005}; planned; status timing and delivery contract remain TBD.\\
+\bottomrule
+\end{tabularx}
+\end{landscape}
+
 \section{Retained Template Guidance and Examples}
 \section{Traceability Register}
 Requirement and use-case chapters shall contain reciprocal mappings. An

@@ -22,33 +22,44 @@ Include preconditions, trigger, main flow, alternate or exception flows, and
 postconditions. Maintain the canonical relationships among stories,
 requirements, use cases, and tests in \ChapterRef{Traceability}.
 
-\section{Temperature Use-Case Model}
-\label{Section:TemperatureUseCases}
-Figure~\ref{Figure:TemperatureUseCases} is the small assignment model;
-the UML model has three use cases, each linked to its own table.
+\section{Sensor Acquisition Use-Case Model}
+\label{Section:AcquisitionUseCases}
+Figure~\ref{Figure:AcquisitionUseCases} is the assignment model. It shows
+four operator or external-system goals; the recording scenario is defined in
+the linked \UseCaseRef{UC-004} table, while the existing replay and stop/recover
+tables remain supporting project scenarios.
 Actors are outside the system boundary; use cases are ellipses inside it.
 Solid association lines show participation, not data flow or execution order.
 Acquisition-developer and field-engineer supporting roles appear in the tables
 and validation plans; the diagram shows primary operational associations.
+The primary scenario for this request is \UseCaseRef{UC-004};
+\UseCaseRef{UC-005} and \UseCaseRef{UC-006} are supporting recording/replay
+and stop/recovery scenarios. Their definitions remain in their individual
+tables below rather than being copied into the architecture views.
+The \textbf{Related stories} row in each table is the source link to the
+canonical user-story definitions; the \textbf{Mapped requirements} row links
+the same actor goal to the requirement register. Neither row restates those
+definitions.
 \begin{figure}[H]\centering
-\resizebox{\linewidth}{!}{\input{TikZ/spe_800UseCases/spe_800TemperatureUseCases.tex}}
-\caption{Simple UML use-case diagram for the temperature sensor subsystem.}
-\label{Figure:TemperatureUseCases}\end{figure}
+\resizebox{\linewidth}{!}{\input{TikZ/spe_800UseCases/spe_800UseCaseDiagram.tex}}
+\caption[UML use-case diagram]{UML use-case diagram (stable label Figure:AcquisitionUseCases): which actor goals cross the FTDI sensor-host application boundary, and where the sensor and file system participate.}
+\label{Figure:AcquisitionUseCases}\end{figure}
 \Needspace{0.66\textheight}
-\subsection{Acquire and monitor temperature}
+\subsection{Record sensor data}
+\label{Section:AcquireRecordMonitorUseCase}
 \begin{tabularx}{\linewidth}{L{3.0cm}Y}
-\caption{Acquire and monitor temperature candidate use case\label{Table:TempUC004}}\\
+\caption{Recording sensor data use case\label{Table:AcquisitionRecordingUseCase}}\\
 \toprule
 Identifier & \UseCaseID{UC-004}\\
 Status & \ReqStatusOpen; planned interaction, not executed.\\
-Actor goal & Obtain temperature readings with interpretable availability, validity and age.\\
+Actor goal & The operator obtains a recorded sensor-data session and can observe whether acquisition and recording are progressing.\\
 Related stories & \UserStoryRef{US-004}, \UserStoryRef{US-005}, \UserStoryRef{US-006}, \UserStoryRef{US-007}, \UserStoryRef{US-008}, \UserStoryRef{US-009}, \UserStoryRef{US-010}, \UserStoryRef{US-011}\\
-Actors & Authorized mission/field operator; mission consumer; supporting maintainer, acquisition developer and field engineer.\\
-Trigger & Operator starts an authorized Live run.\\
+Actors & Primary: authorized operator. Participating external systems: sensor through the FTDI SDK and the local file system. Supporting roles: maintainer, acquisition developer and field engineer.\\
+Trigger & Operator presses Start for an authorized Live run.\\
 Preconditions & Approved capture fixture/configuration/calibration and a selected local contract are available; actual mission publication requires \hyperref[Decision:TD-09]{TD-09}.\\
-Normal flow & 1. Authorize the actor and start/configuration request. \newline 2. USB reads, processing and Writer output make concurrent progress within W; accepted records retain provenance. \newline 3. Apply required integrity and usability checks before exposing trusted Live values. \newline 4. Deliver authorized values and independent health/status snapshots to the configured consumer. \newline 5. If recording is enabled, complete it within its selected bound.\\
-Alternative / failure flows & Denied read/control requests disclose no protected content or state change. Reject in-model corrupt/forged records before trusted use. Stale/unknown required quality cannot be usable Live. Reader no-data is not an error. Without samples, continue health snapshots. Delivery/storage failure is explicit; overload follows \hyperref[Decision:TD-04]{TD-04}; shutdown faults enter \UseCaseRef{UC-006}.\\
-Postconditions & Operator can inspect temperature/quality context; captured records retain identities and failure status is explicit.\\
+Main success flow & 1. The operator starts acquisition and selects an output file. \newline 2. The controller opens the sensor source and file, then starts acquisition and recording activities. \newline 3. The sensor supplies samples through the FTDI adapter; the worker transfers each complete immutable record to the bounded buffer. \newline 4. The recorder takes earlier records and writes them while the worker reads the next records. \newline 5. The UI observes lifecycle, progress, buffer and diagnostic status. \newline 6. On Stop, accepted pending records are drained under the selected policy, the file is closed, and the controller reports completed shutdown.\\
+Alternative / failure flows & Denied read/control requests disclose no protected content or state change. Reject in-model corrupt/forged records before trusted use. Stale/unknown required quality cannot be usable Live. Reader no-data is not an error. Without samples, continue health snapshots. Delivery/storage failure is explicit; overload follows \hyperref[Decision:TD-04]{TD-04}; an FTDI SDK read error follows \hyperref[Architecture:ARC-003]{ARC-003} and enters \UseCaseRef{UC-006}.\\
+Postconditions & The operator can inspect acquisition and recording status; accepted records retain identity and provenance; the session is either stopped after the selected close policy or faulted explicitly.\\
 Mapped requirements & \RequirementRef{REQ-F-004}, \RequirementRef{REQ-F-005}, \RequirementRef{REQ-F-006}, \RequirementRef{REQ-F-007}, \RequirementRef{REQ-C-002}, \RequirementRef{REQ-S-002}, \RequirementRef{REQ-Q-002}, \RequirementRef{REQ-I-002}, \RequirementRef{REQ-I-003}, \RequirementRef{REQ-F-011}, \RequirementRef{REQ-D-003}, \RequirementRef{REQ-C-003}, \RequirementRef{REQ-Q-003}, \RequirementRef{REQ-I-004}, \RequirementRef{REQ-I-005}, \RequirementRef{REQ-F-012}, \RequirementRef{REQ-Q-004}, \RequirementRef{REQ-F-014}, \RequirementRef{REQ-I-006}, \RequirementRef{REQ-F-015}, \RequirementRef{REQ-F-016}, \RequirementRef{REQ-S-003}, \RequirementRef{REQ-S-004}, \RequirementRef{REQ-S-005}\\
 Checks & \TestCaseRef{TC-010}, \TestCaseRef{TC-011}, \TestCaseRef{TC-012}, \TestCaseRef{TC-013}, \TestCaseRef{TC-017}, \TestCaseRef{TC-018}, \TestCaseRef{TC-019}, \TestCaseRef{TC-020}, \TestCaseRef{TC-021}, \TestCaseRef{TC-028}, \TestCaseRef{TC-029}, \TestCaseRef{TC-030}, \TestCaseRef{TC-031}, \TestCaseRef{TC-032}, \TestCaseRef{TC-033}, \TestCaseRef{TC-036}, \TestCaseRef{TC-037}, \TestCaseRef{TC-039}, \TestCaseRef{TC-040}, \TestCaseRef{TC-041}, \TestCaseRef{TC-042}, \TestCaseRef{TC-043}, \TestCaseRef{TC-044}, \TestCaseRef{TC-045}\\
 \bottomrule\end{tabularx}
@@ -80,9 +91,9 @@ Status & \ReqStatusOpen; planned interaction, not executed.\\
 Actor goal & Stop acquisition in its defined safe state after a request or shutdown fault, then recover deliberately when authorized.\\
 Related stories & \UserStoryRef{US-004}, \UserStoryRef{US-005}, \UserStoryRef{US-006}, \UserStoryRef{US-007}, \UserStoryRef{US-008}, \UserStoryRef{US-009}, \UserStoryRef{US-010}, \UserStoryRef{US-011}\\
 Actors & Primary: operator or maintainer. Supporting: test analyst and mission consumer.\\
-Trigger & Actor requests stop, or a reported source/sink/other fault requires shutdown.\\
+Trigger & Actor requests Stop, or a reported source/sink/other fault requires shutdown.\\
 Preconditions & System is Running or Faulted. The approved stop/restart policy and diagnostic interpretation are available; safe state and policy details remain TBD.\\
-Normal flow & 1. Authorize actor-issued stop/restart; internal shutdown faults remain independently actionable. \newline 2. Expose fault health to the configured consumer even without samples. \newline 3. Apply the approved cancellation, buffer, sink and hardware stop procedure; report Stopped only after completion. \newline 4. On authorized restart, requalify configuration, capture and required integrity/quality before new usable Live delivery.\\
+Normal flow & 1. Authorize actor-issued stop/restart; internal shutdown faults remain independently actionable. \newline 2. Expose fault health to the configured consumer even without samples. \newline 3. Apply the \hyperref[Architecture:ARC-003]{ARC-003} cancellation, buffer, sink and hardware stop procedure; report Stopped only after completion. \newline 4. On authorized restart, requalify configuration, capture and required integrity/quality before new usable Live delivery.\\
 Alternative / failure flows & Denied actor control does not change lifecycle state and does not prevent internal fault shutdown. Status-channel failure is visible locally; remote receipt is not presumed. Corrupt, forged, stale or unknown required-check data cannot become usable merely because the fault cleared. Stop failure remains visible; no restart request leaves acquisition stopped.\\
 Postconditions & Acquisition is confirmed stopped with the selected resource/buffer disposition, or stop failure is visible. A separately authorized successful restart produces newly qualified observations; old buffered data is not relabelled new Live data.\\
 Mapped requirements & \RequirementRef{REQ-F-004}, \RequirementRef{REQ-F-006}, \RequirementRef{REQ-F-009}, \RequirementRef{REQ-C-002}, \RequirementRef{REQ-S-002}, \RequirementRef{REQ-I-002}, \RequirementRef{REQ-I-003}, \RequirementRef{REQ-F-010}, \RequirementRef{REQ-F-011}, \RequirementRef{REQ-C-003}, \RequirementRef{REQ-Q-003}, \RequirementRef{REQ-I-004}, \RequirementRef{REQ-I-005}, \RequirementRef{REQ-F-014}, \RequirementRef{REQ-I-006}, \RequirementRef{REQ-F-015}, \RequirementRef{REQ-F-016}, \RequirementRef{REQ-S-003}, \RequirementRef{REQ-S-004}, \RequirementRef{REQ-S-005}\\
@@ -93,16 +104,10 @@ Checks & \TestCaseRef{TC-010}, \TestCaseRef{TC-012}, \TestCaseRef{TC-016}, \Test
 \section{Retained Template Guidance and Examples}
 \section[High-Level Use Case Diagram]{\hspace{0.5em}High-Level Use Case Diagram}
 Show the system boundary, primary actors, and major user goals before the
-detailed use-case tables. Replace the generic example with project-specific
-actors and use cases while preserving the stable use-case identifiers.
-Figure~\ref{Figure:UseCaseDiagram} provides the template example.
-
-\begin{figure}[htbp]
-\centering
-\input{TikZ/spe_800UseCases/spe_800UseCaseDiagram.tex}
-\caption{Generic high-level use case diagram.}
-\label{Figure:UseCaseDiagram}
-\end{figure}
+detailed use-case tables. The project-specific diagram and its stable label
+are defined once in Figure~\ref{Figure:AcquisitionUseCases}; this retained
+guidance does not introduce a second drawing or duplicate the use-case
+definition.
 \index{use case diagram}
 
 \section{Submit a Service Request}

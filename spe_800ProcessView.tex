@@ -1,14 +1,12 @@
 \chapter{Process View}
 \ChapterLabel{ProcessView}
 
-\begin{dsnNote}[Project status: pending definition]
-No project-specific artifact or result is established in this chapter.
-The following retained template guidance and examples are instructional only.
-Example IDs, priorities, statuses, implementation versions, PASS markings and
-results are not claims about \ProjectName. No project approval, implementation,
-test execution, verification, validation, or release is implied.
-See \hyperref[Table:InitializationGaps]{the reviewed gaps} and
-\hyperref[Section:ProjectExecutionPlan]{the dependency order}.
+\begin{dsnNote}[Candidate process view -- human review pending]
+The runtime model below is a proposed behavior for the candidate acquisition
+architecture. It explains concurrency, graceful stop and FTDI read-error
+handling; it is not evidence that the SDK or a product implementation behaves
+this way. Timing, cancellation, buffer and durability values remain open under
+the linked decisions.
 \end{dsnNote}
 
 \section{Chapter Responsibility}
@@ -19,5 +17,60 @@ Explain how the system behaves while it is running.
 
 \section{How to Use This Chapter}
 Describe runtime behavior, concurrency, state transitions, workflows, error handling, and significant sequences. Use activity, sequence, or state diagrams when prose is insufficient.
+\section{Acquisition Runtime Behavior}
+\label{Section:AcquisitionRuntimeBehavior}
+The operator starts a session through the
+\hyperref[Class:AcquisitionController]{AcquisitionController}. The controller
+opens the source and file, then starts the
+\hyperref[Class:AcquisitionWorker]{AcquisitionWorker} and
+\hyperref[Class:FileRecorder]{FileRecorder}. The worker can complete the next
+read while the recorder is writing a previous
+\hyperref[Class:SensorRecord]{SensorRecord}; the
+\hyperref[Class:SampleBuffer]{SampleBuffer} is the synchronization boundary.
+The \hyperref[Class:StatusPublisher]{StatusPublisher} provides status even
+when no sample is available, subject to the unresolved status contract.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{0.98\linewidth}{!}{\input{TikZ/spe_800ProcessView/spe_800AcquisitionSequence.tex}}
+  \caption[UML sequence diagram]{UML sequence diagram (stable label Figure:AcquisitionSequence): how Start, concurrent Record sensor data, Stop, and an FTDI SDK read error interact across the application boundary.}
+  \label{Figure:AcquisitionSequence}
+\end{figure}
+
+\subsection{Stop and read-error behavior}
+\label{Section:AcquisitionStopAndReadError}
+On an operator Stop, the controller requests cancellation, the worker finishes
+or cancels its current read according to the approved SDK contract, and the
+buffer is marked complete. The recorder drains accepted records when the
+approved policy permits, reports its completion, and closes the file. Only
+then may the controller publish Stopped. A failure to complete this procedure
+remains visible as a stop failure; it does not become a successful stop by
+timeout alone. The exact drain/discard, timing and durability rules are
+defined by \hyperref[Decision:TD-12]{TD-12} and
+\hyperref[Decision:TD-15]{TD-15}.
+
+If \hyperref[Class:FTDIAdapter]{FTDIAdapter} receives an SDK read error, it
+returns a typed source-error outcome through
+\hyperref[Class:IFtdiReader]{IFtdiReader}. The worker does not fabricate a
+record and does not silently continue as if the read succeeded. The controller
+publishes a diagnostic naming the source boundary and available SDK context,
+transitions through the fault path, closes the FTDI resource, and completes the
+selected recorder shutdown. A bounded retry is possible only if the error is
+classified as transient under the approved policy. Restart requires deliberate
+authorization and successful source/configuration/calibration requalification;
+clearing the fault alone does not resume Live publication.
+
+\begin{figure}[H]
+  \centering
+  \input{TikZ/spe_800ProcessView/spe_800AcquisitionState.tex}
+  \caption[UML state-machine diagram]{UML state-machine diagram (stable label Figure:AcquisitionState): which acquisition-session states and transitions distinguish a requested stop, completed shutdown, and latched FTDI fault?}
+  \label{Figure:AcquisitionState}
+\end{figure}
+
+The sequence and state diagrams are behavioral views of the responsibilities
+defined in \hyperref[Table:AcquisitionClassResponsibilities]{the logical
+register}. They are driven by \hyperref[Architecture:ARC-002]{ARC-002} and
+\hyperref[Architecture:ARC-003]{ARC-003}; they do not resolve the open
+capacity, SDK or persistence decisions.
 \section{Example State Model}
 Request states are Draft, Submitted, Under Review, Approved, Rejected, and Cancelled. Submission moves Draft to Submitted only when required data is valid. Approval and rejection are terminal except for an authorized correction workflow.
