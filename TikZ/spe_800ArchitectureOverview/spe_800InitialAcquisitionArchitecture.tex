@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\small, node distance=10mm and 13mm,
+  box/.style={draw, rounded corners, align=center, text width=2.6cm,
+    minimum width=2.6cm, minimum height=0.9cm}, arrow/.style={-Latex, thick}]
+  \node[box] (ui) {\hyperref[Class:OperatorUI]{Operator UI}};
+  \node[box, right=of ui] (controller) {\hyperref[Class:AcquisitionController]{Acquisition Controller}};
+  \node[box, below=of controller] (worker) {\hyperref[Class:AcquisitionWorker]{Acquisition Worker}};
+  \node[box, right=of worker] (buffer) {\hyperref[Class:SampleBuffer]{Bounded Sample Buffer}};
+  \node[box, right=of buffer] (writer) {\hyperref[Class:FileRecorder]{File Recorder}};
+  \node[box, below=of worker] (ftdi) {\hyperref[Class:FTDIAdapter]{FTDI Adapter} / SDK};
+  \node[box, above=of writer] (status) {\hyperref[Class:StatusPublisher]{Status Publisher}};
+  \draw[arrow] (ui) -- (controller);
+  \draw[arrow] (controller) -- (worker);
+  \draw[arrow] (worker) -- (buffer);
+  \draw[arrow] (buffer) -- (writer);
+  \draw[arrow] (worker) -- (ftdi);
+  \draw[arrow] (controller) |- (status.south);
+  \draw[arrow] (worker) |- (status.south);
+  \draw[arrow] (writer.north) -- (status.south);
+  \draw[arrow] (status.north) -- ++(0,1) -| (ui.north);
+\end{tikzpicture}

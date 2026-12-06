@@ -1,45 +1,48 @@
 \begin{tikzpicture}[
-  actor/.style={
-    draw=dsnGray,
-    fill=dsnGray!8,
-    rounded corners=2pt,
-    minimum width=2.6cm,
-    minimum height=0.8cm,
-    align=center,
-    font=\small
-  },
-  use case/.style={
-    ellipse,
-    draw=dsnBlue,
-    fill=dsnLightBlue,
-    minimum width=3.8cm,
-    minimum height=1.55cm,
-    inner sep=1pt,
-    align=center,
-    font=\small
-  },
-  association/.style={
-    draw=dsnGray,
-    line width=0.7pt
-  },
-  system boundary/.style={
-    draw=dsnBlue,
-    rounded corners=4pt,
-    inner sep=0.45cm
-  }
+  usecase/.style={ellipse, draw=dsnBlue, fill=dsnLightBlue, minimum width=3.15cm,
+    minimum height=1.05cm, align=center, font=\scriptsize, inner sep=2pt},
+  association/.style={draw=dsnGray, line width=0.7pt},
+  boundary/.style={draw=dsnBlue, inner sep=0.55cm},
+  actorlabel/.style={font=\scriptsize, align=center},
+  every node/.style={font=\scriptsize}
 ]
-  \node[use case] (submit) at (0,0) {\UseCaseRef{UC-001}\\Submit a Service\\Request};
-  \node[use case] (status) at (4.25,0) {\UseCaseRef{UC-002}\\View Request\\Status};
-  \node[use case] (export) at (8.5,0) {\UseCaseRef{UC-003}\\Export Request\\History};
+  % Actor symbols are UML stick figures; their icons are not connectors.
+  \coordinate (operator) at (-1.8,1.7);
+  \draw[dsnGray] (operator)+(0,0.27) circle (0.12);
+  \draw[dsnGray] (operator)+(0,0.15)--(operator)+(0,-0.28);
+  \draw[dsnGray] (operator)+(-0.22,0)--(operator)+(0.22,0);
+  \draw[dsnGray] (operator)+(0,-0.28)--(operator)+(-0.18,-0.58);
+  \draw[dsnGray] (operator)+(0,-0.28)--(operator)+(0.18,-0.58);
+  \node[actorlabel] at (-1.8,0.72) {Operator};
 
-  \node[system boundary, fit=(submit)(status)(export),
-    label={[font=\small\bfseries, text=dsnBlue]above:\ProjectName\ System}]
+  \coordinate (sensor) at (11.9,1.65);
+  \draw[dsnGray] (sensor)+(0,0.27) circle (0.12);
+  \draw[dsnGray] (sensor)+(0,0.15)--(sensor)+(0,-0.28);
+  \draw[dsnGray] (sensor)+(-0.22,0)--(sensor)+(0.22,0);
+  \draw[dsnGray] (sensor)+(0,-0.28)--(sensor)+(-0.18,-0.58);
+  \draw[dsnGray] (sensor)+(0,-0.28)--(sensor)+(0.18,-0.58);
+  \node[actorlabel] at (11.9,0.72) {Sensor / FTDI\\external system};
+
+  \coordinate (filesystem) at (11.9,-2.8);
+  \draw[dsnGray] (filesystem)+(0,0.27) circle (0.12);
+  \draw[dsnGray] (filesystem)+(0,0.15)--(filesystem)+(0,-0.28);
+  \draw[dsnGray] (filesystem)+(-0.22,0)--(filesystem)+(0.22,0);
+  \draw[dsnGray] (filesystem)+(0,-0.28)--(filesystem)+(-0.18,-0.58);
+  \draw[dsnGray] (filesystem)+(0,-0.28)--(filesystem)+(0.18,-0.58);
+  \node[actorlabel] at (11.9,-3.75) {Local file\\external system};
+
+  \node[usecase] (start) at (1.3,0.8) {Start acquisition};
+  \node[usecase] (record) at (5.4,0.8) {Record sensor data};
+  \node[usecase] (status) at (1.3,-2.0) {Observe status};
+  \node[usecase] (stop) at (5.4,-2.0) {Stop acquisition};
+  \node[boundary, fit=(start)(record)(status)(stop),
+    label={[font=\small\bfseries, text=dsnBlue]above:FTDI Sensor Host Application}]
     (system) {};
 
-  \node[actor, above=1.35cm of submit] (customer) {Customer};
-  \node[actor, above=1.35cm of export] (analyst) {Operations Analyst};
-
-  \draw[association] (customer) -- (submit);
-  \draw[association] (customer.east) -- ++(3mm,0) |- ([yshift=2mm]status.north) -- (status.north);
-  \draw[association] (analyst) -- (export);
+  % All associations use horizontal/vertical routing.
+  \draw[association] (operator) -| (start.west);
+  \draw[association] (operator) -| (status.west);
+  \draw[association] (operator) -| (stop.west);
+  \draw[association] (sensor) -| (record.east);
+  \draw[association] (filesystem) -| (record.east);
 \end{tikzpicture}

@@ -1,0 +1,36 @@
+\begin{tikzpicture}[
+  font=\scriptsize,
+  state/.style={draw, rounded corners, align=center, minimum width=2.55cm,
+    minimum height=0.82cm, inner sep=3pt},
+  transition/.style={-Latex, thick},
+  failure/.style={-Latex, thick, dsnRed},
+  guard/.style={font=\tiny, fill=white, inner sep=1pt}
+]
+\node[circle, fill=black, minimum size=5pt, inner sep=0pt] (initial) at (-1.2,0) {};
+\node[state] (idle) at (1.1,0) {Idle};
+\node[state] (starting) at (4.5,0) {Starting};
+\node[state] (acquiring) at (7.9,0) {Acquiring};
+\node[state] (stopreq) at (4.5,-2.7) {StopRequested};
+\node[state] (stopping) at (7.9,-2.7) {Stopping};
+\node[state] (stopped) at (4.5,-5.4) {Stopped};
+\node[state] (faulted) at (10.8,-2.7) {Faulted};
+
+\draw[transition] (initial) -- (idle);
+\draw[transition] (idle) -- node[above]{start} (starting);
+\draw[transition] (starting) -- node[above]{source ready} (acquiring);
+\draw[transition] (acquiring.south) -- ++(0,-0.8) -| (stopreq.north);
+\node[guard] at (6.1,-0.75) {stop requested};
+\draw[transition] (stopreq) -- (stopping);
+\node[guard] at (6.2,-2.35) {worker acknowledged};
+\draw[transition] (stopping.south) -- ++(0,-0.8) -| (stopped.north);
+\node[guard] at (6.3,-4.05) {buffer drained / file closed};
+\draw[transition] (stopped) -| node[pos=0.25,below]{new session} (idle);
+\draw[failure] (starting.south) -- ++(0,-1.4) -| (faulted.north);
+\node[guard, text=dsnRed] at (7.2,-1.35) {open failure};
+\draw[failure] (acquiring.east) -- ++(1.6,0) |- (faulted.north);
+\node[guard, text=dsnRed] at (9.8,-1.05) {FTDI SDK read error};
+\draw[failure] (stopping) -- (faulted);
+\node[guard, text=dsnRed] at (9.35,-3.15) {shutdown failure};
+\draw[transition] (faulted) |- node[pos=0.2,right]{authorized requalification} (starting);
+\node[align=left, text width=8.7cm] at (6.0,-6.7) {\textbf{Requested stop is not completed shutdown:} Stop moves Acquiring to StopRequested, then Stopping. Only after the worker has ended, the buffer has the selected disposition, and the recorder has closed the file does the session publish Stopped. A read error is latched as Faulted; the system does not silently continue or resume when the fault merely clears.};
+\end{tikzpicture}

@@ -1,0 +1,49 @@
+\begin{tikzpicture}[
+  font=\scriptsize,
+  class/.style={rectangle split, rectangle split parts=3, draw, align=center,
+    text width=2.9cm, inner sep=2pt, minimum height=1.05cm},
+  interface/.style={class, dashed},
+  relation/.style={-Latex, thick},
+  plain/.style={thick},
+  mult/.style={font=\tiny, fill=white, inner sep=1pt}
+]
+\node[class] (ui) at (0,3.2) {\hyperref[Class:OperatorUI]{OperatorUI}\nodepart{two}\textit{boundary}\nodepart{three}+start()\\+stop()\\+showStatus()};
+\node[class] (controller) at (4.2,3.2) {\hyperref[Class:AcquisitionController]{AcquisitionController}\nodepart{two}\textit{controller}\nodepart{three}+start()\\+requestStop()\\+publishStatus()};
+\node[class] (status) at (8.4,3.2) {\hyperref[Class:StatusPublisher]{StatusPublisher}\nodepart{two}\textit{publisher}\nodepart{three}+publish(snapshot)};
+
+\node[class] (worker) at (4.2,0.25) {\hyperref[Class:AcquisitionWorker]{AcquisitionWorker}\nodepart{two}\textit{active component}\nodepart{three}+run()\\+requestStop()};
+\node[interface] (reader) at (0,0.25) {\textit{<<interface>>}\\\hyperref[Class:IFtdiReader]{IFtdiReader}\nodepart{two}\textit{source contract}\nodepart{three}+read()\\+close()};
+\node[class] (adapter) at (0,-2.55) {\hyperref[Class:FTDIAdapter]{FTDIAdapter}\nodepart{two}\textit{adapter}\nodepart{three}+read()\\+close()};
+\node[class] (record) at (8.4,0.25) {\hyperref[Class:SensorRecord]{SensorRecord}\nodepart{two}\textit{value object}\nodepart{three}+sequence()\\+timestamp()};
+
+\node[class] (buffer) at (4.2,-2.55) {\hyperref[Class:SampleBuffer]{SampleBuffer}\nodepart{two}\textit{bounded queue}\nodepart{three}+put(record)\\+take()\\+complete()};
+\node[class] (recorder) at (8.4,-2.55) {\hyperref[Class:FileRecorder]{FileRecorder}\nodepart{two}\textit{active component}\nodepart{three}+record()\\+flushAndClose()};
+\node[class] (state) at (8.4,-5.35) {\hyperref[Class:AcquisitionState]{AcquisitionState}\nodepart{two}\textit{enumeration}\nodepart{three}Idle, Starting,\\Acquiring,\\StopRequested,\\Stopping,\\Stopped,\\Faulted};
+
+% Composition is shown only where the controller owns session parts. The
+% worker/recorder relationships to the buffer are ordinary associations: both
+% collaborate with the buffer, but neither owns the other's lifetime.
+\draw[plain] (controller.south) -- (worker.north);
+\node[diamond, fill=black, minimum size=5pt, inner sep=0pt] at (controller.south |- worker.north) {};
+\draw[plain] (controller.south) -| (recorder.north);
+\node[diamond, fill=black, minimum size=5pt, inner sep=0pt] at (controller.south -| recorder.north) {};
+\draw[plain] (controller.south) |- (buffer.north);
+\node[diamond, fill=black, minimum size=5pt, inner sep=0pt] at (controller.south |- buffer.north) {};
+\draw[relation] (ui.east) -| (controller.north);
+\draw[relation] (controller.east) -- (status.west);
+\draw[relation] (worker.west) -- (reader.east);
+\draw[relation] (adapter.north) -- (reader.south);
+\draw[relation] (worker.east) -| (record.west);
+\draw[relation] (worker.south) -- (buffer.north);
+\draw[relation] (recorder.west) -- (buffer.east);
+\draw[relation] (recorder.north) -| (record.south);
+\draw[relation] (controller.east) |- (state.north);
+
+\node[mult] at (controller.south east) {1};
+\node[mult] at (worker.north west) {1};
+\node[mult] at (worker.south east) {1};
+\node[mult] at (buffer.north west) {1};
+\node[mult] at (worker.south west) {0..*};
+\node[mult] at (recorder.west) {0..*};
+\node[mult] at (record.west) {0..*};
+\end{tikzpicture}
