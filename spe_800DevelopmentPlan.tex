@@ -54,8 +54,9 @@ and self-review. Actual individual student contributions are pending confirmatio
 Apply \hyperref[Skill:AIS-05]{AIS-05}, \hyperref[Skill:AIS-06]{AIS-06},
 \hyperref[Skill:AIS-07]{AIS-07}, \hyperref[Skill:AIS-09]{AIS-09},
 \hyperref[Skill:AIS-13]{AIS-13} and \hyperref[Skill:AIS-14]{AIS-14}
-through \ChapterRef{AIImplementationWorkflow}. One agent is the single writer
-for the linked registers; no delegation or independent AI review is claimed.
+through \ChapterRef{AIImplementationWorkflow}. One authoring agent is the single writer
+for the linked registers. Codex Independent Reviewer IR-01 separately performed
+the review recorded in \hyperref[Section:IndependentReviewIR01]{the independent review record}.
 Research/drafting is estimated at 8,000--16,000 tokens and build/review at
 3,000--7,000 tokens, with uncertainty from source and layout issues.
 This is a candidate teaching package, not a completed product baseline.
@@ -89,13 +90,68 @@ external/program approval authorities remain TBD. No numerical limit is approved
 \section{Team Review and Contribution Log}
 \label{Section:TemperatureReview}
 \begingroup\raggedright
-Initial AI director: TBD. Independent teammate reviewer: TBD (a different
-person). Planned review targets: \RequirementRef{REQ-F-004} for capture
-feasibility/atomicity, \RequirementRef{REQ-Q-002} for timing measurability, and
-\RequirementRef{REQ-I-002} for conditional OMS authority. Also review all
-story-to-validation and requirement-to-verification mappings and diagram links.
-Reviewer findings, AI corrections, review date and human acceptance are pending;
-this list is a review agenda, not a completed review.\par\endgroup
+Initial human AI director: TBD. Independent human teammate reviewer: TBD.
+Document owners remain Melanie Harju and James Meyer. The independently
+executed AI review below is distinct from human course peer review, student
+contribution attribution and authorized human acceptance.\par\endgroup
+
+\subsection{Independent AI Review IR-01}
+\label{Section:IndependentReviewIR01}
+\index{independent review}\index{reviewer!Codex Independent Reviewer IR-01}
+\noindent\textbf{Reviewer:} Codex Independent Reviewer IR-01.\par
+\noindent\textbf{Reviewer type:} A separate OpenAI Codex AI review agent,
+independent of the authoring agent; not a human teammate.\par
+\noindent\textbf{Review date:} December 5, 2026.\par
+\noindent\textbf{Submitted baseline:}\par
+\noindent\href{\SubmittedDocumentCommitURL}{\texttt{\SubmittedDocumentCommit}}.\par
+\noindent\textbf{Scope:} All twenty-nine project requirements, eight stories,
+three use cases, reciprocal planned tests, verification and validation.\par
+Focused requirements: \RequirementRef{REQ-F-004}, \RequirementRef{REQ-Q-002},
+\RequirementRef{REQ-I-002} and the five-gap extensions.\par
+
+The reviewer independently read committed source and the committed complete
+PDF using local Git. Source hashes, the submitted PDF hash, trace edges and
+the detailed review are retained in the project review record
+\texttt{spe\_800IndependentReview.json}. The authoring agent integrated the
+following corrections for independent recheck.
+
+\begin{tabularx}{\linewidth}{L{2.6cm}Y}
+\caption{Independent Review Findings\label{Table:IndependentReviewFindings}}\\
+\toprule Finding & Observation and correction\\\midrule
+\phantomsection\label{ReviewFinding:IR01F01}IR01-F01 --- Medium & The original \TestCaseRef{TC-019} timing oracle could assess only successful deliveries and miss an accepted sample with no delivery. \RequirementRef{REQ-Q-002}, \VerificationRef{VER-019}, \TestCaseRef{TC-019} and the candidate data now require every accepted in-envelope sample to have timely positive sink acceptance. Missing/late acceptance fails; injected fault runs cannot establish latency compliance.\\
+\phantomsection\label{ReviewFinding:IR01F02}IR01-F02 --- Low & The earlier acquisition-expansion section used present-tense seven-story/nineteen-requirement counts. It is now explicitly historical and links to the current eight-story/twenty-nine-requirement scope.\\
+\bottomrule\end{tabularx}
+
+\paragraph{Positive findings.}
+The submitted registers have reciprocal mappings with no mechanical review
+errors. \RequirementRef{REQ-F-004} separates accepted capture from delivery and
+does not invent physical timestamps or ADC control wiring.
+\RequirementRef{REQ-I-002} remains conditional on the selected OMS authority;
+mock results do not establish conformance. The five-gap extensions cover
+concurrent progress, timely recording and paced virtual replay, health without
+samples, integrity/usability, and data/status/control protection. Unapproved
+mechanisms and numeric bounds remain TBD.
+
+\paragraph{Independent review disposition.}
+On December 5, 2026, Codex Independent Reviewer IR-01 independently rechecked
+both corrections and stated:\par\begin{quote}\raggedright ``Accepted for continued candidate-document
+development after independent verification of both review corrections,
+subject to the listed unresolved human decisions.''\end{quote}
+Both finding corrections
+were independently confirmed; no additional substantive correction was identified.
+This acceptance applies only to the AI document review. Final PDF layout and
+provenance checks are recorded with the review evidence.
+Human acceptance, product baseline approval, product verification/validation,
+release and OMS conformance remain Open or Planned as already defined.
+The two confirmed OMS verification/test pairs remain Blocked.
+
+\paragraph{Unresolved human decisions.}
+TD-01 through TD-17 remain Open: sensor/calibration evidence; ADC/USB capture
+and tag schema; clocks, uncertainty and L/S/W/R/H bounds; overload and
+durability; replay pacing; safe stop and restart policy; supported platforms
+and adapters; health interface/OMS mapping; security and usable-value policies;
+and actual student roles, human peer review and acceptance. The course
+submission subset remains a human decision if its earlier size limit applies.
 
 \paragraph{Embedded profile disposition.}
 Embedded Systems remains Applicable: physical temperature sensing, dedicated
@@ -145,8 +201,9 @@ decision contacts and assigned owners are Melanie Harju and James Meyer jointly.
 \section{Execution and Review Plan}
 \label{Section:ProjectExecutionPlan}
 Use \hyperref[Skill:AIS-02]{AIS-02} through \ChapterRef{AIImplementationWorkflow}.
-One AI agent performs the aiaCoordinator and aiaDeveloper responsibilities,
-followed by self-review; no independent review is claimed. Codex is the confirmed
+During initialization, one AI agent performed the aiaCoordinator and aiaDeveloper responsibilities,
+followed by self-review; that stage had no independent review. The later IR-01
+review is recorded above. Codex is the confirmed
 tool. Additional tools, delegation, reviewer appointments and project governance
 remain TBD. Rough planning estimates are 3,000--6,000 tokens for evidence/gap
 review, 6,000--15,000 for initialization, and 3,000--10,000 for build/review;
@@ -208,12 +265,13 @@ associated checks are Blocked. All numerical limits and unapproved values
 remain TBD. The prior inherited two-second example is replaced by [TBD] in
 both its quality requirement and corresponding planned check.
 
-\section{Acquisition Contract and Fault-Handling Expansion}
+\section{Earlier Acquisition Contract and Fault-Handling Expansion}
 \label{Section:AcquisitionExpansion}
 The November 24, 2026 request enhances \UserStoryRef{US-004} for trustworthy field quality
 and adds \UserStoryRef{US-009} for controlled stop/recovery and \UserStoryRef{US-010} for maintenance
-diagnosis. The active set is seven stories, three use cases and nineteen
-requirements. Existing status/latency/recovery candidates are enhanced; new
+diagnosis. That earlier revision contained seven stories, three use cases and nineteen
+requirements. The current scope in \hyperref[Section:FiveGapClosure]{the five-gap update}
+supersedes those historical counts. Existing status/latency/recovery candidates are enhanced; new
 provenance, SDK-neutral compilation, delivered-age, sink and Reader contracts
 receive distinct IDs. \UseCaseRef{UC-006} includes Running/Faulted preconditions and
 requested/fault-triggered stopping, with restart as an authorized branch.
@@ -226,7 +284,7 @@ adapter details remain owned TBDs. Numeric limits are not invented. Only
 \VerificationRef{VER-020}/\TestCaseRef{TC-020} and \VerificationRef{VER-021}/\TestCaseRef{TC-021} remain Blocked as already confirmed; new
 checks are Planned. All requirements/stories are Open.
 
-One agent uses AIS-05/06/07/09/13/14 under Appendix D; no delegation is needed
+That earlier revision used one agent for AIS-05/06/07/09/13/14 under Appendix D; no delegation was needed
 for the coupled registers. Estimated drafting/review effort is 10,000--18,000
 tokens and build/layout review 3,000--6,000 tokens, depending on table layout.
 Architecture implementation views and product execution evidence are deferred.
@@ -267,7 +325,7 @@ recording durability, replay profiles, health schema and reporting intervals,
 integrity coverage, security mechanisms and approval criteria remain owned
 TBD decisions \hyperref[Decision:TD-14]{TD-14}--TD-17 and the linked earlier decisions.
 
-One agent applies AIS-05/06/07/09/13/14 through Appendix D. Estimated drafting
+That November revision used one agent for AIS-05/06/07/09/13/14 through Appendix D. Estimated drafting
 and source review is 9,000--16,000 tokens, with 3,000--6,000 for complete build
 and visual/link checks. No independent human review or product verification
 is inferred from document checks; architecture implementation views remain
