@@ -7,7 +7,7 @@
 \contentsline {section}{\numberline {1.4}Mission Need and Purpose}{2}{section.1.4}%
 \contentsline {section}{\numberline {1.5}Assignment Scope and Exclusions}{2}{section.1.5}%
 \contentsline {section}{\numberline {1.6}Audience and Responsibility}{2}{section.1.6}%
-\contentsline {section}{\numberline {1.7}Normative Language and Priority}{3}{section.1.7}%
+\contentsline {section}{\numberline {1.7}Normative Language and Priority}{2}{section.1.7}%
 \contentsline {section}{\numberline {1.8}Document as Source of Truth}{3}{section.1.8}%
 \contentsline {section}{\numberline {1.9}Architecture as Maintained Input for AI Design}{3}{section.1.9}%
 \contentsline {section}{\numberline {1.10}Initializing a New Project from This Template}{4}{section.1.10}%
@@ -23,332 +23,326 @@
 \contentsline {paragraph}{Scope and effort.}{9}{section*.8}%
 \contentsline {section}{\numberline {2.5}Temperature Assignment Decisions}{9}{section.2.5}%
 \contentsline {section}{\numberline {2.6}Team Review and Contribution Log}{11}{section.2.6}%
-\contentsline {subsection}{\numberline {2.6.1}Independent AI Review IR-01}{11}{subsection.2.6.1}%
-\contentsline {paragraph}{Positive findings.}{11}{section*.66}%
-\contentsline {paragraph}{Independent review disposition.}{12}{section*.67}%
-\contentsline {paragraph}{Unresolved human decisions.}{12}{section*.68}%
-\contentsline {paragraph}{Embedded profile disposition.}{12}{section*.69}%
-\contentsline {section}{\numberline {2.7}Retained Initialization Planning Context}{12}{section.2.7}%
-\contentsline {section}{\numberline {2.8}Reviewed Initialization Gaps}{12}{section.2.8}%
-\contentsline {section}{\numberline {2.9}Execution and Review Plan}{14}{section.2.9}%
-\contentsline {section}{\numberline {2.10}File Provenance and Naming Exceptions}{14}{section.2.10}%
-\contentsline {section}{\numberline {2.11}Earlier User-Supplied Story Update}{14}{section.2.11}%
-\contentsline {section}{\numberline {2.12}Planned Work and Confirmed OMS Blockers}{15}{section.2.12}%
-\contentsline {section}{\numberline {2.13}Earlier Acquisition Contract and Fault-Handling Expansion}{16}{section.2.13}%
-\contentsline {paragraph}{Questions awaiting human input.}{16}{section*.118}%
-\contentsline {section}{\numberline {2.14}Five-Gap Coverage Update}{16}{section.2.14}%
-\contentsline {chapter}{\numberline {3}System Context}{18}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Chapter Responsibility}{18}{section.3.1}%
-\contentsline {section}{\numberline {3.2}How to Use This Chapter}{18}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Temperature Assignment Boundary}{18}{section.3.3}%
-\contentsline {section}{\numberline {3.4}Stakeholder Need Register}{19}{section.3.4}%
-\contentsline {section}{\numberline {3.5}Evidence Boundary}{19}{section.3.5}%
-\contentsline {paragraph}{Trust and mission-health boundary.}{20}{section*.143}%
-\contentsline {chapter}{\numberline {4}User Stories}{21}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Chapter Responsibility}{21}{section.4.1}%
-\contentsline {section}{\numberline {4.2}How to Use This Chapter}{21}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Temperature User Stories}{21}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Mission or field operator}{22}{subsection.4.3.1}%
-\contentsline {subsection}{\numberline {4.3.2}Acquisition developer}{23}{subsection.4.3.2}%
-\contentsline {subsection}{\numberline {4.3.3}Field engineer}{24}{subsection.4.3.3}%
-\contentsline {subsection}{\numberline {4.3.4}Mission integrator}{25}{subsection.4.3.4}%
-\contentsline {subsection}{\numberline {4.3.5}Test analyst}{26}{subsection.4.3.5}%
-\contentsline {subsection}{\numberline {4.3.6}Operator or maintainer}{27}{subsection.4.3.6}%
-\contentsline {subsection}{\numberline {4.3.7}Maintainer}{28}{subsection.4.3.7}%
-\contentsline {subsection}{\numberline {4.3.8}Authorized operator or mission integrator}{29}{subsection.4.3.8}%
-\contentsline {section}{\numberline {4.4}Retained Template Guidance and Examples}{29}{section.4.4}%
-\contentsline {section}{\numberline {4.5}User Story Register}{29}{section.4.5}%
-\contentsline {section}{\numberline {4.6}Review Rules}{30}{section.4.6}%
-\contentsline {chapter}{\numberline {5}Requirements}{31}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Chapter Responsibility}{31}{section.5.1}%
-\contentsline {section}{\numberline {5.2}How to Use This Chapter}{31}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Temperature Candidate Requirements}{31}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Continue acquisition during downstream processing}{32}{subsection.5.3.1}%
-\contentsline {subsection}{\numberline {5.3.2}Convert with controlled calibration}{33}{subsection.5.3.2}%
-\contentsline {subsection}{\numberline {5.3.3}Expose trustworthy value and quality context}{34}{subsection.5.3.3}%
-\contentsline {subsection}{\numberline {5.3.4}Apply bounded overload policy}{35}{subsection.5.3.4}%
-\contentsline {subsection}{\numberline {5.3.5}Retain replayable sample records}{36}{subsection.5.3.5}%
-\contentsline {subsection}{\numberline {5.3.6}Replay without changing observations}{37}{subsection.5.3.6}%
-\contentsline {subsection}{\numberline {5.3.7}Gate restart on fault requalification}{38}{subsection.5.3.7}%
-\contentsline {subsection}{\numberline {5.3.8}Run on macOS, Windows and Linux}{39}{subsection.5.3.8}%
-\contentsline {subsection}{\numberline {5.3.9}Protect calibration and configuration writes}{40}{subsection.5.3.9}%
-\contentsline {subsection}{\numberline {5.3.10}Bound host publication latency}{41}{subsection.5.3.10}%
-\contentsline {subsection}{\numberline {5.3.11}Use the selected OMS CAL boundary}{42}{subsection.5.3.11}%
-\contentsline {subsection}{\numberline {5.3.12}Control the OMS service contract}{43}{subsection.5.3.12}%
-\contentsline {subsection}{\numberline {5.3.13}Perform controlled acquisition stop}{44}{subsection.5.3.13}%
-\contentsline {subsection}{\numberline {5.3.14}Expose source and sink fault diagnostics}{45}{subsection.5.3.14}%
-\contentsline {subsection}{\numberline {5.3.15}Preserve accepted-record provenance}{46}{subsection.5.3.15}%
-\contentsline {subsection}{\numberline {5.3.16}Keep core contracts independent of the FTDI SDK}{47}{subsection.5.3.16}%
-\contentsline {subsection}{\numberline {5.3.17}Bound delivered-value freshness}{48}{subsection.5.3.17}%
-\contentsline {subsection}{\numberline {5.3.18}Deliver immutable records through replaceable sinks}{49}{subsection.5.3.18}%
-\contentsline {subsection}{\numberline {5.3.19}Support interchangeable typed Reader adapters}{50}{subsection.5.3.19}%
-\contentsline {subsection}{\numberline {5.3.20}Maintain concurrent stage progress}{51}{subsection.5.3.20}%
-\contentsline {subsection}{\numberline {5.3.21}Bound recording completion time}{52}{subsection.5.3.21}%
-\contentsline {subsection}{\numberline {5.3.22}Replay with controlled sensor pacing}{53}{subsection.5.3.22}%
-\contentsline {subsection}{\numberline {5.3.23}Generate health independently of samples}{54}{subsection.5.3.23}%
-\contentsline {subsection}{\numberline {5.3.24}Expose mission-consumer health delivery}{55}{subsection.5.3.24}%
-\contentsline {subsection}{\numberline {5.3.25}Detect defined sample corruption}{56}{subsection.5.3.25}%
-\contentsline {subsection}{\numberline {5.3.26}Gate usable Live values on trust}{57}{subsection.5.3.26}%
-\contentsline {subsection}{\numberline {5.3.27}Authorize protected data and status access}{58}{subsection.5.3.27}%
-\contentsline {subsection}{\numberline {5.3.28}Authorize acquisition control actions}{59}{subsection.5.3.28}%
-\contentsline {subsection}{\numberline {5.3.29}Protect information and command integrity}{60}{subsection.5.3.29}%
-\contentsline {section}{\numberline {5.4}Retained Template Guidance and Examples}{60}{section.5.4}%
-\contentsline {section}{\numberline {5.5}Requirement Identifier Naming Convention}{60}{section.5.5}%
-\contentsline {section}{\numberline {5.6}Functional and Quality Requirements}{62}{section.5.6}%
-\contentsline {section}{\numberline {5.7}Requirement Status Model}{62}{section.5.7}%
-\contentsline {section}{\numberline {5.8}Requirement Category Catalog}{63}{section.5.8}%
-\contentsline {section}{\numberline {5.9}Domain Profile Impact on Requirements}{63}{section.5.9}%
-\contentsline {section}{\numberline {5.10}Creating a Project-Specific Category}{66}{section.5.10}%
-\contentsline {section}{\numberline {5.11}Review Rules}{66}{section.5.11}%
-\contentsline {section}{\numberline {5.12}Category-Specific Requirement Registers}{68}{section.5.12}%
-\contentsline {subsection}{\numberline {5.12.1}Business Requirements}{68}{subsection.5.12.1}%
-\contentsline {subsection}{\numberline {5.12.2}Functional Requirements}{69}{subsection.5.12.2}%
-\contentsline {subsection}{\numberline {5.12.3}Quality Requirements}{69}{subsection.5.12.3}%
-\contentsline {subsection}{\numberline {5.12.4}Interface Requirements}{70}{subsection.5.12.4}%
-\contentsline {subsection}{\numberline {5.12.5}Security Requirements}{70}{subsection.5.12.5}%
-\contentsline {subsection}{\numberline {5.12.6}Data Requirements}{71}{subsection.5.12.6}%
-\contentsline {subsection}{\numberline {5.12.7}Constraint Requirements}{71}{subsection.5.12.7}%
-\contentsline {chapter}{\numberline {6}Use Cases}{72}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Chapter Responsibility}{72}{section.6.1}%
-\contentsline {section}{\numberline {6.2}How to Use This Chapter}{72}{section.6.2}%
-\contentsline {section}{\numberline {6.3}Temperature Use-Case Model}{72}{section.6.3}%
-\contentsline {subsection}{\numberline {6.3.1}Acquire and monitor temperature}{74}{subsection.6.3.1}%
-\contentsline {subsection}{\numberline {6.3.2}Record and replay a session}{75}{subsection.6.3.2}%
-\contentsline {subsection}{\numberline {6.3.3}Stop or recover acquisition}{76}{subsection.6.3.3}%
-\contentsline {section}{\numberline {6.4}Retained Template Guidance and Examples}{77}{section.6.4}%
-\contentsline {section}{\numberline {6.5}High-Level Use Case Diagram}{77}{section.6.5}%
-\contentsline {section}{\numberline {6.6}Submit a Service Request}{77}{section.6.6}%
-\contentsline {section}{\numberline {6.7}View Request Status}{77}{section.6.7}%
-\contentsline {section}{\numberline {6.8}Export Request History}{78}{section.6.8}%
-\contentsline {chapter}{\numberline {7}Architecture Overview}{79}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Chapter Responsibility}{79}{section.7.1}%
-\contentsline {section}{\numberline {7.2}How to Use This Chapter}{79}{section.7.2}%
-\contentsline {section}{\numberline {7.3}Decision Template and Example}{79}{section.7.3}%
-\contentsline {chapter}{\numberline {8}User Interface Design}{80}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Chapter Responsibility}{80}{section.8.1}%
-\contentsline {section}{\numberline {8.2}How to Use This Chapter}{80}{section.8.2}%
-\contentsline {section}{\numberline {8.3}Candidate Local Temperature Contract}{80}{section.8.3}%
-\contentsline {paragraph}{Fault and lifecycle indications.}{81}{section*.309}%
-\contentsline {paragraph}{Five-gap contract additions.}{81}{section*.310}%
-\contentsline {section}{\numberline {8.4}OMS Research and Applicability Recommendation}{82}{section.8.4}%
-\contentsline {paragraph}{Two conditional standard-derived candidates.}{82}{section*.311}%
-\contentsline {paragraph}{Conformance boundary.}{83}{section*.312}%
-\contentsline {section}{\numberline {8.5}Retained Template Guidance and Examples}{83}{section.8.5}%
-\contentsline {section}{\numberline {8.6}Example}{83}{section.8.6}%
-\contentsline {chapter}{\numberline {9}Logical View}{84}{chapter.9}%
-\contentsline {section}{\numberline {9.1}Chapter Responsibility}{84}{section.9.1}%
-\contentsline {section}{\numberline {9.2}How to Use This Chapter}{84}{section.9.2}%
-\contentsline {section}{\numberline {9.3}Example}{84}{section.9.3}%
-\contentsline {chapter}{\numberline {10}Process View}{86}{chapter.10}%
-\contentsline {section}{\numberline {10.1}Chapter Responsibility}{86}{section.10.1}%
-\contentsline {section}{\numberline {10.2}How to Use This Chapter}{86}{section.10.2}%
-\contentsline {section}{\numberline {10.3}Example State Model}{86}{section.10.3}%
-\contentsline {chapter}{\numberline {11}Development View}{87}{chapter.11}%
-\contentsline {section}{\numberline {11.1}Chapter Responsibility}{87}{section.11.1}%
-\contentsline {section}{\numberline {11.2}How to Use This Chapter}{87}{section.11.2}%
-\contentsline {section}{\numberline {11.3}Example}{87}{section.11.3}%
-\contentsline {chapter}{\numberline {12}Physical View}{88}{chapter.12}%
-\contentsline {section}{\numberline {12.1}Chapter Responsibility}{88}{section.12.1}%
-\contentsline {section}{\numberline {12.2}How to Use This Chapter}{88}{section.12.2}%
-\contentsline {section}{\numberline {12.3}Example}{88}{section.12.3}%
-\contentsline {chapter}{\numberline {13}Implementation}{89}{chapter.13}%
-\contentsline {section}{\numberline {13.1}Chapter Responsibility}{89}{section.13.1}%
-\contentsline {section}{\numberline {13.2}How to Use This Chapter}{89}{section.13.2}%
-\contentsline {section}{\numberline {13.3}Example}{89}{section.13.3}%
-\contentsline {section}{\numberline {13.4}Document Build Execution Record}{90}{section.13.4}%
-\contentsline {chapter}{\numberline {14}Tests}{91}{chapter.14}%
-\contentsline {section}{\numberline {14.1}Chapter Responsibility}{91}{section.14.1}%
-\contentsline {section}{\numberline {14.2}How to Use This Chapter}{91}{section.14.2}%
-\contentsline {section}{\numberline {14.3}Planned Temperature Check Specifications}{91}{section.14.3}%
-\contentsline {subsection}{\numberline {14.3.1}TC-010: Continue acquisition during downstream processing}{92}{subsection.14.3.1}%
-\contentsline {subsection}{\numberline {14.3.2}TC-011: Convert with controlled calibration}{93}{subsection.14.3.2}%
-\contentsline {subsection}{\numberline {14.3.3}TC-012: Expose trustworthy value and quality context}{94}{subsection.14.3.3}%
-\contentsline {subsection}{\numberline {14.3.4}TC-013: Apply bounded overload policy}{95}{subsection.14.3.4}%
-\contentsline {subsection}{\numberline {14.3.5}TC-014: Retain replayable sample records}{96}{subsection.14.3.5}%
-\contentsline {subsection}{\numberline {14.3.6}TC-015: Replay without changing observations}{97}{subsection.14.3.6}%
-\contentsline {subsection}{\numberline {14.3.7}TC-016: Gate restart on fault requalification}{98}{subsection.14.3.7}%
-\contentsline {subsection}{\numberline {14.3.8}TC-017: Run on macOS, Windows and Linux}{99}{subsection.14.3.8}%
-\contentsline {subsection}{\numberline {14.3.9}TC-018: Protect calibration and configuration writes}{100}{subsection.14.3.9}%
-\contentsline {subsection}{\numberline {14.3.10}TC-019: Bound host publication latency}{101}{subsection.14.3.10}%
-\contentsline {subsection}{\numberline {14.3.11}TC-020: Use the selected OMS CAL boundary}{102}{subsection.14.3.11}%
-\contentsline {subsection}{\numberline {14.3.12}TC-021: Control the OMS service contract}{103}{subsection.14.3.12}%
-\contentsline {subsection}{\numberline {14.3.13}TC-027: Perform controlled acquisition stop}{104}{subsection.14.3.13}%
-\contentsline {subsection}{\numberline {14.3.14}TC-028: Expose source and sink fault diagnostics}{105}{subsection.14.3.14}%
-\contentsline {subsection}{\numberline {14.3.15}TC-029: Preserve accepted-record provenance}{106}{subsection.14.3.15}%
-\contentsline {subsection}{\numberline {14.3.16}TC-030: Keep core contracts independent of the FTDI SDK}{107}{subsection.14.3.16}%
-\contentsline {subsection}{\numberline {14.3.17}TC-031: Bound delivered-value freshness}{108}{subsection.14.3.17}%
-\contentsline {subsection}{\numberline {14.3.18}TC-032: Deliver immutable records through replaceable sinks}{109}{subsection.14.3.18}%
-\contentsline {subsection}{\numberline {14.3.19}TC-033: Support interchangeable typed Reader adapters}{110}{subsection.14.3.19}%
-\contentsline {subsection}{\numberline {14.3.20}TC-036: Maintain concurrent stage progress}{111}{subsection.14.3.20}%
-\contentsline {subsection}{\numberline {14.3.21}TC-037: Bound recording completion time}{112}{subsection.14.3.21}%
-\contentsline {subsection}{\numberline {14.3.22}TC-038: Replay with controlled sensor pacing}{113}{subsection.14.3.22}%
-\contentsline {subsection}{\numberline {14.3.23}TC-039: Generate health independently of samples}{114}{subsection.14.3.23}%
-\contentsline {subsection}{\numberline {14.3.24}TC-040: Expose mission-consumer health delivery}{115}{subsection.14.3.24}%
-\contentsline {subsection}{\numberline {14.3.25}TC-041: Detect defined sample corruption}{116}{subsection.14.3.25}%
-\contentsline {subsection}{\numberline {14.3.26}TC-042: Gate usable Live values on trust}{117}{subsection.14.3.26}%
-\contentsline {subsection}{\numberline {14.3.27}TC-043: Authorize protected data and status access}{118}{subsection.14.3.27}%
-\contentsline {subsection}{\numberline {14.3.28}TC-044: Authorize acquisition control actions}{119}{subsection.14.3.28}%
-\contentsline {subsection}{\numberline {14.3.29}TC-045: Protect information and command integrity}{120}{subsection.14.3.29}%
-\contentsline {subsection}{\numberline {14.3.30}TC-022: stakeholder exercise}{121}{subsection.14.3.30}%
-\contentsline {subsection}{\numberline {14.3.31}TC-025: stakeholder exercise}{122}{subsection.14.3.31}%
-\contentsline {subsection}{\numberline {14.3.32}TC-026: stakeholder exercise}{123}{subsection.14.3.32}%
-\contentsline {subsection}{\numberline {14.3.33}TC-023: stakeholder exercise}{124}{subsection.14.3.33}%
-\contentsline {subsection}{\numberline {14.3.34}TC-024: stakeholder exercise}{125}{subsection.14.3.34}%
-\contentsline {subsection}{\numberline {14.3.35}TC-034: stakeholder exercise}{126}{subsection.14.3.35}%
-\contentsline {subsection}{\numberline {14.3.36}TC-035: stakeholder exercise}{127}{subsection.14.3.36}%
-\contentsline {subsection}{\numberline {14.3.37}TC-046: stakeholder exercise}{128}{subsection.14.3.37}%
-\contentsline {section}{\numberline {14.4}Retained Template Guidance and Examples}{128}{section.14.4}%
-\contentsline {section}{\numberline {14.5}Example Test Cases}{128}{section.14.5}%
-\contentsline {chapter}{\numberline {15}Traceability}{130}{chapter.15}%
-\contentsline {section}{\numberline {15.1}Chapter Responsibility}{130}{section.15.1}%
-\contentsline {section}{\numberline {15.2}How to Use This Chapter}{130}{section.15.2}%
-\contentsline {section}{\numberline {15.3}Temperature Assignment Trace Register}{130}{section.15.3}%
-\contentsline {section}{\numberline {15.4}Retained Template Guidance and Examples}{134}{section.15.4}%
-\contentsline {section}{\numberline {15.5}Traceability Register}{134}{section.15.5}%
-\contentsline {chapter}{\numberline {16}Verification}{136}{chapter.16}%
-\contentsline {section}{\numberline {16.1}Chapter Responsibility}{136}{section.16.1}%
-\contentsline {section}{\numberline {16.2}How to Use This Chapter}{136}{section.16.2}%
-\contentsline {section}{\numberline {16.3}Planned Temperature Verification Register}{136}{section.16.3}%
-\contentsline {section}{\numberline {16.4}Retained Template Guidance and Examples}{163}{section.16.4}%
-\contentsline {section}{\numberline {16.5}Verification Register}{163}{section.16.5}%
-\contentsline {chapter}{\numberline {17}Validation}{165}{chapter.17}%
-\contentsline {section}{\numberline {17.1}Chapter Responsibility}{165}{section.17.1}%
-\contentsline {section}{\numberline {17.2}How to Use This Chapter}{165}{section.17.2}%
-\contentsline {section}{\numberline {17.3}Planned Temperature Stakeholder Validation}{165}{section.17.3}%
-\contentsline {section}{\numberline {17.4}Retained Template Guidance and Examples}{173}{section.17.4}%
-\contentsline {section}{\numberline {17.5}Validation Register}{173}{section.17.5}%
-\contentsline {chapter}{\numberline {18}Release}{175}{chapter.18}%
-\contentsline {section}{\numberline {18.1}Chapter Responsibility}{175}{section.18.1}%
-\contentsline {section}{\numberline {18.2}How to Use This Chapter}{175}{section.18.2}%
-\contentsline {section}{\numberline {18.3}Example Checklist}{175}{section.18.3}%
-\contentsline {section}{\numberline {18.4}Latest Submitted Document Revision}{175}{section.18.4}%
-\contentsline {chapter}{\numberline {A}Document Authoring Guide}{177}{appendix.A}%
-\contentsline {section}{\numberline {A.1}Chapter Responsibility}{177}{section.A.1}%
-\contentsline {section}{\numberline {A.2}How to Use This Appendix}{177}{section.A.2}%
-\contentsline {section}{\numberline {A.3}Template Provenance}{177}{section.A.3}%
-\contentsline {section}{\numberline {A.4}AI-Assisted Authoring}{177}{section.A.4}%
-\contentsline {section}{\numberline {A.5}File Naming}{178}{section.A.5}%
-\contentsline {subsection}{\numberline {A.5.1}Document-Authoring Requirements}{178}{subsection.A.5.1}%
-\contentsline {section}{\numberline {A.6}One Responsibility per Chapter}{180}{section.A.6}%
-\contentsline {section}{\numberline {A.7}Adding a Chapter}{180}{section.A.7}%
-\contentsline {section}{\numberline {A.8}Diagram Authoring with TikZ}{181}{section.A.8}%
-\contentsline {section}{\numberline {A.9}Building the PDF}{181}{section.A.9}%
-\contentsline {subsection}{\numberline {A.9.1}Installing the Tools on macOS}{182}{subsection.A.9.1}%
-\contentsline {subsection}{\numberline {A.9.2}Installing the Tools on Windows}{182}{subsection.A.9.2}%
-\contentsline {subsection}{\numberline {A.9.3}Installing the Tools on Ubuntu or Debian Linux}{183}{subsection.A.9.3}%
-\contentsline {subsection}{\numberline {A.9.4}AI-Agent Installation}{183}{subsection.A.9.4}%
-\contentsline {subsection}{\numberline {A.9.5}Building on macOS and Linux}{184}{subsection.A.9.5}%
-\contentsline {subsection}{\numberline {A.9.6}Building with Windows PowerShell}{184}{subsection.A.9.6}%
-\contentsline {subsection}{\numberline {A.9.7}Manual Build Sequence}{184}{subsection.A.9.7}%
-\contentsline {subsection}{\numberline {A.9.8}Revised Windows Document Build}{184}{subsection.A.9.8}%
-\contentsline {subsection}{\numberline {A.9.9}Build Verification and Troubleshooting}{185}{subsection.A.9.9}%
-\contentsline {section}{\numberline {A.10}Authoring Rules}{185}{section.A.10}%
-\contentsline {section}{\numberline {A.11}Citations and Bibliography}{186}{section.A.11}%
-\contentsline {section}{\numberline {A.12}Selective Builds}{186}{section.A.12}%
-\contentsline {chapter}{\numberline {B}Embedded Systems Tailoring Profile}{187}{appendix.B}%
-\contentsline {section}{\numberline {B.1}Chapter Responsibility}{187}{section.B.1}%
-\contentsline {section}{\numberline {B.2}How to Use This Appendix}{187}{section.B.2}%
-\contentsline {section}{\numberline {B.3}Applicability}{187}{section.B.3}%
-\contentsline {section}{\numberline {B.4}Core-Chapter Tailoring Map}{188}{section.B.4}%
-\contentsline {section}{\numberline {B.5}Hardware--Software Boundary and Allocation}{189}{section.B.5}%
-\contentsline {section}{\numberline {B.6}Embedded Requirement Categories}{189}{section.B.6}%
-\contentsline {section}{\numberline {B.7}Required Architecture Views}{190}{section.B.7}%
-\contentsline {section}{\numberline {B.8}Interfaces and Protocols}{191}{section.B.8}%
-\contentsline {section}{\numberline {B.9}Resource Budgets}{192}{section.B.9}%
-\contentsline {section}{\numberline {B.10}Safety, Reliability, and Fault Management}{192}{section.B.10}%
-\contentsline {section}{\numberline {B.11}Embedded Security}{193}{section.B.11}%
-\contentsline {section}{\numberline {B.12}Toolchain and Configuration Control}{193}{section.B.12}%
-\contentsline {section}{\numberline {B.13}Embedded Verification and Validation}{193}{section.B.13}%
-\contentsline {section}{\numberline {B.14}AI Tailoring Instructions}{193}{section.B.14}%
-\contentsline {section}{\numberline {B.15}Embedded-Profile Completion Checklist}{194}{section.B.15}%
-\contentsline {chapter}{\numberline {C}AI Agent Usage Guide}{196}{appendix.C}%
-\contentsline {section}{\numberline {C.1}Chapter Responsibility}{196}{section.C.1}%
-\contentsline {section}{\numberline {C.2}How to Use This Appendix}{196}{section.C.2}%
-\contentsline {section}{\numberline {C.3}Governing Principles}{196}{section.C.3}%
-\contentsline {paragraph}{Consistent terminology.}{197}{section*.622}%
-\contentsline {paragraph}{Linked architecture references.}{197}{section*.623}%
-\contentsline {section}{\numberline {C.4}AI Quick Start}{197}{section.C.4}%
-\contentsline {section}{\numberline {C.5}Repository AI Bootstrap}{198}{section.C.5}%
-\contentsline {paragraph}{AI Skills and tasks.}{199}{section*.624}%
-\contentsline {section}{\numberline {C.6}Guide Activity}{200}{section.C.6}%
-\contentsline {section}{\numberline {C.7}AI Skills Register}{200}{section.C.7}%
-\contentsline {section}{\numberline {C.8}Task-Specific Context Packs}{204}{section.C.8}%
-\contentsline {subsection}{\numberline {C.8.1}Planning and Estimation Context}{204}{subsection.C.8.1}%
-\contentsline {subsection}{\numberline {C.8.2}Domain-Profile Context}{204}{subsection.C.8.2}%
-\contentsline {subsection}{\numberline {C.8.3}User-Story Context}{204}{subsection.C.8.3}%
-\contentsline {subsection}{\numberline {C.8.4}Requirements Context}{205}{subsection.C.8.4}%
-\contentsline {subsection}{\numberline {C.8.5}Use-Case Context}{205}{subsection.C.8.5}%
-\contentsline {subsection}{\numberline {C.8.6}Architecture Context}{205}{subsection.C.8.6}%
-\contentsline {subsection}{\numberline {C.8.7}Testing and Evidence Context}{205}{subsection.C.8.7}%
-\contentsline {subsection}{\numberline {C.8.8}Release Context}{205}{subsection.C.8.8}%
-\contentsline {subsection}{\numberline {C.8.9}Document-Authoring Context}{206}{subsection.C.8.9}%
-\contentsline {section}{\numberline {C.9}Mandatory Consistency Rules}{206}{section.C.9}%
-\contentsline {section}{\numberline {C.10}Skill-Specific Steps and Acceptance}{207}{section.C.10}%
-\contentsline {subsection}{\numberline {C.10.1}Estimate AI Work}{207}{subsection.C.10.1}%
-\contentsline {subsection}{\numberline {C.10.2}Initialize a Project}{208}{subsection.C.10.2}%
-\contentsline {subsection}{\numberline {C.10.3}Tailor an Embedded System}{208}{subsection.C.10.3}%
-\contentsline {subsection}{\numberline {C.10.4}Create Repository AI Bootstrap Files}{208}{subsection.C.10.4}%
-\contentsline {subsection}{\numberline {C.10.5}Develop User Stories}{209}{subsection.C.10.5}%
-\contentsline {subsection}{\numberline {C.10.6}Add or Change a Requirement}{209}{subsection.C.10.6}%
-\contentsline {subsection}{\numberline {C.10.7}Add or Change a Use Case}{209}{subsection.C.10.7}%
-\contentsline {subsection}{\numberline {C.10.8}Develop or Change Architecture}{210}{subsection.C.10.8}%
-\contentsline {subsection}{\numberline {C.10.9}Add Tests or Evidence}{210}{subsection.C.10.9}%
-\contentsline {subsection}{\numberline {C.10.10}Perform Verification}{210}{subsection.C.10.10}%
-\contentsline {subsection}{\numberline {C.10.11}Perform Validation}{211}{subsection.C.10.11}%
-\contentsline {subsection}{\numberline {C.10.12}Review and Prepare a Release}{211}{subsection.C.10.12}%
-\contentsline {subsection}{\numberline {C.10.13}Review Consistency}{211}{subsection.C.10.13}%
-\contentsline {subsection}{\numberline {C.10.14}Compile or Troubleshoot}{212}{subsection.C.10.14}%
-\contentsline {section}{\numberline {C.11}Example AI Requests and Prompts}{212}{section.C.11}%
-\contentsline {paragraph}{Prompt formatting.}{212}{section*.695}%
-\contentsline {subsection}{\numberline {C.11.1}Initialize the Architecture Book}{212}{subsection.C.11.1}%
-\contentsline {subsection}{\numberline {C.11.2}Tailor an Embedded System}{213}{subsection.C.11.2}%
-\contentsline {subsection}{\numberline {C.11.3}Create Repository AI Bootstrap Files}{213}{subsection.C.11.3}%
-\contentsline {subsection}{\numberline {C.11.4}Develop Requirements}{213}{subsection.C.11.4}%
-\contentsline {subsection}{\numberline {C.11.5}Develop Use Cases}{213}{subsection.C.11.5}%
-\contentsline {subsection}{\numberline {C.11.6}Develop an Architecture Decision}{214}{subsection.C.11.6}%
-\contentsline {subsection}{\numberline {C.11.7}Develop Tests and Traceability}{214}{subsection.C.11.7}%
-\contentsline {subsection}{\numberline {C.11.8}Review Release Readiness}{214}{subsection.C.11.8}%
-\contentsline {section}{\numberline {C.12}Human Decisions and Information Boundaries}{214}{section.C.12}%
-\contentsline {section}{\numberline {C.13}Completion Checklist}{215}{section.C.13}%
-\contentsline {chapter}{\numberline {D}AI-Assisted Execution Workflow}{217}{appendix.D}%
-\contentsline {section}{\numberline {D.1}Chapter Responsibility}{217}{section.D.1}%
-\contentsline {section}{\numberline {D.2}Purpose and Scope}{217}{section.D.2}%
-\contentsline {section}{\numberline {D.3}Starting the Workflow in an AI Chat}{218}{section.D.3}%
-\contentsline {subsection}{\numberline {D.3.1}Start Any Selected AI Skill}{219}{subsection.D.3.1}%
-\contentsline {subsection}{\numberline {D.3.2}Develop an Approved Change}{219}{subsection.D.3.2}%
-\contentsline {subsection}{\numberline {D.3.3}Prepare a Requirements Package}{220}{subsection.D.3.3}%
-\contentsline {subsection}{\numberline {D.3.4}Other AI Tools}{220}{subsection.D.3.4}%
-\contentsline {section}{\numberline {D.4}Plan the Selected Tasks}{221}{section.D.4}%
-\contentsline {section}{\numberline {D.5}Choose and Invoke Agents}{221}{section.D.5}%
-\contentsline {section}{\numberline {D.6}Responsibilities and Handoffs}{222}{section.D.6}%
-\contentsline {section}{\numberline {D.7}Develop, Integrate, and Verify}{223}{section.D.7}%
-\contentsline {section}{\numberline {D.8}Validate with Stakeholders}{223}{section.D.8}%
-\contentsline {section}{\numberline {D.9}Project Tailoring Checklist}{224}{section.D.9}%
-\contentsline {chapter}{\numberline {E}AI Prompt Log}{227}{appendix.E}%
-\contentsline {section}{\numberline {E.1}Chapter Responsibility}{227}{section.E.1}%
-\contentsline {section}{\numberline {E.2}How to Use This Appendix}{227}{section.E.2}%
-\contentsline {section}{\numberline {E.3}Example Record}{227}{section.E.3}%
-\contentsline {section}{\numberline {E.4}Requirement Scope or Family Extension Record}{227}{section.E.4}%
-\contentsline {section}{\numberline {E.5}Initialization Interaction}{227}{section.E.5}%
-\contentsline {section}{\numberline {E.6}Revised Build Interaction}{228}{section.E.6}%
-\contentsline {section}{\numberline {E.7}Temperature Assignment Draft Interaction}{228}{section.E.7}%
-\contentsline {section}{\numberline {E.8}User-Supplied Story Revision}{228}{section.E.8}%
-\contentsline {section}{\numberline {E.9}Title Metadata Update}{229}{section.E.9}%
-\contentsline {paragraph}{Cover status removal.}{229}{section*.696}%
-\contentsline {section}{\numberline {E.10}Planned Status and UML Update}{229}{section.E.10}%
-\contentsline {section}{\numberline {E.11}Fault Handling and Core Contract Expansion}{229}{section.E.11}%
-\contentsline {paragraph}{Organization name.}{230}{section*.697}%
-\contentsline {section}{\numberline {E.12}Five-Gap Update Interaction}{230}{section.E.12}%
-\contentsline {paragraph}{Assigned owner clarification.}{230}{section*.698}%
-\contentsline {section}{\numberline {E.13}Submission Reference and Independent Review}{230}{section.E.13}%
-\contentsline {chapter}{\numberline {F}Test Evidence}{231}{appendix.F}%
-\contentsline {section}{\numberline {F.1}Chapter Responsibility}{231}{section.F.1}%
-\contentsline {section}{\numberline {F.2}How to Use This Appendix}{231}{section.F.2}%
-\contentsline {section}{\numberline {F.3}Example Evidence Record}{231}{section.F.3}%
-\contentsline {chapter}{\numberline {G}Document History}{232}{appendix.G}%
-\contentsline {section}{\numberline {G.1}Chapter Responsibility}{232}{section.G.1}%
-\contentsline {section}{\numberline {G.2}How to Use This Appendix}{232}{section.G.2}%
-\contentsline {chapter}{Glossary}{242}{section*.699}%
-\contentsline {chapter}{Acronyms}{243}{section*.701}%
-\contentsline {chapter}{Bibliography}{244}{appendix*.703}%
-\contentsline {chapter}{Index}{246}{section*.704}%
+\contentsline {paragraph}{Embedded profile disposition.}{11}{section*.60}%
+\contentsline {section}{\numberline {2.7}Retained Initialization Planning Context}{11}{section.2.7}%
+\contentsline {section}{\numberline {2.8}Reviewed Initialization Gaps}{11}{section.2.8}%
+\contentsline {section}{\numberline {2.9}Execution and Review Plan}{13}{section.2.9}%
+\contentsline {section}{\numberline {2.10}File Provenance and Naming Exceptions}{13}{section.2.10}%
+\contentsline {section}{\numberline {2.11}Earlier User-Supplied Story Update}{13}{section.2.11}%
+\contentsline {section}{\numberline {2.12}Planned Work and Confirmed OMS Blockers}{14}{section.2.12}%
+\contentsline {section}{\numberline {2.13}Acquisition Contract and Fault-Handling Expansion}{14}{section.2.13}%
+\contentsline {paragraph}{Questions awaiting human input.}{15}{section*.109}%
+\contentsline {section}{\numberline {2.14}Five-Gap Coverage Update}{15}{section.2.14}%
+\contentsline {chapter}{\numberline {3}System Context}{17}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Chapter Responsibility}{17}{section.3.1}%
+\contentsline {section}{\numberline {3.2}How to Use This Chapter}{17}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Temperature Assignment Boundary}{17}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Stakeholder Need Register}{18}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Evidence Boundary}{18}{section.3.5}%
+\contentsline {paragraph}{Trust and mission-health boundary.}{19}{section*.134}%
+\contentsline {chapter}{\numberline {4}User Stories}{20}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Chapter Responsibility}{20}{section.4.1}%
+\contentsline {section}{\numberline {4.2}How to Use This Chapter}{20}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Temperature User Stories}{20}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Mission or field operator}{21}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Acquisition developer}{22}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Field engineer}{23}{subsection.4.3.3}%
+\contentsline {subsection}{\numberline {4.3.4}Mission integrator}{24}{subsection.4.3.4}%
+\contentsline {subsection}{\numberline {4.3.5}Test analyst}{25}{subsection.4.3.5}%
+\contentsline {subsection}{\numberline {4.3.6}Operator or maintainer}{26}{subsection.4.3.6}%
+\contentsline {subsection}{\numberline {4.3.7}Maintainer}{27}{subsection.4.3.7}%
+\contentsline {subsection}{\numberline {4.3.8}Authorized operator or mission integrator}{28}{subsection.4.3.8}%
+\contentsline {section}{\numberline {4.4}Retained Template Guidance and Examples}{28}{section.4.4}%
+\contentsline {section}{\numberline {4.5}User Story Register}{28}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Review Rules}{29}{section.4.6}%
+\contentsline {chapter}{\numberline {5}Requirements}{30}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Chapter Responsibility}{30}{section.5.1}%
+\contentsline {section}{\numberline {5.2}How to Use This Chapter}{30}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Temperature Candidate Requirements}{30}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Continue acquisition during downstream processing}{31}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Convert with controlled calibration}{32}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Expose trustworthy value and quality context}{33}{subsection.5.3.3}%
+\contentsline {subsection}{\numberline {5.3.4}Apply bounded overload policy}{34}{subsection.5.3.4}%
+\contentsline {subsection}{\numberline {5.3.5}Retain replayable sample records}{35}{subsection.5.3.5}%
+\contentsline {subsection}{\numberline {5.3.6}Replay without changing observations}{36}{subsection.5.3.6}%
+\contentsline {subsection}{\numberline {5.3.7}Gate restart on fault requalification}{37}{subsection.5.3.7}%
+\contentsline {subsection}{\numberline {5.3.8}Run on macOS, Windows and Linux}{38}{subsection.5.3.8}%
+\contentsline {subsection}{\numberline {5.3.9}Protect calibration and configuration writes}{39}{subsection.5.3.9}%
+\contentsline {subsection}{\numberline {5.3.10}Bound host publication latency}{40}{subsection.5.3.10}%
+\contentsline {subsection}{\numberline {5.3.11}Use the selected OMS CAL boundary}{41}{subsection.5.3.11}%
+\contentsline {subsection}{\numberline {5.3.12}Control the OMS service contract}{42}{subsection.5.3.12}%
+\contentsline {subsection}{\numberline {5.3.13}Perform controlled acquisition stop}{43}{subsection.5.3.13}%
+\contentsline {subsection}{\numberline {5.3.14}Expose source and sink fault diagnostics}{44}{subsection.5.3.14}%
+\contentsline {subsection}{\numberline {5.3.15}Preserve accepted-record provenance}{45}{subsection.5.3.15}%
+\contentsline {subsection}{\numberline {5.3.16}Keep core contracts independent of the FTDI SDK}{46}{subsection.5.3.16}%
+\contentsline {subsection}{\numberline {5.3.17}Bound delivered-value freshness}{47}{subsection.5.3.17}%
+\contentsline {subsection}{\numberline {5.3.18}Deliver immutable records through replaceable sinks}{48}{subsection.5.3.18}%
+\contentsline {subsection}{\numberline {5.3.19}Support interchangeable typed Reader adapters}{49}{subsection.5.3.19}%
+\contentsline {subsection}{\numberline {5.3.20}Maintain concurrent stage progress}{50}{subsection.5.3.20}%
+\contentsline {subsection}{\numberline {5.3.21}Bound recording completion time}{51}{subsection.5.3.21}%
+\contentsline {subsection}{\numberline {5.3.22}Replay with controlled sensor pacing}{52}{subsection.5.3.22}%
+\contentsline {subsection}{\numberline {5.3.23}Generate health independently of samples}{53}{subsection.5.3.23}%
+\contentsline {subsection}{\numberline {5.3.24}Expose mission-consumer health delivery}{54}{subsection.5.3.24}%
+\contentsline {subsection}{\numberline {5.3.25}Detect defined sample corruption}{55}{subsection.5.3.25}%
+\contentsline {subsection}{\numberline {5.3.26}Gate usable Live values on trust}{56}{subsection.5.3.26}%
+\contentsline {subsection}{\numberline {5.3.27}Authorize protected data and status access}{57}{subsection.5.3.27}%
+\contentsline {subsection}{\numberline {5.3.28}Authorize acquisition control actions}{58}{subsection.5.3.28}%
+\contentsline {subsection}{\numberline {5.3.29}Protect information and command integrity}{59}{subsection.5.3.29}%
+\contentsline {section}{\numberline {5.4}Retained Template Guidance and Examples}{59}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Requirement Identifier Naming Convention}{59}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Functional and Quality Requirements}{61}{section.5.6}%
+\contentsline {section}{\numberline {5.7}Requirement Status Model}{61}{section.5.7}%
+\contentsline {section}{\numberline {5.8}Requirement Category Catalog}{62}{section.5.8}%
+\contentsline {section}{\numberline {5.9}Domain Profile Impact on Requirements}{62}{section.5.9}%
+\contentsline {section}{\numberline {5.10}Creating a Project-Specific Category}{65}{section.5.10}%
+\contentsline {section}{\numberline {5.11}Review Rules}{65}{section.5.11}%
+\contentsline {section}{\numberline {5.12}Category-Specific Requirement Registers}{67}{section.5.12}%
+\contentsline {subsection}{\numberline {5.12.1}Business Requirements}{67}{subsection.5.12.1}%
+\contentsline {subsection}{\numberline {5.12.2}Functional Requirements}{68}{subsection.5.12.2}%
+\contentsline {subsection}{\numberline {5.12.3}Quality Requirements}{68}{subsection.5.12.3}%
+\contentsline {subsection}{\numberline {5.12.4}Interface Requirements}{69}{subsection.5.12.4}%
+\contentsline {subsection}{\numberline {5.12.5}Security Requirements}{69}{subsection.5.12.5}%
+\contentsline {subsection}{\numberline {5.12.6}Data Requirements}{70}{subsection.5.12.6}%
+\contentsline {subsection}{\numberline {5.12.7}Constraint Requirements}{70}{subsection.5.12.7}%
+\contentsline {chapter}{\numberline {6}Use Cases}{71}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Chapter Responsibility}{71}{section.6.1}%
+\contentsline {section}{\numberline {6.2}How to Use This Chapter}{71}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Temperature Use-Case Model}{71}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}Acquire and monitor temperature}{73}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}Record and replay a session}{74}{subsection.6.3.2}%
+\contentsline {subsection}{\numberline {6.3.3}Stop or recover acquisition}{75}{subsection.6.3.3}%
+\contentsline {section}{\numberline {6.4}Retained Template Guidance and Examples}{76}{section.6.4}%
+\contentsline {section}{\numberline {6.5}High-Level Use Case Diagram}{76}{section.6.5}%
+\contentsline {section}{\numberline {6.6}Submit a Service Request}{76}{section.6.6}%
+\contentsline {section}{\numberline {6.7}View Request Status}{76}{section.6.7}%
+\contentsline {section}{\numberline {6.8}Export Request History}{77}{section.6.8}%
+\contentsline {chapter}{\numberline {7}Architecture Overview}{78}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Chapter Responsibility}{78}{section.7.1}%
+\contentsline {section}{\numberline {7.2}How to Use This Chapter}{78}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Decision Template and Example}{78}{section.7.3}%
+\contentsline {chapter}{\numberline {8}User Interface Design}{79}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Chapter Responsibility}{79}{section.8.1}%
+\contentsline {section}{\numberline {8.2}How to Use This Chapter}{79}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Candidate Local Temperature Contract}{79}{section.8.3}%
+\contentsline {paragraph}{Fault and lifecycle indications.}{80}{section*.300}%
+\contentsline {paragraph}{Five-gap contract additions.}{80}{section*.301}%
+\contentsline {section}{\numberline {8.4}OMS Research and Applicability Recommendation}{81}{section.8.4}%
+\contentsline {paragraph}{Two conditional standard-derived candidates.}{81}{section*.302}%
+\contentsline {paragraph}{Conformance boundary.}{82}{section*.303}%
+\contentsline {section}{\numberline {8.5}Retained Template Guidance and Examples}{82}{section.8.5}%
+\contentsline {section}{\numberline {8.6}Example}{82}{section.8.6}%
+\contentsline {chapter}{\numberline {9}Logical View}{83}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Chapter Responsibility}{83}{section.9.1}%
+\contentsline {section}{\numberline {9.2}How to Use This Chapter}{83}{section.9.2}%
+\contentsline {section}{\numberline {9.3}Example}{83}{section.9.3}%
+\contentsline {chapter}{\numberline {10}Process View}{85}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Chapter Responsibility}{85}{section.10.1}%
+\contentsline {section}{\numberline {10.2}How to Use This Chapter}{85}{section.10.2}%
+\contentsline {section}{\numberline {10.3}Example State Model}{85}{section.10.3}%
+\contentsline {chapter}{\numberline {11}Development View}{86}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Chapter Responsibility}{86}{section.11.1}%
+\contentsline {section}{\numberline {11.2}How to Use This Chapter}{86}{section.11.2}%
+\contentsline {section}{\numberline {11.3}Example}{86}{section.11.3}%
+\contentsline {chapter}{\numberline {12}Physical View}{87}{chapter.12}%
+\contentsline {section}{\numberline {12.1}Chapter Responsibility}{87}{section.12.1}%
+\contentsline {section}{\numberline {12.2}How to Use This Chapter}{87}{section.12.2}%
+\contentsline {section}{\numberline {12.3}Example}{87}{section.12.3}%
+\contentsline {chapter}{\numberline {13}Implementation}{88}{chapter.13}%
+\contentsline {section}{\numberline {13.1}Chapter Responsibility}{88}{section.13.1}%
+\contentsline {section}{\numberline {13.2}How to Use This Chapter}{88}{section.13.2}%
+\contentsline {section}{\numberline {13.3}Example}{88}{section.13.3}%
+\contentsline {section}{\numberline {13.4}Document Build Execution Record}{89}{section.13.4}%
+\contentsline {chapter}{\numberline {14}Tests}{90}{chapter.14}%
+\contentsline {section}{\numberline {14.1}Chapter Responsibility}{90}{section.14.1}%
+\contentsline {section}{\numberline {14.2}How to Use This Chapter}{90}{section.14.2}%
+\contentsline {section}{\numberline {14.3}Planned Temperature Check Specifications}{90}{section.14.3}%
+\contentsline {subsection}{\numberline {14.3.1}TC-010: Continue acquisition during downstream processing}{91}{subsection.14.3.1}%
+\contentsline {subsection}{\numberline {14.3.2}TC-011: Convert with controlled calibration}{92}{subsection.14.3.2}%
+\contentsline {subsection}{\numberline {14.3.3}TC-012: Expose trustworthy value and quality context}{93}{subsection.14.3.3}%
+\contentsline {subsection}{\numberline {14.3.4}TC-013: Apply bounded overload policy}{94}{subsection.14.3.4}%
+\contentsline {subsection}{\numberline {14.3.5}TC-014: Retain replayable sample records}{95}{subsection.14.3.5}%
+\contentsline {subsection}{\numberline {14.3.6}TC-015: Replay without changing observations}{96}{subsection.14.3.6}%
+\contentsline {subsection}{\numberline {14.3.7}TC-016: Gate restart on fault requalification}{97}{subsection.14.3.7}%
+\contentsline {subsection}{\numberline {14.3.8}TC-017: Run on macOS, Windows and Linux}{98}{subsection.14.3.8}%
+\contentsline {subsection}{\numberline {14.3.9}TC-018: Protect calibration and configuration writes}{99}{subsection.14.3.9}%
+\contentsline {subsection}{\numberline {14.3.10}TC-019: Bound host publication latency}{100}{subsection.14.3.10}%
+\contentsline {subsection}{\numberline {14.3.11}TC-020: Use the selected OMS CAL boundary}{101}{subsection.14.3.11}%
+\contentsline {subsection}{\numberline {14.3.12}TC-021: Control the OMS service contract}{102}{subsection.14.3.12}%
+\contentsline {subsection}{\numberline {14.3.13}TC-027: Perform controlled acquisition stop}{103}{subsection.14.3.13}%
+\contentsline {subsection}{\numberline {14.3.14}TC-028: Expose source and sink fault diagnostics}{104}{subsection.14.3.14}%
+\contentsline {subsection}{\numberline {14.3.15}TC-029: Preserve accepted-record provenance}{105}{subsection.14.3.15}%
+\contentsline {subsection}{\numberline {14.3.16}TC-030: Keep core contracts independent of the FTDI SDK}{106}{subsection.14.3.16}%
+\contentsline {subsection}{\numberline {14.3.17}TC-031: Bound delivered-value freshness}{107}{subsection.14.3.17}%
+\contentsline {subsection}{\numberline {14.3.18}TC-032: Deliver immutable records through replaceable sinks}{108}{subsection.14.3.18}%
+\contentsline {subsection}{\numberline {14.3.19}TC-033: Support interchangeable typed Reader adapters}{109}{subsection.14.3.19}%
+\contentsline {subsection}{\numberline {14.3.20}TC-036: Maintain concurrent stage progress}{110}{subsection.14.3.20}%
+\contentsline {subsection}{\numberline {14.3.21}TC-037: Bound recording completion time}{111}{subsection.14.3.21}%
+\contentsline {subsection}{\numberline {14.3.22}TC-038: Replay with controlled sensor pacing}{112}{subsection.14.3.22}%
+\contentsline {subsection}{\numberline {14.3.23}TC-039: Generate health independently of samples}{113}{subsection.14.3.23}%
+\contentsline {subsection}{\numberline {14.3.24}TC-040: Expose mission-consumer health delivery}{114}{subsection.14.3.24}%
+\contentsline {subsection}{\numberline {14.3.25}TC-041: Detect defined sample corruption}{115}{subsection.14.3.25}%
+\contentsline {subsection}{\numberline {14.3.26}TC-042: Gate usable Live values on trust}{116}{subsection.14.3.26}%
+\contentsline {subsection}{\numberline {14.3.27}TC-043: Authorize protected data and status access}{117}{subsection.14.3.27}%
+\contentsline {subsection}{\numberline {14.3.28}TC-044: Authorize acquisition control actions}{118}{subsection.14.3.28}%
+\contentsline {subsection}{\numberline {14.3.29}TC-045: Protect information and command integrity}{119}{subsection.14.3.29}%
+\contentsline {subsection}{\numberline {14.3.30}TC-022: stakeholder exercise}{120}{subsection.14.3.30}%
+\contentsline {subsection}{\numberline {14.3.31}TC-025: stakeholder exercise}{121}{subsection.14.3.31}%
+\contentsline {subsection}{\numberline {14.3.32}TC-026: stakeholder exercise}{122}{subsection.14.3.32}%
+\contentsline {subsection}{\numberline {14.3.33}TC-023: stakeholder exercise}{123}{subsection.14.3.33}%
+\contentsline {subsection}{\numberline {14.3.34}TC-024: stakeholder exercise}{124}{subsection.14.3.34}%
+\contentsline {subsection}{\numberline {14.3.35}TC-034: stakeholder exercise}{125}{subsection.14.3.35}%
+\contentsline {subsection}{\numberline {14.3.36}TC-035: stakeholder exercise}{126}{subsection.14.3.36}%
+\contentsline {subsection}{\numberline {14.3.37}TC-046: stakeholder exercise}{127}{subsection.14.3.37}%
+\contentsline {section}{\numberline {14.4}Retained Template Guidance and Examples}{127}{section.14.4}%
+\contentsline {section}{\numberline {14.5}Example Test Cases}{127}{section.14.5}%
+\contentsline {chapter}{\numberline {15}Traceability}{129}{chapter.15}%
+\contentsline {section}{\numberline {15.1}Chapter Responsibility}{129}{section.15.1}%
+\contentsline {section}{\numberline {15.2}How to Use This Chapter}{129}{section.15.2}%
+\contentsline {section}{\numberline {15.3}Temperature Assignment Trace Register}{129}{section.15.3}%
+\contentsline {section}{\numberline {15.4}Retained Template Guidance and Examples}{133}{section.15.4}%
+\contentsline {section}{\numberline {15.5}Traceability Register}{133}{section.15.5}%
+\contentsline {chapter}{\numberline {16}Verification}{135}{chapter.16}%
+\contentsline {section}{\numberline {16.1}Chapter Responsibility}{135}{section.16.1}%
+\contentsline {section}{\numberline {16.2}How to Use This Chapter}{135}{section.16.2}%
+\contentsline {section}{\numberline {16.3}Planned Temperature Verification Register}{135}{section.16.3}%
+\contentsline {section}{\numberline {16.4}Retained Template Guidance and Examples}{162}{section.16.4}%
+\contentsline {section}{\numberline {16.5}Verification Register}{162}{section.16.5}%
+\contentsline {chapter}{\numberline {17}Validation}{164}{chapter.17}%
+\contentsline {section}{\numberline {17.1}Chapter Responsibility}{164}{section.17.1}%
+\contentsline {section}{\numberline {17.2}How to Use This Chapter}{164}{section.17.2}%
+\contentsline {section}{\numberline {17.3}Planned Temperature Stakeholder Validation}{164}{section.17.3}%
+\contentsline {section}{\numberline {17.4}Retained Template Guidance and Examples}{172}{section.17.4}%
+\contentsline {section}{\numberline {17.5}Validation Register}{172}{section.17.5}%
+\contentsline {chapter}{\numberline {18}Release}{174}{chapter.18}%
+\contentsline {section}{\numberline {18.1}Chapter Responsibility}{174}{section.18.1}%
+\contentsline {section}{\numberline {18.2}How to Use This Chapter}{174}{section.18.2}%
+\contentsline {section}{\numberline {18.3}Example Checklist}{174}{section.18.3}%
+\contentsline {chapter}{\numberline {A}Document Authoring Guide}{175}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Chapter Responsibility}{175}{section.A.1}%
+\contentsline {section}{\numberline {A.2}How to Use This Appendix}{175}{section.A.2}%
+\contentsline {section}{\numberline {A.3}Template Provenance}{175}{section.A.3}%
+\contentsline {section}{\numberline {A.4}AI-Assisted Authoring}{175}{section.A.4}%
+\contentsline {section}{\numberline {A.5}File Naming}{176}{section.A.5}%
+\contentsline {subsection}{\numberline {A.5.1}Document-Authoring Requirements}{176}{subsection.A.5.1}%
+\contentsline {section}{\numberline {A.6}One Responsibility per Chapter}{178}{section.A.6}%
+\contentsline {section}{\numberline {A.7}Adding a Chapter}{178}{section.A.7}%
+\contentsline {section}{\numberline {A.8}Diagram Authoring with TikZ}{179}{section.A.8}%
+\contentsline {section}{\numberline {A.9}Building the PDF}{179}{section.A.9}%
+\contentsline {subsection}{\numberline {A.9.1}Installing the Tools on macOS}{180}{subsection.A.9.1}%
+\contentsline {subsection}{\numberline {A.9.2}Installing the Tools on Windows}{180}{subsection.A.9.2}%
+\contentsline {subsection}{\numberline {A.9.3}Installing the Tools on Ubuntu or Debian Linux}{181}{subsection.A.9.3}%
+\contentsline {subsection}{\numberline {A.9.4}AI-Agent Installation}{181}{subsection.A.9.4}%
+\contentsline {subsection}{\numberline {A.9.5}Building on macOS and Linux}{182}{subsection.A.9.5}%
+\contentsline {subsection}{\numberline {A.9.6}Building with Windows PowerShell}{182}{subsection.A.9.6}%
+\contentsline {subsection}{\numberline {A.9.7}Manual Build Sequence}{182}{subsection.A.9.7}%
+\contentsline {subsection}{\numberline {A.9.8}Revised Windows Document Build}{182}{subsection.A.9.8}%
+\contentsline {subsection}{\numberline {A.9.9}Build Verification and Troubleshooting}{183}{subsection.A.9.9}%
+\contentsline {section}{\numberline {A.10}Authoring Rules}{183}{section.A.10}%
+\contentsline {section}{\numberline {A.11}Citations and Bibliography}{184}{section.A.11}%
+\contentsline {section}{\numberline {A.12}Selective Builds}{184}{section.A.12}%
+\contentsline {chapter}{\numberline {B}Embedded Systems Tailoring Profile}{185}{appendix.B}%
+\contentsline {section}{\numberline {B.1}Chapter Responsibility}{185}{section.B.1}%
+\contentsline {section}{\numberline {B.2}How to Use This Appendix}{185}{section.B.2}%
+\contentsline {section}{\numberline {B.3}Applicability}{185}{section.B.3}%
+\contentsline {section}{\numberline {B.4}Core-Chapter Tailoring Map}{186}{section.B.4}%
+\contentsline {section}{\numberline {B.5}Hardware--Software Boundary and Allocation}{187}{section.B.5}%
+\contentsline {section}{\numberline {B.6}Embedded Requirement Categories}{187}{section.B.6}%
+\contentsline {section}{\numberline {B.7}Required Architecture Views}{188}{section.B.7}%
+\contentsline {section}{\numberline {B.8}Interfaces and Protocols}{189}{section.B.8}%
+\contentsline {section}{\numberline {B.9}Resource Budgets}{190}{section.B.9}%
+\contentsline {section}{\numberline {B.10}Safety, Reliability, and Fault Management}{190}{section.B.10}%
+\contentsline {section}{\numberline {B.11}Embedded Security}{191}{section.B.11}%
+\contentsline {section}{\numberline {B.12}Toolchain and Configuration Control}{191}{section.B.12}%
+\contentsline {section}{\numberline {B.13}Embedded Verification and Validation}{191}{section.B.13}%
+\contentsline {section}{\numberline {B.14}AI Tailoring Instructions}{191}{section.B.14}%
+\contentsline {section}{\numberline {B.15}Embedded-Profile Completion Checklist}{192}{section.B.15}%
+\contentsline {chapter}{\numberline {C}AI Agent Usage Guide}{194}{appendix.C}%
+\contentsline {section}{\numberline {C.1}Chapter Responsibility}{194}{section.C.1}%
+\contentsline {section}{\numberline {C.2}How to Use This Appendix}{194}{section.C.2}%
+\contentsline {section}{\numberline {C.3}Governing Principles}{194}{section.C.3}%
+\contentsline {paragraph}{Consistent terminology.}{195}{section*.613}%
+\contentsline {paragraph}{Linked architecture references.}{195}{section*.614}%
+\contentsline {section}{\numberline {C.4}AI Quick Start}{195}{section.C.4}%
+\contentsline {section}{\numberline {C.5}Repository AI Bootstrap}{196}{section.C.5}%
+\contentsline {paragraph}{AI Skills and tasks.}{197}{section*.615}%
+\contentsline {section}{\numberline {C.6}Guide Activity}{198}{section.C.6}%
+\contentsline {section}{\numberline {C.7}AI Skills Register}{198}{section.C.7}%
+\contentsline {section}{\numberline {C.8}Task-Specific Context Packs}{202}{section.C.8}%
+\contentsline {subsection}{\numberline {C.8.1}Planning and Estimation Context}{202}{subsection.C.8.1}%
+\contentsline {subsection}{\numberline {C.8.2}Domain-Profile Context}{202}{subsection.C.8.2}%
+\contentsline {subsection}{\numberline {C.8.3}User-Story Context}{202}{subsection.C.8.3}%
+\contentsline {subsection}{\numberline {C.8.4}Requirements Context}{203}{subsection.C.8.4}%
+\contentsline {subsection}{\numberline {C.8.5}Use-Case Context}{203}{subsection.C.8.5}%
+\contentsline {subsection}{\numberline {C.8.6}Architecture Context}{203}{subsection.C.8.6}%
+\contentsline {subsection}{\numberline {C.8.7}Testing and Evidence Context}{203}{subsection.C.8.7}%
+\contentsline {subsection}{\numberline {C.8.8}Release Context}{203}{subsection.C.8.8}%
+\contentsline {subsection}{\numberline {C.8.9}Document-Authoring Context}{204}{subsection.C.8.9}%
+\contentsline {section}{\numberline {C.9}Mandatory Consistency Rules}{204}{section.C.9}%
+\contentsline {section}{\numberline {C.10}Skill-Specific Steps and Acceptance}{205}{section.C.10}%
+\contentsline {subsection}{\numberline {C.10.1}Estimate AI Work}{205}{subsection.C.10.1}%
+\contentsline {subsection}{\numberline {C.10.2}Initialize a Project}{206}{subsection.C.10.2}%
+\contentsline {subsection}{\numberline {C.10.3}Tailor an Embedded System}{206}{subsection.C.10.3}%
+\contentsline {subsection}{\numberline {C.10.4}Create Repository AI Bootstrap Files}{206}{subsection.C.10.4}%
+\contentsline {subsection}{\numberline {C.10.5}Develop User Stories}{207}{subsection.C.10.5}%
+\contentsline {subsection}{\numberline {C.10.6}Add or Change a Requirement}{207}{subsection.C.10.6}%
+\contentsline {subsection}{\numberline {C.10.7}Add or Change a Use Case}{207}{subsection.C.10.7}%
+\contentsline {subsection}{\numberline {C.10.8}Develop or Change Architecture}{208}{subsection.C.10.8}%
+\contentsline {subsection}{\numberline {C.10.9}Add Tests or Evidence}{208}{subsection.C.10.9}%
+\contentsline {subsection}{\numberline {C.10.10}Perform Verification}{208}{subsection.C.10.10}%
+\contentsline {subsection}{\numberline {C.10.11}Perform Validation}{209}{subsection.C.10.11}%
+\contentsline {subsection}{\numberline {C.10.12}Review and Prepare a Release}{209}{subsection.C.10.12}%
+\contentsline {subsection}{\numberline {C.10.13}Review Consistency}{209}{subsection.C.10.13}%
+\contentsline {subsection}{\numberline {C.10.14}Compile or Troubleshoot}{210}{subsection.C.10.14}%
+\contentsline {section}{\numberline {C.11}Example AI Requests and Prompts}{210}{section.C.11}%
+\contentsline {paragraph}{Prompt formatting.}{210}{section*.686}%
+\contentsline {subsection}{\numberline {C.11.1}Initialize the Architecture Book}{210}{subsection.C.11.1}%
+\contentsline {subsection}{\numberline {C.11.2}Tailor an Embedded System}{211}{subsection.C.11.2}%
+\contentsline {subsection}{\numberline {C.11.3}Create Repository AI Bootstrap Files}{211}{subsection.C.11.3}%
+\contentsline {subsection}{\numberline {C.11.4}Develop Requirements}{211}{subsection.C.11.4}%
+\contentsline {subsection}{\numberline {C.11.5}Develop Use Cases}{211}{subsection.C.11.5}%
+\contentsline {subsection}{\numberline {C.11.6}Develop an Architecture Decision}{212}{subsection.C.11.6}%
+\contentsline {subsection}{\numberline {C.11.7}Develop Tests and Traceability}{212}{subsection.C.11.7}%
+\contentsline {subsection}{\numberline {C.11.8}Review Release Readiness}{212}{subsection.C.11.8}%
+\contentsline {section}{\numberline {C.12}Human Decisions and Information Boundaries}{212}{section.C.12}%
+\contentsline {section}{\numberline {C.13}Completion Checklist}{213}{section.C.13}%
+\contentsline {chapter}{\numberline {D}AI-Assisted Execution Workflow}{215}{appendix.D}%
+\contentsline {section}{\numberline {D.1}Chapter Responsibility}{215}{section.D.1}%
+\contentsline {section}{\numberline {D.2}Purpose and Scope}{215}{section.D.2}%
+\contentsline {section}{\numberline {D.3}Starting the Workflow in an AI Chat}{216}{section.D.3}%
+\contentsline {subsection}{\numberline {D.3.1}Start Any Selected AI Skill}{217}{subsection.D.3.1}%
+\contentsline {subsection}{\numberline {D.3.2}Develop an Approved Change}{217}{subsection.D.3.2}%
+\contentsline {subsection}{\numberline {D.3.3}Prepare a Requirements Package}{218}{subsection.D.3.3}%
+\contentsline {subsection}{\numberline {D.3.4}Other AI Tools}{218}{subsection.D.3.4}%
+\contentsline {section}{\numberline {D.4}Plan the Selected Tasks}{219}{section.D.4}%
+\contentsline {section}{\numberline {D.5}Choose and Invoke Agents}{219}{section.D.5}%
+\contentsline {section}{\numberline {D.6}Responsibilities and Handoffs}{220}{section.D.6}%
+\contentsline {section}{\numberline {D.7}Develop, Integrate, and Verify}{221}{section.D.7}%
+\contentsline {section}{\numberline {D.8}Validate with Stakeholders}{221}{section.D.8}%
+\contentsline {section}{\numberline {D.9}Project Tailoring Checklist}{222}{section.D.9}%
+\contentsline {chapter}{\numberline {E}AI Prompt Log}{225}{appendix.E}%
+\contentsline {section}{\numberline {E.1}Chapter Responsibility}{225}{section.E.1}%
+\contentsline {section}{\numberline {E.2}How to Use This Appendix}{225}{section.E.2}%
+\contentsline {section}{\numberline {E.3}Example Record}{225}{section.E.3}%
+\contentsline {section}{\numberline {E.4}Requirement Scope or Family Extension Record}{225}{section.E.4}%
+\contentsline {section}{\numberline {E.5}Initialization Interaction}{225}{section.E.5}%
+\contentsline {section}{\numberline {E.6}Revised Build Interaction}{226}{section.E.6}%
+\contentsline {section}{\numberline {E.7}Temperature Assignment Draft Interaction}{226}{section.E.7}%
+\contentsline {section}{\numberline {E.8}User-Supplied Story Revision}{226}{section.E.8}%
+\contentsline {section}{\numberline {E.9}Title Metadata Update}{227}{section.E.9}%
+\contentsline {paragraph}{Cover status removal.}{227}{section*.687}%
+\contentsline {section}{\numberline {E.10}Planned Status and UML Update}{227}{section.E.10}%
+\contentsline {section}{\numberline {E.11}Fault Handling and Core Contract Expansion}{227}{section.E.11}%
+\contentsline {paragraph}{Organization name.}{228}{section*.688}%
+\contentsline {section}{\numberline {E.12}Five-Gap Update Interaction}{228}{section.E.12}%
+\contentsline {paragraph}{Assigned owner clarification.}{228}{section*.689}%
+\contentsline {chapter}{\numberline {F}Test Evidence}{229}{appendix.F}%
+\contentsline {section}{\numberline {F.1}Chapter Responsibility}{229}{section.F.1}%
+\contentsline {section}{\numberline {F.2}How to Use This Appendix}{229}{section.F.2}%
+\contentsline {section}{\numberline {F.3}Example Evidence Record}{229}{section.F.3}%
+\contentsline {chapter}{\numberline {G}Document History}{230}{appendix.G}%
+\contentsline {section}{\numberline {G.1}Chapter Responsibility}{230}{section.G.1}%
+\contentsline {section}{\numberline {G.2}How to Use This Appendix}{230}{section.G.2}%
+\contentsline {chapter}{Glossary}{240}{section*.690}%
+\contentsline {chapter}{Acronyms}{241}{section*.692}%
+\contentsline {chapter}{Bibliography}{242}{appendix*.694}%
+\contentsline {chapter}{Index}{244}{section*.695}%
