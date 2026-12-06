@@ -1,0 +1,14 @@
+{
+  "policy": "X official release; Y assignment; Z newly delivered PDF only",
+  "current_assignment": 3,
+  "prepared_version": "0.3.0",
+  "deliveries": [
+    {
+      "version": "0.3.0",
+      "date": "2026-12-06",
+      "filename": "spe_800ManualV0.3.0.pdf",
+      "sha256": "351e50ffa7054f80a89e99255e7a33d358fcb3fecd83208c9abae8c865e8a31c"
+    }
+  ],
+  "next_delivery_version": "0.3.1"
+}

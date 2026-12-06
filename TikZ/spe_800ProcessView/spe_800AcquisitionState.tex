@@ -1,0 +1,22 @@
+
+\begin{tikzpicture}[font=\small,s/.style={draw,rounded corners,fill=white,minimum width=3.1cm,minimum height=1.1cm,align=center},a/.style={-{Stealth[length=5pt]},line width=.65pt}]
+\node[s](idle)at(0,0){Idle};\node[s](starting)at(5.5,0){Starting};
+\node[s](requested)at(0,-3.4){StopRequested};\node[s](active)at(5.5,-3.4){Acquiring};
+\node[s](stopping)at(0,-6.9){Stopping};\node[s](stopped)at(0,-10.5){Stopped};
+\node[s,minimum height=1.8cm](fault)at(5.5,-10.5){Faulted\\\footnotesize fault latched; shutdown\\\footnotesize completion tracked separately};
+\fill(-2.5,0)circle(2.5pt);\draw[a](-2.5,0)--(idle.west);
+\draw[a](idle.east)--node[above,align=center,text width=2.0cm,fill=white,inner sep=1pt]{start\\{}[authorized]}(starting.west);
+\draw[a](starting.south)--node[right,align=left,fill=white,font=\footnotesize]{resources\\ready;\\activities\\started}(active.north);
+\draw[a](starting.west)--(2.4,0)--(2.4,-1.7)--(0,-1.7)--node[left]{stop during start}(requested.north);
+\draw[a]([yshift=2mm]active.west)--node[above,align=center,text width=2.0cm,fill=white,inner sep=1pt]{Stop\\{}[authorized]}([yshift=2mm]requested.east);
+\draw[a](active.south)--(5.5,-4.95)--node[below,align=center,fill=white]{SourceError\\/ latch fault; request stop}(1.9,-4.95)--(1.9,-3.65)--([yshift=-2.5mm]requested.east);
+\draw[a](requested.south)--node[left,align=right,fill=white]{workerEnded\\{}[sourceClosed]\\/ raw.complete()}(stopping.north);
+\draw[a](stopping.south)--node[right,align=left]{all activities ended\\{}[drained and fileClosed\\and no latched fault]}(stopped.north);
+\draw[a](stopping.east)--(5.5,-6.9)--node[right,align=left]{latched fault or\\shutdown failure\\/ report fault}(fault.north);
+\draw[a](starting.north)--(5.5,1.5)--(8,1.5)--(8,-10.5)--(fault.east);
+\node[align=center,fill=white,text width=3cm]at(7.6,2){open/config failure\\/ latch fault; request cleanup};
+\draw[a](fault.east)--(9.6,-10.5)--(9.6,3.5)--(5.5,3.5)--(starting.north);
+\node[align=center,fill=white]at(5,4.2){restart [authorized and shutdownComplete]\\/ reopen and requalify; no automatic retry};
+\draw[a](stopped.west)--(-4.1,-10.5)--node[left,rotate=90]{new session}(-4.1,0)--(idle.west);
+\node[align=left,text width=12cm]at(3.2,-13){Global fault rule: SourceError during Starting, StopRequested or Stopping latches the fault and requests or continues cleanup. No automatic retry or fault-clear restart is permitted. Shutdown completion and durability limits are defined in the accompanying prose.};
+\end{tikzpicture}

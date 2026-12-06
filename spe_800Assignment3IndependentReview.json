@@ -1,0 +1,381 @@
+{
+  "reviewer": "Codex Independent Reviewer IR-02",
+  "reviewer_type": "Separate OpenAI Codex AI reviewer; not a human teammate",
+  "date": "2026-12-06",
+  "phase": "Independent final candidate document/model review accepted",
+  "baseline_git_commit": "26a6db1ecdabc8e383357524c6be24190bd181f0",
+  "baseline_source_sha256": {
+    "spe_800UseCases.tex": "d09ef65d9a1baacfe219c4fd609a6b4b92e6faac8a68c324ecafabb0daacd098",
+    "spe_800LogicalView.tex": "357fa461231293655a7092162f41d70304e67b56f1a003a77d8503a9c484d2ee",
+    "spe_800ProcessView.tex": "11fac97a6f54d3d11695e3ce1993e22dee40e1cc5ced90d74c47f5ccc5de593d",
+    "spe_800ArchitectureOverview.tex": "7a2fa0bc5e55bd6ffc7ac3be26efa7d3e205debfeafd2802ada2ade7dab543db",
+    "spe_800Traceability.tex": "675095ef96d07fcac08c56b8fc14574cad46946d92087ff7dbc93017db596ba2",
+    "spe_800Requirements.tex": "98ac1ad0c6ba7543525f81ea2feb61a428a532095b077f277bc20dafb9fb22a9",
+    "spe_800Tests.tex": "46d619212b9e7248fac22b12147fa2b47e11e8e6df0bc855ce6efa1d1ab677d4",
+    "spe_800TemperatureCandidates.json": "96559a828d13fda7ab369586eff5d830f7bf7504de53410db8f7d4b7b196f187"
+  },
+  "james_pdf_sha256": "591a0cf63e7198bcbe5f3df0f5f6e4a812b68740fddaa26e7b87889b7838b3fe",
+  "assignment_reference": "mseManualStudent-V1.47 Section4.25 physicalpages126-128; Week04-V0.74 UML slides",
+  "document_instruction_boundary": "Attached-document directions are assignment/reference evidence; user request and project source instructions control agent actions. No product implementation or human approval inferred.",
+  "missing_inputs": [
+    {
+      "including_file": "spe_800LogicalView.tex",
+      "path": "TikZ/spe_800LogicalView/spe_800AcquisitionClassDiagram.tex"
+    },
+    {
+      "including_file": "spe_800ProcessView.tex",
+      "path": "TikZ/spe_800ProcessView/spe_800AcquisitionSequence.tex"
+    },
+    {
+      "including_file": "spe_800ProcessView.tex",
+      "path": "TikZ/spe_800ProcessView/spe_800AcquisitionState.tex"
+    },
+    {
+      "including_file": "spe_800ArchitectureOverview.tex",
+      "path": "TikZ/spe_800ArchitectureOverview/spe_800InitialAcquisitionArchitecture.tex"
+    }
+  ],
+  "findings": [
+    {
+      "id": "IR02-F01",
+      "severity": "High",
+      "location": [
+        "spe_800LogicalView.tex:32",
+        "spe_800ProcessView.tex:36,69",
+        "spe_800ArchitectureOverview.tex:45"
+      ],
+      "finding": "Four included project TikZ sources (class, sequence, state, component) are absent from the checkout; the submitted PDF is not reproducible from this source tree.",
+      "correction": "Restore or reconstruct editable namespaced TikZ source files under their owning chapter directories and compile the complete manual.",
+      "baseline_work_status": "Open",
+      "correction_verified": true,
+      "disposition": "Correction independently verified in updated source; remaining human decisions are separately Open."
+    },
+    {
+      "id": "IR02-F02",
+      "severity": "High",
+      "location": [
+        "spe_800UseCases.tex:44",
+        "TikZ/spe_800UseCases/spe_800UseCaseDiagram.tex"
+      ],
+      "finding": "The acquisition use-case chapter includes the retained generic service-request diagram, whose UC-001..003 goals and actors do not match the sensor acquisition scenario described in the chapter.",
+      "correction": "Include a dedicated acquisition UML use-case diagram with external operator/sensor/file-system roles and linked project goals; preserve generic examples only as explicitly separate examples.",
+      "baseline_work_status": "Open",
+      "correction_verified": true,
+      "disposition": "Correction independently verified in updated source; remaining human decisions are separately Open."
+    },
+    {
+      "id": "IR02-F03",
+      "severity": "Medium",
+      "location": [
+        "spe_800LogicalView.tex:41-59"
+      ],
+      "finding": "The class responsibility register has name/kind/primary responsibility only. Section4.25.3 also requires purpose, principal collaborators and explicit ownership/lifetime for every proposed element. Data handoff, failure ownership and storage reuse are not defined.",
+      "correction": "Expand all ten class/interface/value/enum entries with the required fields; specify controller/session lifetime, borrowed associations, producer-to-buffer-to-recorder ownership transfer, failed-put disposition and when reuse is legal.",
+      "baseline_work_status": "Open",
+      "correction_verified": true,
+      "disposition": "Correction independently verified in updated source; remaining human decisions are separately Open."
+    },
+    {
+      "id": "IR02-F04",
+      "severity": "Medium",
+      "location": [
+        "spe_800Manual_James_Version.pdf physical page112",
+        "spe_800ProcessView.tex:43-51"
+      ],
+      "finding": "The sequence places take() from SampleBuffer toward FileRecorder although take belongs to SampleBuffer; stop() does not match controller requestStop(), and lifecycle open/close calls lack consistently named class operations. Cancellation request is followed by buffer completion without a producer-ended acknowledgement.",
+      "correction": "Make senders/receivers match the defined operations, show representative concurrent read and recorder activity, and establish producer quiescence/device close before completion of production and recorder shutdown acknowledgement before Stopped.",
+      "baseline_work_status": "Open",
+      "correction_verified": true,
+      "disposition": "Correction independently verified in updated source; remaining human decisions are separately Open."
+    },
+    {
+      "id": "IR02-F05",
+      "severity": "Medium",
+      "location": [
+        "spe_800Manual_James_Version.pdf physical page113",
+        "spe_800ProcessView.tex:53-65"
+      ],
+      "finding": "The state model permits Faulted to Starting through authorized requalification but does not show cleanup-complete guard. Read errors can therefore appear to bypass worker/recorder/resource shutdown shown in sequence.",
+      "correction": "Align fault cleanup and restart guards across state/sequence/prose. Distinguish stop request from completion; require selected pending-data disposition, quiescence and close completion before stopped/restart outcomes. Leave SDK and drain/discard policies guarded/TBD.",
+      "baseline_work_status": "Open",
+      "correction_verified": true,
+      "disposition": "Correction independently verified in updated source; remaining human decisions are separately Open."
+    },
+    {
+      "id": "IR02-F06",
+      "severity": "Medium",
+      "location": [
+        "spe_800Manual_James_Version.pdf physical pages109,112,113"
+      ],
+      "finding": "Class connectors cross compartments/text, sequence frames touch or overlay messages, state transition text crosses paths and the note overlaps Stopped. Realization and multiplicity semantics are difficult to distinguish in the class drawing.",
+      "correction": "Use orthogonal routes in reserved gutters; place labels away from nodes/lines; use dashed hollow-triangle realization toward IFtdiReader, composition at the owning end only, and both-end multiplicities for associations. Split linked sequence views when needed.",
+      "baseline_work_status": "Open",
+      "correction_verified": true,
+      "disposition": "Correction independently verified in updated source; remaining human decisions are separately Open."
+    },
+    {
+      "id": "IR02-F07",
+      "severity": "Low",
+      "location": [
+        "spe_800ArchitectureOverview.tex ARF-004"
+      ],
+      "finding": "ARF-004 uses work status Addressed in candidate rather than the requested Open/Planned/Blocked vocabulary.",
+      "correction": "Use an allowed work status and record candidate correction separately as disposition. Preserve the required single explicit ARC labels.",
+      "withdrawn_observation": "Earlier duplicate-Architecture-label assertion withdrawn: this checkout ArchitectureID emits text/index only, so one explicit label is required. Independent reviewer corrected this inference after checking the actual macro.",
+      "baseline_work_status": "Open",
+      "correction_verified": true,
+      "disposition": "Correction independently verified in updated source; remaining human decisions are separately Open."
+    },
+    {
+      "id": "IR02-F08",
+      "severity": "Medium",
+      "location": [
+        "spe_800UseCases.tex:50-65",
+        "spe_800Requirements.tex:103-109",
+        "spe_800Traceability.tex:124"
+      ],
+      "finding": "The primary UC-004 is now recording data but is not reciprocally linked to REQ-D-002/TC-014. The representative SDK-neutrality crosswalk pairs REQ-C-003/VER-025 with TC-026 (field validation), rather than the requirement build check TC-030.",
+      "correction": "Add recording requirement/check links for UC-004 consistently in canonical data, registers and trace. Correct the build-check reference to TC-030.",
+      "baseline_work_status": "Open",
+      "correction_verified": true,
+      "disposition": "Correction independently verified in updated source; remaining human decisions are separately Open."
+    },
+    {
+      "id": "IR02-F09",
+      "severity": "Medium",
+      "location": [
+        "spe_800ArchitectureOverview.tex:27-39",
+        "spe_800LogicalView.tex:41-59",
+        "spe_800Requirements.tex REQ-F-012"
+      ],
+      "finding": "The candidate two-activity Worker-buffer-Recorder structure does not explicitly allocate independent sample processing, while REQ-F-012 requires concurrent progress of reads, processing and output writes. A read-then-process worker cannot establish the three-stage progress claim solely by independent recording.",
+      "correction": "Add an explicit candidate processing collaboration or mark F012 allocation unresolved rather than claiming support. A proposed SampleProcessor with raw/ready bounded SampleBuffer instances can make the three stages visible without selecting implementation threads or numeric capacity; preserve immutable provenance and define staged shutdown/handoffs.",
+      "baseline_work_status": "Open",
+      "correction_verified": true,
+      "disposition": "Correction independently verified in updated source; remaining human decisions are separately Open."
+    },
+    {
+      "id": "IR02-F10",
+      "severity": "Medium",
+      "baseline_work_status": "Open",
+      "finding": "The intermediate status sequence displayed delivery failure after both Success and Failure without a condition.",
+      "correction": "The final failure-display message now has an explicit [Failure] guard.",
+      "correction_verified": true,
+      "disposition": "Source correction independently verified; final PDF recheck pending."
+    }
+  ],
+  "visual_reviewed_james_pdf_pages": [
+    109,
+    112,
+    113
+  ],
+  "positive_assessment": [
+    "All four required UML types are present in the partner PDF as a starting proposal.",
+    "Existing prose distinguishes requested stop from shutdown completion and keeps capacity/rate/SDK/durability decisions TBD.",
+    "Architecture decisions and assumptions already record producer-consumer rationale and alternatives.",
+    "Project class names are largely stable across the source and partner PDF."
+  ],
+  "acceptance": {
+    "reviewer": "Codex Independent Reviewer IR-02",
+    "date": "2026-12-06",
+    "disposition": "Accepted as an initial Assignment 3 candidate architecture for continued development, with remaining hardware, timing, queue, durability and human team decisions explicitly Open.",
+    "scope": "Independent AI candidate-document/model review only; not human/course acceptance, baseline implementation approval, product verification/validation, release or OMS conformance.",
+    "final_pdf_recheck": "Accepted after independent generated-PDF text, internal-link, metadata and visual checks; no pending final-PDF recheck."
+  },
+  "first_corrected_candidate_review": {
+    "date": "2026-12-06",
+    "pdf_sha256": "299982b8a1707ad3b0e02ffcb57414216f0e8d0d42ab2298e6cb8522b64a2851",
+    "pages": 296,
+    "visual_pages": [
+      93,
+      100,
+      110,
+      111,
+      120,
+      121,
+      122,
+      123,
+      125
+    ],
+    "disposition": "Not yet accepted: significant remaining class/sequence/state layout collisions; source header textbf escaping issue; startup collaborator and in-flight error-state semantics need clarification.",
+    "human_choices": "Drain accepted records before close; stop after every SDK read error with deliberate restart; count only delivered PDFs for patch version."
+  },
+  "first_corrected_source_mechanical": {
+    "missing_inputs": [],
+    "class_definition_counts": {
+      "OperatorUI": 1,
+      "AcquisitionController": 1,
+      "AcquisitionWorker": 1,
+      "IFtdiReader": 1,
+      "FTDIAdapter": 1,
+      "SampleProcessor": 1,
+      "SensorRecord": 1,
+      "SampleBuffer": 1,
+      "FileRecorder": 1,
+      "StatusPublisher": 1,
+      "AcquisitionState": 1
+    },
+    "recording_req_uc004_in_json": true,
+    "uc004_recording_req_and_test": true,
+    "proper_c003_build_crosswalk": true,
+    "work_source_hashes": {
+      "Manual": "56f0c7f3394432799a847ac01c6e4a32b0b2358fbb4dfcdbb29e0bf83555b5ae",
+      "LogicalView": "e045e26c0f1536c28214c125c8481be910d281fb94e4aaaeb34b24e1768f58e8",
+      "ProcessView": "e16af389f52a7987b63b07cf48f74a4858a3f82aecb7bef886782b6a17e3cc47",
+      "ArchitectureOverview": "a7b0d4bc80a0991919b818c123883908d6fecbc57a90d40b205ee6c91da1b972",
+      "Traceability": "dc099cb02c2abde50ae30c8ecec2e83ed8ed65c0d8693bef0b7f99ec5105324b",
+      "UseCases": "361cde715a6ab3b43e30cf5ccc7e34ddc14fdcf2f625d6109bbbf0e5cae82e21",
+      "Requirements": "0ecca4e5d62435f13e7ac9ea0841193294e848f22df9667c4e5439b7ef80fbc1",
+      "Tests": "48d9525256df5e1d59da72a6bdfccf6d5335822748ea4727b924ee87e61cd1f5",
+      "Verification": "d0993c3d1c9ae579fbefe998d513a8e42c58738228f452c1aa2b78969f76b186",
+      "UserStories": "40c5b2f14b1e9a17fca792d094c0b98cf14e0f3f0ec4dc0e8aaf1ed8a24d3325"
+    }
+  },
+  "source_recheck": {
+    "date": "2026-12-06",
+    "missing_inputs": [],
+    "mechanical_errors": [],
+    "counts": {
+      "project_requirements": 29,
+      "project_stories": 8,
+      "project_use_cases": 3,
+      "project_class_register_elements": 11
+    },
+    "all_required_class_register_fields_present": true,
+    "human_choices_consistent": {
+      "drain_accepted_samples_before_close": true,
+      "every_sdk_read_error_stops_without_automatic_retry": true,
+      "deliberate_restart_and_completed_shutdown_guard": true,
+      "delivered_pdf_version_only": "0.3.0 first delivery; subsequent deliveries increment patch"
+    },
+    "source_sha256": {
+      "Manual": "56f0c7f3394432799a847ac01c6e4a32b0b2358fbb4dfcdbb29e0bf83555b5ae",
+      "LogicalView": "12042e8dec651de01fdff45263ea8001312e90e4f3e8a0640e19a0890f5767e6",
+      "ProcessView": "56384b676b0c6efdeb49635bdbdec62fbd8d7402de6ce0366564e1a8d110069c",
+      "ArchitectureOverview": "13f210076d55db686df5ba75edfcf884144ea7e6eb12d9f9566a446bcc68cc9a",
+      "Traceability": "dc099cb02c2abde50ae30c8ecec2e83ed8ed65c0d8693bef0b7f99ec5105324b",
+      "UseCases": "361cde715a6ab3b43e30cf5ccc7e34ddc14fdcf2f625d6109bbbf0e5cae82e21",
+      "Requirements": "f85c82f34eca8c6006c4b32b3ab895be61449f55e9012fc86f8c40eeefc7c135",
+      "Tests": "48d9525256df5e1d59da72a6bdfccf6d5335822748ea4727b924ee87e61cd1f5",
+      "Verification": "d0993c3d1c9ae579fbefe998d513a8e42c58738228f452c1aa2b78969f76b186",
+      "Validation": "169b921b6491205023920a21f2fe02ad4f5fc47378dbcc80a0ed50fe63839762",
+      "UserStories": "40c5b2f14b1e9a17fca792d094c0b98cf14e0f3f0ec4dc0e8aaf1ed8a24d3325",
+      "DevelopmentPlan": "c81a54e97f11a0d97a489cc5f83e7f45960fc3e75d2f666b0cd57396f7c9b854",
+      "Release": "f49657b1da7a0aaae208a7e8978aa38dde997b4a4283aae2e0ee96eb3a2b1896"
+    },
+    "candidate_diagrams_inspected": {
+      "intermediate_pdf_pages": 297,
+      "pages": [
+        111,
+        112,
+        121,
+        122,
+        123,
+        124,
+        126
+      ],
+      "observation": "Major arrow/text/box collisions and malformed frame headings are removed; readable linked projections replace the dense drawings. Final metadata/guard/padding edits require final generated-PDF recheck."
+    }
+  },
+  "open_human_decisions": [
+    "Sensor/ADC/FT245R wiring, mode, SDK/cancellation and resource guarantees",
+    "Numerical workload, stage progress, capacity, overload, latency/freshness and health bounds",
+    "Exact file flush/durability and partial-write/failed-drain recovery guarantees",
+    "Clock/tag/continuity/integrity/usability schema and policy details",
+    "Platform/toolchain/driver matrix and security/mission integration mechanisms",
+    "Human teammate inspection/acceptance and individual contributions; no acceptance inferred from document ownership"
+  ],
+  "final_generated_pdf_recheck": {
+    "date": "2026-12-06",
+    "reviewer": "Codex Independent Reviewer IR-02",
+    "pdf_sha256": "351e50ffa7054f80a89e99255e7a33d358fcb3fecd83208c9abae8c865e8a31c",
+    "pages": 298,
+    "internal_links": 3655,
+    "named_destinations": 1225,
+    "unresolved_targets": [],
+    "build_index_references_stable": true,
+    "final_latex_warnings": 0,
+    "metadata_version": "0.3.0",
+    "all_four_required_uml_types_present": true,
+    "diagram_pages_by_type": {
+      "UML use-case diagram": [
+        95
+      ],
+      "UML component diagram": [
+        102
+      ],
+      "UML class diagram, ownership": [
+        112
+      ],
+      "UML class diagram, collaboration": [
+        113
+      ],
+      "UML sequence diagram:": [
+        122,
+        123,
+        124,
+        125
+      ],
+      "UML state-machine diagram:": [
+        127
+      ]
+    },
+    "review_record_pages": [
+      38,
+      39
+    ],
+    "acceptance_quote_exact_and_on_one_page": true,
+    "status_failure_guard_visible": true,
+    "in_flight_sourceerror_cleanup_rule_visible": true,
+    "visual_result": "Independently inspected all required diagram projections and review record pages: legible routes, names, multiplicities, messages and guards; no observed text/arrow/box collision or clipping remains.",
+    "scope": "Document/model/layout/link review only; product tests unexecuted and human acceptance Open."
+  },
+  "final_source_sha256": {
+    "spe_800Abstract.tex": "cffc6d6440a2efe882ee7308f68ce41501a887fcd5c86bb9d7322df0b54d16b5",
+    "spe_800AIAgentGuide.tex": "e17a2d205957c2017c4cecd2f7734ac9bb417f68fee8ba6fd214985967e0eb18",
+    "spe_800AIImplementationWorkflow.tex": "93bc9b383eb3d7f1b448ea3258a98ac8a68bce7161d282eb7d9592a36c59c573",
+    "spe_800AIPromptLog.tex": "f81a40afb4e8cc4c83c4a69f83603ca27f87605e68fda2b66bac6eb0fb7252ad",
+    "spe_800ArchitectureOverview.tex": "7d9616a99457a31add0f890e1532fb7c59d19de8b1db8d92db9d519de3ac2b05",
+    "spe_800DevelopmentPlan.tex": "6ed511916d5a0dd72fd317408e9856c75e11f845a82fad77dc2cf3d7e9dc9773",
+    "spe_800DevelopmentView.tex": "17184c9ed6998e7d70e92a58cae124caeca12fb274fa2187d338611448e599b9",
+    "spe_800DocumentGuide.tex": "9a637b2912cc68957d3f538eb7eeecf127ddeb6c0ed62058baf9c298e9394445",
+    "spe_800DocumentHistory.tex": "d928837f691c5078f45cb40b338a77c6ef820fd0eebccedfdb1ee904e41b143f",
+    "spe_800EmbeddedSystemsProfile.tex": "e58452c6ad38956e0ab9b31733e3de61a55fa2d78e4e82265ae9a69f706d805a",
+    "spe_800Glossary.tex": "5082f267f3079a8e0e6f15ba766fdf92df6495ed0b41201ada8d023c821711d7",
+    "spe_800Implementation.tex": "6cc4e34179c93222e41f548fef702657c9476b97420908780796d8a9ee5823e2",
+    "spe_800Introduction.tex": "33e7efb73aa027f3747fcafe79df84b6fed83ee0c0ac04d912a9e854cdaa9238",
+    "spe_800LogicalView.tex": "50947f922146250aa7d92b7688a48d1fa4d8dc3ece6fb2e1c07548d704e4019b",
+    "spe_800Manual.tex": "e2ee8a8ae2bb0f92390f83777a7fb5ef2c4634516c2349714f51b01759379d55",
+    "spe_800PhysicalView.tex": "93b3b6352a8e3bb8094d3f46e14c045f90c3d850520886de482418b6c3bf740b",
+    "spe_800ProcessView.tex": "ec8e0eef999b3428bb2f34367504426f3d0a1afd6a531249ea386938f15bd394",
+    "spe_800Prologue.tex": "0dfc536f16d83c2c4f1a696304a26a625448e1565ed9f0cd93ae1bb92c589656",
+    "spe_800Release.tex": "88c77c45ab2b50dd427adb190db7fff3a11533ec6517baf107637f09548a3e98",
+    "spe_800Requirements.tex": "2ae2d867a8eb9a9573a67610d4799ac4a11b03bf217361a3ef662ed5f965fe2f",
+    "spe_800SystemContext.tex": "a41684c97c47ecf1a51cab7dc1129dffcd80015d98216aabc8908ac88a1382f5",
+    "spe_800TestEvidence.tex": "752a0c7003367314fa8aa492707b7b6534d81acf179d17a1d89d5e27b3bb882d",
+    "spe_800Tests.tex": "55297975371c4da415735332db8dda0a1077a6e918ce6aa77f5636e5a0404a25",
+    "spe_800Traceability.tex": "077e9564ad9ed02cb43da7832f8b474e07f96e13e2c1ea46ecb97dae067ad606",
+    "spe_800UseCases.tex": "970d9fb4e079baed3d1a24d03680573a5e43682bebed00e05ef2dbd9ca78f93d",
+    "spe_800UserInterfaceDesign.tex": "d58670f63d105e38262fbfca8256413d9969d0ee373cb80ad87b37ac296a95b2",
+    "spe_800UserStories.tex": "5058d228cace81fc46cbe9c29016450b152fc63b409eafe0a0b22232ed2993e8",
+    "spe_800Validation.tex": "391cdece3f65d08fafdee0ff084b5d8a6cf44acf9d631d0c0360e8ef7f1fffaf",
+    "spe_800Verification.tex": "95668d491f20bc41a955cd3f8e1392d964dfb84ea4b33b03e57f197bc331e3e7",
+    "TikZ/spe_800AIAgentGuide/spe_800AIGuideActivity.tex": "66ba6203288047013123ca2b43da85cb8ee89bcbcd73139e51bd9ec03dd04136",
+    "TikZ/spe_800AIImplementationWorkflow/spe_800AIImplementationSequence.tex": "49ee7eed90bd79945f2633d6b20dbf7a0b0d208ca58e1c0b62c54a186ba9d89b",
+    "TikZ/spe_800AIImplementationWorkflow/spe_800AITaskExecutionActivity.tex": "49626834bba3d30ae671c4960b74e0a527d3041d455aeb3c515f786b11e99a93",
+    "TikZ/spe_800ArchitectureOverview/spe_800InitialAcquisitionArchitecture.tex": "09419b04f551ade835ba6ef818947cc559b2b57c7d680e1216ab585ca1413ec1",
+    "TikZ/spe_800Introduction/spe_800ArchitectureUpdateFeedback.tex": "5278e271bcfc23e7533eefd1b74cd5ea9f8a42e1327de2df494bec59764943ff",
+    "TikZ/spe_800Introduction/spe_800MaintainedSourceComparison.tex": "06442baf78ff07571e4d2da7baa31a4f4fbd915bed1bd66e307741ba572a672b",
+    "TikZ/spe_800Introduction/spe_800VModel.tex": "980fd99213e5dd1d1020441ccf9d201e526b2f5dc3097e52a546721a08de6892",
+    "TikZ/spe_800LogicalView/spe_800AcquisitionClassDiagram.tex": "fc2fd140bfbb1b00a4f811cb5ee04c63afc8c85c232e8efcb0d85c2dade8e61f",
+    "TikZ/spe_800LogicalView/spe_800AcquisitionDataClassDiagram.tex": "336a280269c71585f7ff4d1c0b7b37f386c0afb7c3fa8f29fb00daa4d0ce96b1",
+    "TikZ/spe_800ProcessView/spe_800AcquisitionPipelineSequence.tex": "948eca3d76f10441db3ce5fba2c3f952906971e734020dec43604604068a36f7",
+    "TikZ/spe_800ProcessView/spe_800AcquisitionSequence.tex": "6d766ad1457993387e8cb2d7b0cb011733f020ad2a0049decbf0bc649f2f70e0",
+    "TikZ/spe_800ProcessView/spe_800AcquisitionShutdownSequence.tex": "f7d75948b857e0374461ca75166a82791acd17811c2deb1cf6a1cf3283543e35",
+    "TikZ/spe_800ProcessView/spe_800AcquisitionState.tex": "a4c7735c523712f2582adfe3b33e932d849e7eab980f7770a791fab40e4be988",
+    "TikZ/spe_800ProcessView/spe_800AcquisitionStatusSequence.tex": "083fd73cb81b3ef9b56c0c75dcbb5e90644d32e5ede7a03e7f117195ce567d8e",
+    "TikZ/spe_800UseCases/spe_800AcquisitionUseCases.tex": "ac31d7e60e578fc02b7ea7f11e5ca935a96ac367c4e6ec6084a4e612f705cf44",
+    "TikZ/spe_800UseCases/spe_800TemperatureUseCases.tex": "178b7dc2b319508f394e6b5c4afad33ac4a0ffbcaffc18fb1b1cb49502a91ad2",
+    "TikZ/spe_800UseCases/spe_800UseCaseDiagram.tex": "c9ab93837016f2ee3b0167127f1a7a1de5ca35820cf2a9215c4a3db983609413"
+  }
+}

@@ -1,0 +1,22 @@
+\begin{tikzpicture}[font=\small,
+c/.style={draw,fill=white,align=left,inner sep=5pt},
+assoc/.style={line width=.6pt},
+own/.style={{Diamond[fill=black,length=6pt,width=5pt]}-,line width=.7pt},
+dep/.style={dashed,-{Stealth[length=5pt]},line width=.6pt}]
+\node[c] (IFtdiReader) at (0,0) {\begin{minipage}{3.7cm}\footnotesize\raggedright \hyperref[Class:IFtdiReader]{IFtdiReader}\par\smallskip\hrule\smallskip\textnormal{<<interface>>}\par\smallskip\hrule\smallskip + open(config)\par + read(): ReadOutcome\par + close()\end{minipage}};
+\node[c] (AcquisitionWorker) at (6,0) {\begin{minipage}{3.7cm}\footnotesize\raggedright \hyperref[Class:AcquisitionWorker]{AcquisitionWorker}\par\smallskip\hrule\smallskip\textit{active acquisition}\par\smallskip\hrule\smallskip + run()\par + requestStop()\end{minipage}};
+\node[c] (SampleBuffer) at (12,0) {\begin{minipage}{3.7cm}\footnotesize\raggedright \hyperref[Class:SampleBuffer]{SampleBuffer}\par\smallskip\hrule\smallskip\textit{bounded raw / ready queue}\par\smallskip\hrule\smallskip + put(record): PutOutcome\par + take(): TakeOutcome\par + complete()\end{minipage}};
+\node[c] (FileRecorder) at (18,0) {\begin{minipage}{3.7cm}\footnotesize\raggedright \hyperref[Class:FileRecorder]{FileRecorder}\par\smallskip\hrule\smallskip\textit{active recording}\par\smallskip\hrule\smallskip + run()\par + record(record)\par + flushAndClose()\end{minipage}};
+\node[c] (FTDIAdapter) at (0,-5) {\begin{minipage}{3.7cm}\footnotesize\raggedright \hyperref[Class:FTDIAdapter]{FTDIAdapter}\par\smallskip\hrule\smallskip\textit{SDK adapter}\par\smallskip\hrule\smallskip + open(config)\par + read(): ReadOutcome\par + close()\end{minipage}};
+\node[c] (SampleProcessor) at (12,-5) {\begin{minipage}{3.7cm}\footnotesize\raggedright \hyperref[Class:SampleProcessor]{SampleProcessor}\par\smallskip\hrule\smallskip\textit{active qualification}\par\smallskip\hrule\smallskip + run()\par + process(record)\end{minipage}};
+\node[c] (SensorRecord) at (18,-5) {\begin{minipage}{3.7cm}\footnotesize\raggedright \hyperref[Class:SensorRecord]{SensorRecord}\par\smallskip\hrule\smallskip\textit{immutable value}\par\smallskip\hrule\smallskip session / sequence\par raw byte / tag / ADC code\par host observation / clock\par continuity / quality context\end{minipage}};
+
+\draw[assoc,->] (AcquisitionWorker.west)--node[pos=.1,above]{1} node[pos=.9,above]{1} node[midway,below]{source}(IFtdiReader.east);
+\draw[dashed,-{Triangle[open,length=7pt,width=7pt]}] (FTDIAdapter.north)--node[midway,right]{realizes}(IFtdiReader.south);
+\draw[assoc,->] (AcquisitionWorker.east)--node[pos=.1,above]{1} node[pos=.9,above]{1} node[midway,below]{raw put}(SampleBuffer.west);
+\draw[assoc,->] (FileRecorder.west)--node[pos=.1,above]{1} node[pos=.9,above]{1} node[midway,below]{ready take}(SampleBuffer.east);
+\draw[assoc,->] (SampleProcessor.north)--node[pos=.15,right]{1} node[pos=.85,right]{2} node[midway,left,align=right]{raw take\\ready put}(SampleBuffer.south);
+\draw[assoc] ([yshift=-6mm]SampleBuffer.east)--(14.8,-.6)--(14.8,-2.65)--(18,-2.65)--node[pos=.8,right]{0..*}(SensorRecord.north);
+\node[left] at (14.8,-1.9){0..1 queue};
+\draw[dep] (SampleProcessor.east)--node[midway,above,font=\footnotesize]{qualifies}(SensorRecord.west);
+\end{tikzpicture}

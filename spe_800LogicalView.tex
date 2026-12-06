@@ -19,52 +19,169 @@ Define the concepts, classes, interfaces, and responsibilities of the design.
 Model the domain concepts, responsibilities, relationships, data ownership, and invariants without committing to code-level structure. Use a class, entity, or conceptual diagram where useful. For every class and interface in a class diagram, list its primary responsibility in a titled and labeled register, as required by \hyperref[Requirement:DOCCLASS001]{DOC-CLASS-001}. Reference that register from the logical view and keep it synchronized with the diagram. Under \hyperref[Requirement:DOCLINK001]{DOC-LINK-001}, give each class or interface row a stable label and link class names in diagrams and prose to that row.
 \section{Proposed Acquisition Class Model}
 \label{Section:AcquisitionClassModel}
-Figure~\ref{Figure:AcquisitionClassDiagram} is the initial UML class view.
-It shows dependency and ownership relationships only; it does not prescribe
-language-level inheritance. Every class or interface shown is defined exactly
-once in \hyperref[Table:AcquisitionClassResponsibilities]{the class
-responsibility register}.
+The initial UML class model has two linked projections: session ownership and
+source/data collaboration. This avoids routing all edges through one dense
+picture. Class names link to their sole definitions in
+\hyperref[Table:AcquisitionClassResponsibilities]{the responsibility register}.
+The candidate SampleProcessor role makes the processing activity required by
+\RequirementRef{REQ-F-012} explicit; it is an allocation, not an approved
+thread count or implementation language. The original ten names are retained.
 
-\begin{figure}[H]
-  \centering
-  \input{TikZ/spe_800LogicalView/spe_800AcquisitionClassDiagram.tex}
-  \caption[UML class diagram]{UML class diagram (stable label Figure:AcquisitionClassDiagram): which responsibilities, operations, ownership boundaries, and multiplicities support concurrent acquisition and recording?}
-  \label{Figure:AcquisitionClassDiagram}
-\end{figure}
+\begin{landscape}
+\begin{figure}[p]\centering
+\resizebox{.93\linewidth}{!}{\input{TikZ/spe_800LogicalView/spe_800AcquisitionClassDiagram.tex}}
+\caption[UML class diagram: ownership]{UML class diagram, ownership projection: who controls session lifetime and which parts may exist?}
+\label{Figure:AcquisitionClassDiagram}\end{figure}
+\end{landscape}
+\begin{landscape}
+\begin{figure}[p]\centering
+\resizebox{.98\linewidth}{!}{\input{TikZ/spe_800LogicalView/spe_800AcquisitionDataClassDiagram.tex}}
+\caption[UML class diagram: source and data]{UML class diagram, collaboration projection: how do source realization, typed outcomes and immutable records cross the raw/ready queue boundaries?}
+\label{Figure:AcquisitionDataClassDiagram}\end{figure}
+\end{landscape}
 
-{\small
-\begin{tabularx}{\linewidth}{L{3.8cm}L{2.1cm}Y}
-\caption{Acquisition class responsibility register\label{Table:AcquisitionClassResponsibilities}}\\
+\section{Class Responsibility Register}
+\label{Section:AcquisitionClassResponsibilities}
+Each class/interface has one definition below. Multiplicities are candidate
+structural choices: one session worker, processor and recorder, with distinct
+raw and ready buffers when prepared. They are not queue capacities. The
+controller owns session-part lifetime; ordinary buffer associations are borrowed
+access and do not imply ownership. Publisher/UI application objects outlive
+their borrowed session references. Numerical capacities remain TBD.
+\begin{tabularx}{\linewidth}{L{4.4cm}Y}
+\caption{Class responsibility register index\label{Table:AcquisitionClassResponsibilities}}\\
+\toprule Element & Definition role\\\midrule
+\hyperref[Class:OperatorUI]{OperatorUI} & Operator boundary\\
+\hyperref[Class:AcquisitionController]{AcquisitionController} & Session lifecycle coordinator\\
+\hyperref[Class:AcquisitionWorker]{AcquisitionWorker} & Independent acquisition activity\\
+\hyperref[Class:IFtdiReader]{IFtdiReader} & SDK-neutral source interface\\
+\hyperref[Class:FTDIAdapter]{FTDIAdapter} & SDK-specific source implementation\\
+\hyperref[Class:SampleProcessor]{SampleProcessor} & Independent qualification activity\\
+\hyperref[Class:SensorRecord]{SensorRecord} & Immutable observation/provenance value\\
+\hyperref[Class:SampleBuffer]{SampleBuffer} & Bounded raw/ready queue class\\
+\hyperref[Class:FileRecorder]{FileRecorder} & Independent Writer/file-sink activity\\
+\hyperref[Class:StatusPublisher]{StatusPublisher} & Independent health/status service\\
+\hyperref[Class:AcquisitionState]{AcquisitionState} & Lifecycle enumeration\\
+\bottomrule\end{tabularx}
+\Needspace{.48\textheight}
+\subsection{OperatorUI}
+\begin{tabularx}{\linewidth}{L{3.2cm}Y}
+\caption{OperatorUI responsibilities\label{Class:OperatorUI}}\\
 \toprule
-Class or interface & Kind & Primary responsibility\\
-\midrule
-\phantomsection\label{Class:OperatorUI}\hyperref[Class:OperatorUI]{\textit{OperatorUI}} & Boundary & Accept Start and Stop commands and render the latest lifecycle, recording and diagnostic status without owning worker state.\\
-\phantomsection\label{Class:AcquisitionController}\hyperref[Class:AcquisitionController]{\textit{AcquisitionController}} & Coord. & Own the session lifecycle, validate commands, coordinate worker shutdown and translate worker outcomes into application status.\\
-\phantomsection\label{Class:AcquisitionWorker}\hyperref[Class:AcquisitionWorker]{\textit{AcquisitionWorker}} & Active component & Repeatedly obtain source outcomes and publish complete immutable records to the buffer while responding to stop and cancellation requests.\\
-\phantomsection\label{Class:IFtdiReader}\hyperref[Class:IFtdiReader]{\textit{IFtdiReader}} & Interface & Define the SDK-neutral source contract and distinguish a record, no data yet, source error, end of input and cancellation.\\
-\phantomsection\label{Class:FTDIAdapter}\hyperref[Class:FTDIAdapter]{\textit{FTDIAdapter}} & Adapter & Encapsulate FTDI SDK handles, calls and error codes and map them to the \hyperref[Class:IFtdiReader]{IFtdiReader} contract.\\
-\phantomsection\label{Class:SensorRecord}\hyperref[Class:SensorRecord]{\textit{SensorRecord}} & Value object & Carry the immutable raw/decoded sample content and provenance required by the approved record contract.\\
-\phantomsection\label{Class:SampleBuffer}\hyperref[Class:SampleBuffer]{\textit{SampleBuffer}} & Queue & Provide bounded, thread-safe ordering between acquisition and recording and expose capacity/overflow disposition.\\
-\phantomsection\label{Class:FileRecorder}\hyperref[Class:FileRecorder]{\textit{FileRecorder}} & Active component & Consume buffered records, write the session file, report accepted/written/failed outcomes and close the file in the selected stop policy.\\
-\phantomsection\label{Class:StatusPublisher}\hyperref[Class:StatusPublisher]{\textit{StatusPublisher}} & Publisher & Publish lifecycle, progress, buffer and diagnostic snapshots to the UI and configured status consumer independently of sample delivery.\\
-\phantomsection\label{Class:AcquisitionState}\hyperref[Class:AcquisitionState]{\textit{AcquisitionState}} & Enum & Name the externally observable lifecycle states (Idle, Starting, Acquiring, StopRequested, Stopping, Stopped and Faulted) and prevent ambiguous transitions such as reporting Stopped before shutdown completion.\\
-\bottomrule
-\end{tabularx}\par}
+Name / purpose & \hyperref[Class:OperatorUI]{OperatorUI}; Boundary for operator intent and observation.\\
+Responsibilities & Submit authorized Start/Stop requests; display independent status and diagnostics; do not own worker lifecycle.\\
+Principal collaborators & \hyperref[Class:AcquisitionController]{AcquisitionController}, \hyperref[Class:StatusPublisher]{StatusPublisher}\\
+Ownership / lifetime & Created by application startup and released at application exit. Borrows controller/publisher; owns no queued samples.\\
+\bottomrule\end{tabularx}
+\Needspace{.48\textheight}
+\subsection{AcquisitionController}
+\begin{tabularx}{\linewidth}{L{3.2cm}Y}
+\caption{AcquisitionController responsibilities\label{Class:AcquisitionController}}\\
+\toprule
+Name / purpose & \hyperref[Class:AcquisitionController]{AcquisitionController}; Coordinate one proposed acquisition session.\\
+Responsibilities & Own lifecycle state, authorization/requalification gates and shutdown accounting. Prepare/open source through AcquisitionWorker.prepare(config) and open the file before activities. Worker/processor/recorder acknowledgement signals are handled by onStageEnded(event); source/sink errors enter reportFault(kind,context). On Stop or any SDK read error, disable new reads; wait workerEnded/sourceClosed before raw.complete; require processorEnded, recorderClosed and accepted-record accounting before declaring completed shutdown.\\
+Principal collaborators & \hyperref[Class:OperatorUI]{OperatorUI}, \hyperref[Class:AcquisitionWorker]{AcquisitionWorker}, \hyperref[Class:SampleProcessor]{SampleProcessor}, \hyperref[Class:FileRecorder]{FileRecorder}, \hyperref[Class:SampleBuffer]{SampleBuffer}, \hyperref[Class:StatusPublisher]{StatusPublisher}, \hyperref[Class:AcquisitionState]{AcquisitionState}\\
+Ownership / lifetime & Creates and owns worker, processor, recorder and two buffers for the session. Releases them only after their activities are quiescent and pending data is accounted. Publisher/UI are borrowed application services.\\
+\bottomrule\end{tabularx}
+\Needspace{.48\textheight}
+\subsection{AcquisitionWorker}
+\begin{tabularx}{\linewidth}{L{3.2cm}Y}
+\caption{AcquisitionWorker responsibilities\label{Class:AcquisitionWorker}}\\
+\toprule
+Name / purpose & \hyperref[Class:AcquisitionWorker]{AcquisitionWorker}; Acquire complete source observations independently of downstream work.\\
+Responsibilities & Implement prepare(config) to open the source before activity startup, then read through the source contract, preserve input provenance, construct immutable raw records and offer them to raw.put. A successful put transfers ownership; Full retains it and invokes TD-04. On stop, finish/cancel the current read under the SDK contract and close source before workerEnded(sourceClosed).\\
+Principal collaborators & \hyperref[Class:IFtdiReader]{IFtdiReader}, \hyperref[Class:SampleBuffer]{SampleBuffer}, \hyperref[Class:SensorRecord]{SensorRecord}, \hyperref[Class:AcquisitionController]{AcquisitionController}\\
+Ownership / lifetime & Controller-owned session part. Owns the current unqueued raw record and a session source-adapter handle; closes the source at quiescence. It borrows the raw queue. No put follows the ended acknowledgement.\\
+\bottomrule\end{tabularx}
+\Needspace{.48\textheight}
+\subsection{IFtdiReader}
+\begin{tabularx}{\linewidth}{L{3.2cm}Y}
+\caption{IFtdiReader responsibilities\label{Class:IFtdiReader}}\\
+\toprule
+Name / purpose & \hyperref[Class:IFtdiReader]{IFtdiReader}; SDK-neutral source contract despite its historical FTDI-oriented name.\\
+Responsibilities & Define open(config), read():ReadOutcome and close(). Outcomes distinguish Sample, No sample yet, End of input, SourceError and Cancellation. No SDK types cross the contract.\\
+Principal collaborators & \hyperref[Class:AcquisitionWorker]{AcquisitionWorker}, \hyperref[Class:FTDIAdapter]{FTDIAdapter}\\
+Ownership / lifetime & Interface has no independent device lifetime. A concrete adapter is session-owned through the worker; other fixture/replay implementations may realize the same contract without changing core clients.\\
+\bottomrule\end{tabularx}
+\Needspace{.48\textheight}
+\subsection{FTDIAdapter}
+\begin{tabularx}{\linewidth}{L{3.2cm}Y}
+\caption{FTDIAdapter responsibilities\label{Class:FTDIAdapter}}\\
+\toprule
+Name / purpose & \hyperref[Class:FTDIAdapter]{FTDIAdapter}; Isolate device/SDK details behind IFtdiReader.\\
+Responsibilities & Map SDK calls and diagnostics to typed outcomes. On read error return SourceError(context); do not fabricate a sample or automatically retry. SDK cancellation and close behavior require evidence.\\
+Principal collaborators & \hyperref[Class:IFtdiReader]{IFtdiReader}, \hyperref[Class:AcquisitionWorker]{AcquisitionWorker}\\
+Ownership / lifetime & Created/configured for the worker session. Owns the concrete SDK handle while open; close precedes sourceClosed. Driver/SDK implementation and cancellation limits remain TBD.\\
+\bottomrule\end{tabularx}
+\Needspace{.48\textheight}
+\subsection{SampleProcessor}
+\begin{tabularx}{\linewidth}{L{3.2cm}Y}
+\caption{SampleProcessor responsibilities\label{Class:SampleProcessor}}\\
+\toprule
+Name / purpose & \hyperref[Class:SampleProcessor]{SampleProcessor}; Make qualification and processing progress independently of reads and writes.\\
+Responsibilities & Take raw records, apply the selected decoding/calibration/integrity/usability rules, and create qualified immutable copies or associated assessments preserving raw byte/tag/ADC/time/continuity and identity. Offer qualified records to ready.put. On raw EndOfInput, finish accepted work, complete ready, then report processorEnded.\\
+Principal collaborators & \hyperref[Class:SampleBuffer]{SampleBuffer}, \hyperref[Class:SensorRecord]{SensorRecord}, \hyperref[Class:AcquisitionController]{AcquisitionController}\\
+Ownership / lifetime & Controller-owned session part; borrows raw/ready queues. Owns each successfully taken input until its outcome is accounted and each output until ready.put accepts it. A failed put does not transfer ownership. Rejected/trust-failed observations receive explicit accounting, never a fabricated usable value.\\
+\bottomrule\end{tabularx}
+\Needspace{.48\textheight}
+\subsection{SensorRecord}
+\begin{tabularx}{\linewidth}{L{3.2cm}Y}
+\caption{SensorRecord responsibilities\label{Class:SensorRecord}}\\
+\toprule
+Name / purpose & \hyperref[Class:SensorRecord]{SensorRecord}; Immutable observation/provenance value.\\
+Responsibilities & Preserve session/sequence, raw byte, tag, ADC code, observation time/clock, continuity and quality context. Qualified copies preserve original provenance; late assessments do not rewrite historical content.\\
+Principal collaborators & \hyperref[Class:AcquisitionWorker]{AcquisitionWorker}, \hyperref[Class:SampleProcessor]{SampleProcessor}, \hyperref[Class:SampleBuffer]{SampleBuffer}, \hyperref[Class:FileRecorder]{FileRecorder}\\
+Ownership / lifetime & Created by worker or processor. Successful queue put hands exclusive processing responsibility to that queue; successful take hands it to the consumer. Storage is reusable only after the final consumer has recorded/accounted the outcome and no observer holds a reference. Exact memory mechanism remains TBD.\\
+\bottomrule\end{tabularx}
+\Needspace{.48\textheight}
+\subsection{SampleBuffer}
+\begin{tabularx}{\linewidth}{L{3.2cm}Y}
+\caption{SampleBuffer responsibilities\label{Class:SampleBuffer}}\\
+\toprule
+Name / purpose & \hyperref[Class:SampleBuffer]{SampleBuffer}; Bounded synchronized transfer of immutable records.\\
+Responsibilities & Expose put, take and complete with ordered typed outcomes. Complete prohibits future puts; consumers receive EndOfInput only when complete and empty. Raw/ready are separate instances. Capacity, synchronization primitive, memory visibility and overflow policy remain TD-04/TD-13.\\
+Principal collaborators & \hyperref[Class:AcquisitionWorker]{AcquisitionWorker}, \hyperref[Class:SampleProcessor]{SampleProcessor}, \hyperref[Class:FileRecorder]{FileRecorder}, \hyperref[Class:SensorRecord]{SensorRecord}\\
+Ownership / lifetime & Controller owns both instances. Queue owns successfully accepted entries until take transfers responsibility. Failed/Full put leaves ownership with caller; no unbounded growth or silent loss is implied.\\
+\bottomrule\end{tabularx}
+\Needspace{.48\textheight}
+\subsection{FileRecorder}
+\begin{tabularx}{\linewidth}{L{3.2cm}Y}
+\caption{FileRecorder responsibilities\label{Class:FileRecorder}}\\
+\toprule
+Name / purpose & \hyperref[Class:FileRecorder]{FileRecorder}; Writer activity and file-sink lifecycle.\\
+Responsibilities & Open selected file, take ready records, record them in order with explicit success/failure, then flushAndClose after ready is complete/empty. Report recorderClosed only with the selected completion/accounting evidence. A failed write/close is visible and cannot establish successful draining.\\
+Principal collaborators & \hyperref[Class:SampleBuffer]{SampleBuffer}, \hyperref[Class:SensorRecord]{SensorRecord}, \hyperref[Class:AcquisitionController]{AcquisitionController}\\
+Ownership / lifetime & Controller-owned session part. Owns the file handle and current taken record until the write/failure is accounted; borrows ready queue. File durability/partial-write behavior remains TBD, so close is not automatically proof of durable persistence.\\
+\bottomrule\end{tabularx}
+\Needspace{.48\textheight}
+\subsection{StatusPublisher}
+\begin{tabularx}{\linewidth}{L{3.2cm}Y}
+\caption{StatusPublisher responsibilities\label{Class:StatusPublisher}}\\
+\toprule
+Name / purpose & \hyperref[Class:StatusPublisher]{StatusPublisher}; Expose health independently of sample arrival.\\
+Responsibilities & Publish current lifecycle/progress/diagnostic snapshots on transitions and the selected periodic schedule; update UI and configured mission consumer; distinguish delivery success/failure. H, synchronization and OMS mapping remain TBD.\\
+Principal collaborators & \hyperref[Class:AcquisitionController]{AcquisitionController}, \hyperref[Class:OperatorUI]{OperatorUI}\\
+Ownership / lifetime & Application-owned service; outlives session and borrows snapshots, not mutable worker state or record ownership. Exact scheduling mechanism and mission transport remain TBD.\\
+\bottomrule\end{tabularx}
+\Needspace{.48\textheight}
+\subsection{AcquisitionState}
+\begin{tabularx}{\linewidth}{L{3.2cm}Y}
+\caption{AcquisitionState responsibilities\label{Class:AcquisitionState}}\\
+\toprule
+Name / purpose & \hyperref[Class:AcquisitionState]{AcquisitionState}; Name the session lifecycle consistently across views.\\
+Responsibilities & Values are Idle, Starting, Acquiring, StopRequested, Stopping, Stopped and Faulted. Shutdown completion is a separate guarded fact; Faulted is not proof of cleanup. Runtime states do not change work-status values Open/Planned/Blocked.\\
+Principal collaborators & \hyperref[Class:AcquisitionController]{AcquisitionController}, \hyperref[Class:StatusPublisher]{StatusPublisher}\\
+Ownership / lifetime & Value member owned by controller; copied into status snapshots. It has no activity, resource handle or separate shutdown responsibility.\\
+\bottomrule\end{tabularx}
 
-The register is the definition target for class references in this chapter,
-the component view and the process diagrams. The proposed allocation is driven
-by \hyperref[Architecture:ARC-001]{ARC-001} and
-\hyperref[Architecture:ARC-002]{ARC-002}; SDK isolation and typed outcomes
-remain subject to \hyperref[Decision:TD-13]{TD-13}.
-The filled diamonds in the diagram express composition from
-\hyperref[Class:AcquisitionController]{AcquisitionController} to the worker,
-recorder and buffer: these session parts are created and disposed with the
-controller-managed session. The worker and recorder have ordinary associations
-to the buffer, not ownership; collaboration alone does not transfer lifetime.
-The displayed multiplicities are initial structural proposals, not approved
-capacity or workload limits. In particular, many records may pass through one
-buffer and one recorder per session, while the buffer's finite capacity remains
-an open decision at \hyperref[Decision:TD-04]{TD-04}.
+\paragraph{Scope and decisions.}
+The model is driven by \hyperref[Architecture:ARC-001]{ARC-001},
+\hyperref[Architecture:ARC-002]{ARC-002} and
+\hyperref[Architecture:ARC-003]{ARC-003}. Concurrency means independent stage
+progress, not a mandated one-thread-per-box implementation. The initial
+allocation covers the Assignment 3 recording slice; future replay/sink
+adapters, detailed security mechanisms and mission integration remain subject
+to the existing requirements and TBD decisions.
 \section{Example}
 \hyperref[Class:Request]{\textit{Request}} has an identifier, submitter, status, and submitted time. A request has one or more \hyperref[Class:RequestItem]{\textit{Request Items}}. Invariants: every identifier is unique; every request has a valid status; an approved request cannot return to Draft without an authorized transition.
 

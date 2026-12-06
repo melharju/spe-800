@@ -1,5 +1,5 @@
-This is BibTeX, Version 0.99e (TeX Live 2026)
-Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+This is BibTeX, Version 0.99d
+Capacity: max_strings=35307, hash_size=35307, hash_prime=30011
 The top-level auxiliary file: spe_800Manual.aux
 A level-1 auxiliary file: spe_800Prologue.aux
 A level-1 auxiliary file: spe_800Introduction.aux
@@ -28,55 +28,9 @@ A level-1 auxiliary file: spe_800AIPromptLog.aux
 A level-1 auxiliary file: spe_800TestEvidence.aux
 A level-1 auxiliary file: spe_800DocumentHistory.aux
 The style file: IEEEtran.bst
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
 Database file #1: spe_800References.bib
 -- IEEEtran.bst version 1.10 (2002/09/27) by Michael Shell.
 -- http://www.ctan.org/tex-archive/macros/latex/contrib/supported/IEEEtran/
 -- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
 
 Done.
-You've used 21 entries,
-            3975 wiz_defined-function locations,
-            936 strings with 12048 characters,
-and the built_in function-call counts, 8543 in all, are:
-= -- 634
-> -- 100
-< -- 46
-+ -- 54
-- -- 17
-* -- 354
-:= -- 1550
-add.period$ -- 33
-call.type$ -- 21
-change.case$ -- 31
-chr.to.int$ -- 138
-cite$ -- 21
-duplicate$ -- 687
-empty$ -- 731
-format.name$ -- 11
-if$ -- 1806
-int.to.chr$ -- 0
-int.to.str$ -- 21
-missing$ -- 158
-newline$ -- 123
-num.names$ -- 11
-pop$ -- 436
-preamble$ -- 1
-purify$ -- 0
-quote$ -- 2
-skip$ -- 642
-stack$ -- 0
-substring$ -- 192
-swap$ -- 455
-text.length$ -- 0
-text.prefix$ -- 0
-top$ -- 5
-type$ -- 0
-warning$ -- 0
-while$ -- 13
-width$ -- 23
-write$ -- 227

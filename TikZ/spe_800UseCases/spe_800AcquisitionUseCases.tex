@@ -1,0 +1,20 @@
+
+\begin{tikzpicture}[font=\small,uc/.style={draw,ellipse,minimum width=5.0cm,minimum height=1.25cm,align=center},actor/.style={draw,rounded corners,align=center,text width=2.5cm,minimum height=.9cm}]
+\draw (0,-7.1) rectangle (8,2.0);
+\node[font=\bfseries,align=center] at (4,1.5){FTDI sensor-host application};
+\node[uc](start) at (4,.2){\UseCaseRef{UC-004}\\Start acquisition};
+\node[uc](record) at (4,-1.6){\UseCaseRef{UC-004}\\Record sensor data};
+\node[uc](observe) at (4,-3.4){\UseCaseRef{UC-004}\\Observe status};
+\node[uc](stop) at (4,-5.2){\UseCaseRef{UC-006}\\Stop / recover acquisition};
+\node[actor](op) at (-3,-2.4){Operator / maintainer};
+\node[actor](sensor) at (11,.2){\textnormal{<<actor>>}\\Sensor via FTDI USB};
+\node[actor](fs) at (11,-2.1){\textnormal{<<actor>>}\\Local file system};
+\node[actor](mission) at (11,-4.6){\textnormal{<<actor>>}\\Mission status consumer};
+\draw (op.north)--(-3,.2)--(start.west);
+\draw (op.east)--(-1.2,-2.4)--(-1.2,-1.6)--(record.west);
+\draw (op.south)--(-3,-3.4)--(observe.west);
+\draw (op.south)--(-3,-5.2)--(stop.west);
+\draw (sensor.west)--(8.7,.2)--(8.7,-1.3)--([yshift=3mm]record.east);
+\draw (fs.west)--(8.7,-2.1)--(8.7,-1.9)--([yshift=-3mm]record.east);
+\draw (mission.west)--(8.7,-4.6)--(8.7,-3.4)--(observe.east);
+\end{tikzpicture}

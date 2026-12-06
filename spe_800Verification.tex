@@ -100,7 +100,7 @@ Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPlanne
 Identifier & \VerificationID{VER-016}\\
 Requirement / allocation & \RequirementRef{REQ-F-009}; Acquisition recovery boundary\\
 Method / check & Test; \TestCaseRef{TC-016}\\
-Acceptance / prerequisites & Inject each fault category, perform the agreed stop procedure, and attempt restart with each required authorization/configuration/calibration/source/sink prerequisite independently unsatisfied. No Valid Live publication precedes successful requalification; previous buffered records cannot masquerade as new Live captures. Authorization, fault severity and the restart sequence remain TBD. Requalification includes the required integrity and usability checks; known rejected or stale buffered observations cannot re-enter as usable Live samples. Resolve \hyperref[Decision:TD-02]{TD-02}, \hyperref[Decision:TD-06]{TD-06}, \hyperref[Decision:TD-12]{TD-12}.\\
+Acceptance / prerequisites & Inject disconnect, SDK read error, sink failure and shutdown fault. Each SDK read error stops acquisition; no automatic retry or restart is permitted. An authorized deliberate restart must wait for completed drain/shutdown and successful configuration, calibration and source/sink requalification. Fail each prerequisite independently and verify no usable Live publication precedes success. Old buffered observations cannot masquerade as new Live captures. Exact authorization roles, timing and failure-recovery mechanisms remain TBD. Resolve \hyperref[Decision:TD-02]{TD-02}, \hyperref[Decision:TD-06]{TD-06}, \hyperref[Decision:TD-12]{TD-12}.\\
 Expected evidence & Controlled configuration and input/output records, acceptance comparison and review for \TestCaseRef{TC-016}. Actual evidence location is unassigned until execution.\\
 Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPlanned; not executed.\\
 \bottomrule\end{tabularx}
@@ -168,7 +168,7 @@ Blocking decision & \hyperref[Section:ConfirmedOMSBlockers]{Human-confirmed OMS 
 Identifier & \VerificationID{VER-022}\\
 Requirement / allocation & \RequirementRef{REQ-F-010}; Acquisition lifecycle boundary\\
 Method / check & Test and inspection; \TestCaseRef{TC-027}\\
-Acceptance / prerequisites & Exercise actor-requested and fault-triggered stop from Running and Faulted. Verify cancellation of acquisition and the approved disposition of in-flight/buffered records, sink closure and hardware/resource actions. Stopped is reported only after all approved completion conditions; failure to stop is visible. Safe-state definition, drain/discard policy and time bounds remain [TBD]. Resolve \hyperref[Decision:TD-06]{TD-06}, \hyperref[Decision:TD-12]{TD-12}.\\
+Acceptance / prerequisites & Exercise actor-requested stop and SDK read-error stop from Running/Starting or Faulted. Disable new reads, wait for acquisition/source quiescence, drain accepted raw and ready records through processing and recording, then close the file. Completion requires all activity-ended acknowledgements and accepted-record accounting; a latched read error remains Faulted after cleanup. A failed drain/write/close is visible and cannot establish Stopped or shutdownComplete. No automatic discard is selected. Detailed hardware safe actions, cancellation limits, authorization roles, failure recovery and durability remain TBD. Resolve \hyperref[Decision:TD-06]{TD-06}, \hyperref[Decision:TD-12]{TD-12}.\\
 Expected evidence & Controlled configuration and input/output records, acceptance comparison and review for \TestCaseRef{TC-027}. Actual evidence location is unassigned until execution.\\
 Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPlanned; not executed.\\
 \bottomrule\end{tabularx}
@@ -179,7 +179,7 @@ Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPlanne
 Identifier & \VerificationID{VER-023}\\
 Requirement / allocation & \RequirementRef{REQ-F-011}; Operator/maintainer diagnostic boundary\\
 Method / check & Test and demonstration; \TestCaseRef{TC-028}\\
-Acceptance / prerequisites & Inject distinguishable SDK read-error and sink-failure fixtures and compare displayed boundary, session/record context where available and available adapter/sink diagnostic detail. No sample yet, end of input and cancellation are not silently relabelled read errors. Visibility location, diagnostic vocabulary, fault severity, latching and clear policy remain TBD. Resolve \hyperref[Decision:TD-02]{TD-02}, \hyperref[Decision:TD-06]{TD-06}, \hyperref[Decision:TD-12]{TD-12}.\\
+Acceptance / prerequisites & Inject distinguishable SDK read-error and sink-failure fixtures and compare displayed boundary, session/record context where available and available adapter/sink diagnostic detail. No sample yet, end of input and cancellation are not silently relabelled read errors. Visibility location, diagnostic vocabulary, fault severity, latching and clear policy remain TBD. Human decision December 6, 2026: drain accepted samples before file close; any SDK read error stops acquisition and requires deliberate authorized restart. Failed drain is a visible fault, not a successful stop. Cancellation, timing and durability details remain TBD. Resolve \hyperref[Decision:TD-02]{TD-02}, \hyperref[Decision:TD-06]{TD-06}, \hyperref[Decision:TD-12]{TD-12}.\\
 Expected evidence & Controlled configuration and input/output records, acceptance comparison and review for \TestCaseRef{TC-028}. Actual evidence location is unassigned until execution.\\
 Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPlanned; not executed.\\
 \bottomrule\end{tabularx}
@@ -348,6 +348,13 @@ Acceptance / prerequisites & Under the approved threat model, modify or forge pr
 Expected evidence & Controlled configuration and input/output records, acceptance comparison and review for \TestCaseRef{TC-045}. Actual evidence location is unassigned until execution.\\
 Owner / status & \hyperref[Section:TemperatureTeam]{joint owners}; \StatusPlanned; not executed.\\
 \bottomrule\end{tabularx}
+
+\paragraph{Confirmed Assignment 3 stop policy.}
+The December 6 human decision selects draining accepted samples before file
+close and stop after every SDK read error, followed only by deliberate
+authorized restart. Failed draining/closing remains a visible fault; detailed
+cancellation, timing, durability and access-role values remain TBD. See
+\hyperref[Section:AcquisitionStopAndReadError]{the shared stop definition}.
 
 \section{Retained Template Guidance and Examples}
 \section{Verification Register}

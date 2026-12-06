@@ -106,7 +106,7 @@ Source and rationale & \UserStoryRef{US-006}; A retained input history supports 
 Allocation / owner & Recorder boundary; \hyperref[Section:TemperatureTeam]{joint owners}\\
 Priority / maturity / status / In Version & \gls{must}; Candidate; \ReqStatusOpen; \NoVersion\\
 Acceptance / dependencies & Compare recording-input records with retained session records for exact content, order and identities; recording/storage-failure behavior and format remain TBD. Retained records include the provenance fields required by \RequirementRef{REQ-D-003} without changing their meanings. Recording timeliness and completion/durability semantics are governed by \RequirementRef{REQ-Q-004} and \hyperref[Decision:TD-15]{TD-15}; mere eventual file presence is insufficient. Decisions: \hyperref[Decision:TD-05]{TD-05}.\\
-Use cases & \UseCaseRef{UC-005}\\
+Use cases & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}\\
 Verification / check & \VerificationRef{VER-014}; \TestCaseRef{TC-014}; \StatusPlanned\\
 \bottomrule\end{tabularx}
 \Needspace{0.66\textheight}
@@ -133,7 +133,7 @@ Obligation & After a disconnect, source read error, sink failure or shutdown fau
 Source and rationale & \UserStoryRef{US-006}, \UserStoryRef{US-009}, \UserStoryRef{US-010}; Stop and diagnosis stories require deliberate restart, not automatic resumption when a fault clears.\\
 Allocation / owner & Acquisition recovery boundary; \hyperref[Section:TemperatureTeam]{joint owners}\\
 Priority / maturity / status / In Version & \gls{must}; Candidate; \ReqStatusOpen; \NoVersion\\
-Acceptance / dependencies & Inject each fault category, perform the agreed stop procedure, and attempt restart with each required authorization/configuration/calibration/source/sink prerequisite independently unsatisfied. No Valid Live publication precedes successful requalification; previous buffered records cannot masquerade as new Live captures. Authorization, fault severity and the restart sequence remain TBD. Requalification includes the required integrity and usability checks; known rejected or stale buffered observations cannot re-enter as usable Live samples. Decisions: \hyperref[Decision:TD-02]{TD-02}, \hyperref[Decision:TD-06]{TD-06}, \hyperref[Decision:TD-12]{TD-12}.\\
+Acceptance / dependencies & Inject disconnect, SDK read error, sink failure and shutdown fault. Each SDK read error stops acquisition; no automatic retry or restart is permitted. An authorized deliberate restart must wait for completed drain/shutdown and successful configuration, calibration and source/sink requalification. Fail each prerequisite independently and verify no usable Live publication precedes success. Old buffered observations cannot masquerade as new Live captures. Exact authorization roles, timing and failure-recovery mechanisms remain TBD. Decisions: \hyperref[Decision:TD-02]{TD-02}, \hyperref[Decision:TD-06]{TD-06}, \hyperref[Decision:TD-12]{TD-12}.\\
 Use cases & \UseCaseRef{UC-006}\\
 Verification / check & \VerificationRef{VER-016}; \TestCaseRef{TC-016}; \StatusPlanned\\
 \bottomrule\end{tabularx}
@@ -217,7 +217,7 @@ Obligation & When an operator or maintainer requests stop, or a reported fault r
 Source and rationale & \UserStoryRef{US-009}; Stopping is distinct from restart qualification. Safe stopped state must be defined for this hardware and process.\\
 Allocation / owner & Acquisition lifecycle boundary; \hyperref[Section:TemperatureTeam]{joint owners}\\
 Priority / maturity / status / In Version & \gls{must}; Candidate; \ReqStatusOpen; \NoVersion\\
-Acceptance / dependencies & Exercise actor-requested and fault-triggered stop from Running and Faulted. Verify cancellation of acquisition and the approved disposition of in-flight/buffered records, sink closure and hardware/resource actions. Stopped is reported only after all approved completion conditions; failure to stop is visible. Safe-state definition, drain/discard policy and time bounds remain [TBD]. Decisions: \hyperref[Decision:TD-06]{TD-06}, \hyperref[Decision:TD-12]{TD-12}.\\
+Acceptance / dependencies & Exercise actor-requested stop and SDK read-error stop from Running/Starting or Faulted. Disable new reads, wait for acquisition/source quiescence, drain accepted raw and ready records through processing and recording, then close the file. Completion requires all activity-ended acknowledgements and accepted-record accounting; a latched read error remains Faulted after cleanup. A failed drain/write/close is visible and cannot establish Stopped or shutdownComplete. No automatic discard is selected. Detailed hardware safe actions, cancellation limits, authorization roles, failure recovery and durability remain TBD. Decisions: \hyperref[Decision:TD-06]{TD-06}, \hyperref[Decision:TD-12]{TD-12}.\\
 Use cases & \UseCaseRef{UC-006}\\
 Verification / check & \VerificationRef{VER-022}; \TestCaseRef{TC-027}; \StatusPlanned\\
 \bottomrule\end{tabularx}
@@ -231,7 +231,7 @@ Obligation & When a live FTDI adapter reports an SDK read error or a Writer sink
 Source and rationale & \UserStoryRef{US-010}, \UserStoryRef{US-009}; The maintainer must distinguish acquisition/source failure from downstream delivery failure before choosing stop or restart.\\
 Allocation / owner & Operator/maintainer diagnostic boundary; \hyperref[Section:TemperatureTeam]{joint owners}\\
 Priority / maturity / status / In Version & \gls{must}; Candidate; \ReqStatusOpen; \NoVersion\\
-Acceptance / dependencies & Inject distinguishable SDK read-error and sink-failure fixtures and compare displayed boundary, session/record context where available and available adapter/sink diagnostic detail. No sample yet, end of input and cancellation are not silently relabelled read errors. Visibility location, diagnostic vocabulary, fault severity, latching and clear policy remain TBD. Decisions: \hyperref[Decision:TD-02]{TD-02}, \hyperref[Decision:TD-06]{TD-06}, \hyperref[Decision:TD-12]{TD-12}.\\
+Acceptance / dependencies & Inject distinguishable SDK read-error and sink-failure fixtures and compare displayed boundary, session/record context where available and available adapter/sink diagnostic detail. No sample yet, end of input and cancellation are not silently relabelled read errors. Visibility location, diagnostic vocabulary, fault severity, latching and clear policy remain TBD. Human decision December 6, 2026: drain accepted samples before file close; any SDK read error stops acquisition and requires deliberate authorized restart. Failed drain is a visible fault, not a successful stop. Cancellation, timing and durability details remain TBD. Decisions: \hyperref[Decision:TD-02]{TD-02}, \hyperref[Decision:TD-06]{TD-06}, \hyperref[Decision:TD-12]{TD-12}.\\
 Use cases & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}\\
 Verification / check & \VerificationRef{VER-023}; \TestCaseRef{TC-028}; \StatusPlanned\\
 \bottomrule\end{tabularx}
@@ -446,6 +446,13 @@ Use cases & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}\\
 Verification / check & \VerificationRef{VER-038}; \TestCaseRef{TC-045}; \StatusPlanned\\
 \bottomrule\end{tabularx}
 
+\paragraph{Confirmed Assignment 3 stop policy.}
+The December 6 human decision selects draining accepted samples before file
+close and stop after every SDK read error, followed only by deliberate
+authorized restart. Failed draining/closing remains a visible fault; detailed
+cancellation, timing, durability and access-role values remain TBD. See
+\hyperref[Section:AcquisitionStopAndReadError]{the shared stop definition}.
+
 \section{Retained Template Guidance and Examples}
 \section{Requirement Identifier Naming Convention}
 \label{Section:RequirementIdentifierConvention}
@@ -551,7 +558,7 @@ own explicitly named fields and do not assert work completion.
 \StatusBlocked & A human-confirmed prerequisite prevents the identified check from executing; not a failed result.\\
 \bottomrule\end{tabularx}
 
-Every current In Version field is \NoVersion. Document version 0.1.01 is not
+Every current In Version field is \NoVersion. Document version \DocumentVersion{} is not
 an implementation version. Preserve stable IDs when enhancing or superseding
 a proposal; record its disposition and reciprocal mappings in document history.
 

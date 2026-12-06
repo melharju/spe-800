@@ -1,5 +1,5 @@
 % makeindex style file created by the glossaries package
-% for document 'spe_800Manual' on 2026-12-5
+% for document 'spe_800Manual' on 2026-12-6
 actual '?'
 encap '|'
 level '!'
@@ -27,3 +27,5 @@ heading_suffix "\}\\relax \\glsresetentrylist "
 symhead_positive "glssymbols"
 numhead_positive "glsnumbers"
 page_compositor "."
+suffix_2p ""
+suffix_3p ""

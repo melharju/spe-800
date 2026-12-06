@@ -1,0 +1,31 @@
+\begin{tikzpicture}[yscale=.82,font=\small,p/.style={draw,fill=white,align=center,text width=2.7cm,minimum height=.85cm},msg/.style={-{Stealth[length=5pt]},line width=.6pt},ret/.style={dashed,-{Stealth[length=5pt]},line width=.6pt}]
+\node[p](ui)at(0,0){\hyperref[Class:OperatorUI]{OperatorUI}};
+\draw[dashed,gray](0,-.5)--(0,-13.3);
+\node[p](c)at(3,0){\hyperref[Class:AcquisitionController]{\shortstack{Acquisition\\Controller}}};
+\draw[dashed,gray](3,-.5)--(3,-13.3);
+\node[p](w)at(6,0){\hyperref[Class:AcquisitionWorker]{\shortstack{Acquisition\\Worker}}};
+\draw[dashed,gray](6,-.5)--(6,-13.3);
+\node[p](raw)at(9,0){raw : \hyperref[Class:SampleBuffer]{SampleBuffer}};
+\draw[dashed,gray](9,-.5)--(9,-13.3);
+\node[p](p)at(12,0){\hyperref[Class:SampleProcessor]{\shortstack{Sample\\Processor}}};
+\draw[dashed,gray](12,-.5)--(12,-13.3);
+\node[p](ready)at(15,0){ready : \hyperref[Class:SampleBuffer]{SampleBuffer}};
+\draw[dashed,gray](15,-.5)--(15,-13.3);
+\node[p](r)at(18,0){\hyperref[Class:FileRecorder]{FileRecorder}};
+\draw[dashed,gray](18,-.5)--(18,-13.3);
+\draw (-1.4,-0.9) rectangle (19.4,-4.4);
+\node[anchor=north west,fill=white,font=\footnotesize,inner sep=1pt] at (-1.4,-0.9){\textbf{alt} [operator stop]};
+\draw[msg](0,-2.2)--node[midway,above,fill=white,inner sep=1pt,align=center]{requestStop()}(3,-2.2);
+\draw[dashed](-1.4,-2.6)--(19.4,-2.6);\node[anchor=west,fill=white]at(-1.25,-2.95){[SDK read error: typed SourceError(ctx)]};
+\draw[msg](6,-3.9)--node[midway,above,fill=white,inner sep=1pt,align=center]{reportFault(Source,ctx)}(3,-3.9);
+\draw[msg](3,-5.2)--node[midway,above,fill=white,inner sep=1pt,align=center]{requestStop()}(6,-5.2);
+\node[align=center,fill=white,text width=11cm]at(12,-5.2){Worker ends/cancels its read and closes the source.\\Actual SDK cancellation and time bounds remain TBD.};
+\draw[ret](6,-6.2)--node[midway,above,fill=white,inner sep=1pt,align=center]{workerEnded(true)}(3,-6.2);
+\draw[msg](3,-7)--node[midway,above,fill=white,inner sep=1pt,align=center]{complete()}(9,-7);
+\draw[ret](9,-7.8)--node[midway,above,fill=white,inner sep=1pt,align=center]{EndOfInput}(12,-7.8);
+\draw[msg](12,-8.6)--node[midway,above,fill=white,inner sep=1pt,align=center]{complete()}(15,-8.6);
+\draw[ret](12,-9.4)--node[midway,above,fill=white,inner sep=1pt,align=center]{processorEnded()}(3,-9.4);
+\draw[ret](15,-10.2)--node[midway,above,fill=white,inner sep=1pt,align=center]{EndOfInput}(18,-10.2);
+\draw[msg](18,-10.9)--(19,-10.9)--(19,-11.6)--(18,-11.6);\node[above,fill=white]at(18.5,-10.9){flushAndClose()};
+\draw[ret](18,-12.4)--node[midway,above,fill=white,inner sep=1pt,align=center]{recorderClosed(account)}(3,-12.4);
+\end{tikzpicture}

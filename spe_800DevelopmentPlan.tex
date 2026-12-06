@@ -80,7 +80,7 @@ approved.
 \phantomsection\label{Decision:TD-09}TD-09 --- OMS authority and mapping & Select baseline revision, element class/tier, mission consumer/platform owner, CAL/API/UCI versions, message/type mapping, template and complete applicable VCRM/checklist; resolve current OMS/AMS GRA program guidance.\\
 \phantomsection\label{Decision:TD-10}TD-10 --- Human acceptance and contributions & Assign initial AI director and independent peer reviewer; record review of at least three requirements, coverage, findings/corrections and acceptance. Actual contributions and approvals are not inferred.\\
 \phantomsection\label{Decision:TD-11}TD-11 --- Record and continuity schema & Define raw-byte/frame format, decoded-tag provenance and extraction, ADC-code extraction, continuity classes and evidence, unknown/not-applicable fields, sequence/reset/rollover and replay treatment. Status: Open.\\
-\phantomsection\label{Decision:TD-12}TD-12 --- Controlled stop and diagnostic policy & Define hardware/process safe stopped state, shutdown fault classes, read cancellation, drain/discard and in-flight policy, time bounds, sink/resource closure, failure escalation, visible diagnostic context, latching/clear and restart authorization. Status: Open.\\
+\phantomsection\label{Decision:TD-12}TD-12 --- Controlled stop and diagnostic policy & Drain-before-close and stop after every SDK read error with deliberate restart are human-confirmed. Define detailed hardware/process safe actions, read cancellation, in-flight handling, time bounds, sink/resource closure, failure escalation, visible diagnostic context, latching/clear and restart authorization. Status: Open.\\
 \phantomsection\label{Decision:TD-13}TD-13 --- Core adapter contracts & Define Reader typed outcomes and mode-specific end/cancellation semantics, immutable record ownership, sink success/failure/partial-write/retry and durability semantics, neutral core types and three-platform build/adapter matrix. Status: Open.\\
 \phantomsection\label{Decision:TD-14}TD-14 --- Integrity and usable-value policy & Approve boundary fault model, detectable corruption classes/checks, coverage/residual risks, rejection diagnostics and the quality/health/continuity matrix for usable Live claims. Mechanisms and criteria remain TBD. Status: Open.\\
 \phantomsection\label{Decision:TD-15}TD-15 --- Recording and replay timing & Approve R, recording completion/durability event, storage service envelope/failure policy, replay pacing profiles/controls, clock transforms, timing tolerance and late-output policy. All unapproved values remain TBD. Status: Open.\\
@@ -181,7 +181,7 @@ decision contacts and assigned owners are Melanie Harju and James Meyer jointly.
 \toprule ID & Concern & Required decision or evidence\\\midrule
 \endhead
 \bottomrule\endlastfoot
-\phantomsection\label{Gap:G01}G01 & Metadata & Namespace confirmed as spe\_800. Owners are Melanie Harju and James Meyer. Group 5 and document version 0.1.01 are confirmed. Organization is Stevens EDU; external approval authorities remain TBD.\\
+\phantomsection\label{Gap:G01}G01 & Metadata & Namespace confirmed as spe\_800. Owners are Melanie Harju and James Meyer. Group 5 and document version \DocumentVersion{} are confirmed. Organization is Stevens EDU; external approval authorities remain TBD.\\
 \phantomsection\label{Gap:G02}G02 & Purpose and scope & The Section 2.9 focus is analog temperature sensing; see \hyperref[Section:TemperatureScope]{scope}. Product release and quantitative acceptance remain TBD.\\
 \phantomsection\label{Gap:G03}G03 & Stakeholders & Identify users, operators, maintainers, reviewers and authorized approvers.\\
 \phantomsection\label{Gap:G04}G04 & System boundary & Assigned owners: Melanie Harju and James Meyer for sensor electronics, interface hardware, host software, drivers, processing, display and logging. Detailed allocation remains TBD.\\
@@ -293,8 +293,7 @@ Human peer review, acceptance and full OMS conformance remain unresolved.
 
 \paragraph{Questions awaiting human input.}
 Status: Open. Confirm whether the decoded tag is separate metadata, packed
-bits or an undefined schema; no spare ADC bits are assumed. Confirm buffered
-sample drain/discard policy and the physical/process safe stopped state.
+bits or an undefined schema; no spare ADC bits are assumed. The December 6 decision selects draining buffered samples before closing; detailed physical/process safe actions remain TBD.
 Confirm whether host observation means read completion; until confirmed the
 exact event remains TBD. Delivery success means positive acceptance at the
 selected local sink boundary, with durability and downstream processing
@@ -331,3 +330,76 @@ and source review is 9,000--16,000 tokens, with 3,000--6,000 for complete build
 and visual/link checks. No independent human review or product verification
 is inferred from document checks; architecture implementation views remain
 deferred. Joint decision owners remain Melanie Harju and James Meyer.
+
+\section{Assignment 3 Version Policy and Confirmed Decisions}
+\label{Section:AssignmentThreeVersionPolicy}
+On December 6, 2026 the requester set X.Y.Z: X changes for an official release,
+Y names the assignment, and Z advances once for each newly delivered PDF.
+This Assignment 3 delivery starts at 0.3.0. Internal correction builds and
+TeX reference-convergence passes share the same unreleased delivery version.
+The next newly delivered PDF will be 0.3.1. No official release is implied.
+The delivery ledger is retained in \texttt{spe\_800PdfDeliveryLedger.json}.
+
+The requester also selected drain-before-close and unconditional stop after
+SDK read errors, followed by deliberate restart. These decisions resolve
+the corresponding policy alternatives in TD-12/TD-13; they do not approve
+numerical deadlines, queue capacities, SDK cancellation guarantees, write
+durability or failed-drain recovery. The requester explicitly retained durability and flush guarantees as TBD on December 6, 2026. Those details remain Open/TBD. Failed
+draining cannot be replaced with automatic discard and still called successful.
+
+\subsection{Independent AI Review IR-02 --- Assignment 3}
+\label{Section:IndependentReviewIR02}
+\index{reviewer!Codex Independent Reviewer IR-02}
+\noindent\textbf{Reviewer:} Codex Independent Reviewer IR-02, a separately
+executing OpenAI Codex AI review agent; not a human teammate.\par
+\noindent\textbf{Date:} December 6, 2026.\par
+\noindent\textbf{Scope:} Student manual v1.47 Section 4.25, Week 4 UML guidance,
+James's supplied PDF, source reproducibility, four UML types, eleven class
+responsibility entries, representative trace links and confirmed human policies.
+The source baseline was Git commit
+\texttt{26a6db1ecdabc8e383357524c6be24190bd181f0}.
+
+\begin{tabularx}{\linewidth}{L{2.0cm}Y}
+\caption{Assignment 3 Independent Review Findings\label{Table:IndependentReviewIR02}}\\
+\toprule Finding & Observation and independently checked correction\\\midrule
+IR02-F01 & Four referenced TikZ sources were missing. Reconstructed editable namespaced sources now support the complete build.\\
+IR02-F02 & The source selected a generic service-request use-case diagram. A linked sensor acquisition diagram now uses the project boundary, actors and goals.\\
+IR02-F03 & The class register omitted collaborators and ownership/lifetime. Eleven linked entries now contain the required fields and explicit handoff rules.\\
+IR02-F04 & Sequence call direction, operation names and stop acknowledgements were inconsistent. Calls now target their owning operations; shutdown requires source quiescence, draining, accounting and file close.\\
+IR02-F05 & Fault restart could bypass cleanup. Fault latching, shutdown completion and deliberate restart guards now agree across views.\\
+IR02-F06 & Lines and labels overlapped boxes/text. Separate orthogonal projections now keep class compartments, messages and state guards readable.\\
+IR02-F07 & ARF-004 used an unapproved work-status value; it now uses Open with separate disposition prose. The initial allegation of duplicate ARC labels was withdrawn after inspecting the macro; required explicit labels were retained.\\
+IR02-F08 & Recording and SDK-neutrality trace links were incorrect. UC-004 now reciprocally maps REQ-D-002/TC-014; REQ-C-003 maps to TC-030.\\
+IR02-F09 & Concurrent processing was implicit although REQ-F-012 requires three stages. Candidate SampleProcessor and raw/ready buffer roles now make the allocation explicit without fixing thread counts or capacities.\\
+Final recheck & Worker.prepare owns source opening, record(record) identifies its payload, in-flight read faults latch during cleanup, and status-delivery failure is displayed only on Failure.\\
+\bottomrule\end{tabularx}
+
+\begin{samepage}
+\paragraph{Reviewer acceptance.}
+After independently rechecking the corrected source and diagram renders,
+IR-02 stated:
+\begin{quote}\raggedright
+``Accepted as an initial Assignment 3 candidate architecture for continued
+development, with remaining hardware, timing, queue, durability and human team
+decisions explicitly Open.''
+\end{quote}
+\end{samepage}
+The detailed review and final PDF fingerprint/layout/link check are retained in:
+\par\noindent\texttt{spe\_800Assignment3IndependentReview.json}\par
+\noindent\texttt{spe\_800Assignment3Audit.json}\par
+This is AI candidate-document review acceptance; it does not execute product
+ tests or grant human/course acceptance.
+
+\paragraph{Human team review and unresolved decisions.}
+Human AI director, teammate reviewer, actual contributions, review discussion
+and authorized acceptance remain TBD, status Open. Melanie Harju and James
+Meyer jointly own the remaining decisions. Confirm sensor/calibration evidence,
+ADC/FTDI wiring and capture/tag schema; SDK/platform/adapter versions and
+cancellation semantics; workload, clocks and timing bounds; both queue capacities,
+overload and failed-drain recovery; recording format, flush/durability and replay
+pacing; health/status schema, OMS baseline/class/tier and CAL/contract; security
+roles, mechanisms and integrity/usable-value policy. The confirmed drain and
+always-stop choices are resolved policy components of otherwise Open decisions.
+All unapproved numerical values remain TBD. Requirements/stories remain Open;
+product checks remain Planned except the two human-confirmed OMS Blocked pairs.
+

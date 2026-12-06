@@ -1,0 +1,29 @@
+\begin{tikzpicture}[yscale=.82,font=\small,p/.style={draw,fill=white,align=center,text width=2.7cm,minimum height=.85cm},msg/.style={-{Stealth[length=5pt]},line width=.6pt},ret/.style={dashed,-{Stealth[length=5pt]},line width=.6pt}]
+\node[p](ui)at(0.0,0){\hyperref[Class:OperatorUI]{OperatorUI}};
+\draw[dashed,gray](0.0,-.5)--(0.0,-13.3);
+\node[p](ctl)at(3.2,0){\hyperref[Class:AcquisitionController]{\shortstack{Acquisition\\Controller}}};
+\draw[dashed,gray](3.2,-.5)--(3.2,-13.3);
+\node[p](src)at(6.4,0){\hyperref[Class:IFtdiReader]{IFtdiReader}};
+\draw[dashed,gray](6.4,-.5)--(6.4,-13.3);
+\node[p](rec)at(9.600000000000001,0){\hyperref[Class:FileRecorder]{FileRecorder}};
+\draw[dashed,gray](9.600000000000001,-.5)--(9.600000000000001,-13.3);
+\node[p](work)at(12.8,0){\hyperref[Class:AcquisitionWorker]{\shortstack{Acquisition\\Worker}}};
+\draw[dashed,gray](12.8,-.5)--(12.8,-13.3);
+\node[p](proc)at(16.0,0){\hyperref[Class:SampleProcessor]{\shortstack{Sample\\Processor}}};
+\draw[dashed,gray](16.0,-.5)--(16.0,-13.3);
+\draw[msg](0,-1.2)--node[midway,above,fill=white,inner sep=1pt,align=center]{start(file,config)}(3.2,-1.2);
+\draw[msg](3.2,-2)--node[midway,above,fill=white,inner sep=1pt,align=center]{prepare(config)}(12.8,-2);
+\draw[msg](12.8,-2.8)--node[midway,above,fill=white,inner sep=1pt,align=center]{open(config)}(6.4,-2.8);
+\draw[ret](6.4,-3.6)--node[midway,above,fill=white,inner sep=1pt,align=center]{sourceReady}(12.8,-3.6);
+\draw[ret](12.8,-4.4)--node[midway,above,fill=white,inner sep=1pt,align=center]{sourceReady}(3.2,-4.4);
+\draw[msg](3.2,-5.2)--node[midway,above,fill=white,inner sep=1pt,align=center]{open(file)}(9.6,-5.2);
+\draw[ret](9.6,-6)--node[midway,above,fill=white,inner sep=1pt,align=center]{fileReady}(3.2,-6);
+\draw (1.6,-6.5) rectangle (17.6,-11.6);
+\node[anchor=north west,fill=white,font=\footnotesize,inner sep=1pt] at (1.6,-6.5){\textbf{alt} [source and file ready; configuration qualified]};
+\draw[msg](3.2,-7.5)--node[midway,above,fill=white,inner sep=1pt,align=center]{start(raw)}(12.8,-7.5);
+\draw[msg](3.2,-8.3)--node[midway,above,fill=white,inner sep=1pt,align=center]{start(raw,ready)}(16,-8.3);
+\draw[msg](3.2,-9.1)--node[midway,above,fill=white,inner sep=1pt,align=center]{start(ready)}(9.6,-9.1);
+\draw[dashed](1.6,-9.6)--(17.6,-9.6);
+\node[align=center,fill=white,text width=14cm]at(9.6,-10.5){[open/configuration failure] latch fault; start no acquisition.\\\textbf{ref} \hyperref[Figure:AcquisitionShutdownSequence]{controlled shutdown} (unstarted activities acknowledge quiescence).};
+\node[align=center,fill=white,text width=17cm]at(8,-12.5){Acquiring starts only after the configured activities acknowledge startup. \textbf{ref} \hyperref[Figure:AcquisitionPipelineSequence]{concurrent pipeline}; status is published independently through \hyperref[Figure:AcquisitionStatusSequence]{the status interaction}.};
+\end{tikzpicture}

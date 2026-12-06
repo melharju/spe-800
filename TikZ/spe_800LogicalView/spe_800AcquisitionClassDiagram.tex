@@ -1,0 +1,25 @@
+\begin{tikzpicture}[font=\small,
+c/.style={draw,fill=white,align=left,inner sep=5pt},
+assoc/.style={line width=.6pt},
+own/.style={{Diamond[fill=black,length=6pt,width=5pt]}-,line width=.7pt},
+dep/.style={dashed,-{Stealth[length=5pt]},line width=.6pt}]
+\node[c] (OperatorUI) at (0,0) {\begin{minipage}{3.7cm}\footnotesize\raggedright \hyperref[Class:OperatorUI]{OperatorUI}\par\smallskip\hrule\smallskip\textit{boundary}\par\smallskip\hrule\smallskip + start(file,config)\par + requestStop()\par + showStatus(snapshot)\end{minipage}};
+\node[c] (AcquisitionController) at (7.5,0) {\begin{minipage}{4.3cm}\footnotesize\raggedright \hyperref[Class:AcquisitionController]{AcquisitionController}\par\smallskip\hrule\smallskip\textit{session controller}\par\smallskip\hrule\smallskip - state : AcquisitionState\par + start(file,config)\par + requestStop()\par + reportFault(kind,ctx)\par + onStageEnded(event)\end{minipage}};
+\node[c] (StatusPublisher) at (15,0) {\begin{minipage}{3.7cm}\footnotesize\raggedright \hyperref[Class:StatusPublisher]{StatusPublisher}\par\smallskip\hrule\smallskip\textit{active status publisher}\par\smallskip\hrule\smallskip + publish(snapshot)\par + run()\par + deliveryFailed(ctx)\end{minipage}};
+\node[c] (AcquisitionWorker) at (0,-5.4) {\begin{minipage}{3.7cm}\footnotesize\raggedright \hyperref[Class:AcquisitionWorker]{AcquisitionWorker}\par\smallskip\hrule\smallskip\textit{active acquisition}\par\smallskip\hrule\smallskip + prepare(config)\par + start(raw)\par + run()\par + requestStop()\par + closeSource()\end{minipage}};
+\node[c] (SampleProcessor) at (5,-5.4) {\begin{minipage}{3.7cm}\footnotesize\raggedright \hyperref[Class:SampleProcessor]{SampleProcessor}\par\smallskip\hrule\smallskip\textit{active qualification}\par\smallskip\hrule\smallskip + start(raw,ready)\par + run()\par + process(record)\end{minipage}};
+\node[c] (FileRecorder) at (10,-5.4) {\begin{minipage}{3.7cm}\footnotesize\raggedright \hyperref[Class:FileRecorder]{FileRecorder}\par\smallskip\hrule\smallskip\textit{active Writer / file sink}\par\smallskip\hrule\smallskip + open(file)\par + start(ready)\par + run()\par + record(record)\par + flushAndClose()\end{minipage}};
+\node[c] (SampleBuffer) at (15,-5.4) {\begin{minipage}{3.7cm}\footnotesize\raggedright \hyperref[Class:SampleBuffer]{SampleBuffer}\par\smallskip\hrule\smallskip\textit{bounded queue; raw / ready}\par\smallskip\hrule\smallskip + put(record): PutOutcome\par + take(): TakeOutcome\par + complete()\end{minipage}};
+\node[c] (AcquisitionState) at (7.5,-9) {\begin{minipage}{3.7cm}\footnotesize\raggedright \hyperref[Class:AcquisitionState]{AcquisitionState}\par\smallskip\hrule\smallskip\textit{enumeration}\par\smallskip\hrule\smallskip Idle; Starting; Acquiring\par StopRequested; Stopping\par Stopped; Faulted\end{minipage}};
+
+\draw[assoc,->] (OperatorUI.east)--node[pos=.10,above]{1} node[pos=.9,above]{1} node[midway,below]{commands}(AcquisitionController.west);
+\draw[assoc,->] (AcquisitionController.east)--node[pos=.1,above]{1} node[pos=.9,above]{1} node[midway,below]{status}(StatusPublisher.west);
+\draw[own] ([xshift=-12mm]AcquisitionController.south)--(6.3,-2.8)--(0,-2.8)--node[pos=.85,left]{0..1}(AcquisitionWorker.north);
+\node[above left] at (6.3,-2.05){1};
+\draw[own] ([xshift=-4mm]AcquisitionController.south)--(7.1,-3.3)--(5,-3.3)--node[pos=.85,left]{0..1}(SampleProcessor.north);
+\node[left] at (7.1,-2.2){1};
+\draw[own] ([xshift=4mm]AcquisitionController.south)--(7.9,-3.3)--(10,-3.3)--node[pos=.85,right]{0..1}(FileRecorder.north);
+\node[right] at (7.9,-2.2){1};
+\draw[own] ([xshift=12mm]AcquisitionController.south)--(8.7,-2.8)--(15,-2.8)--node[pos=.85,right]{0..2}(SampleBuffer.north);
+\node[above right] at (8.7,-2.05){1};
+\end{tikzpicture}
