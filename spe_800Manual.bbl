@@ -130,14 +130,6 @@ D.~Muresan, ``Spe800 week 04: Uml for software design,'' 2026, supplied slide
   \url{https://tectonic-typesetting.github.io/book/latest/ref/v1cli.html}
 \BIBentrySTDinterwordspacing
 
-\bibitem{SPE800SubmittedDocumentCommit}
-\BIBentryALTinterwordspacing
-``Spe-800 latest submitted document revision,'' GitHub repository commit, Dec.
-  2026, requester-designated submitted revision; commit identity and clean
-  checkout verified locally on December 5, 2026. [Online]. Available:
-  \url{https://github.com/melharju/spe-800/commit/7c7f74097a62fd6a9d86ae48174ba05c6af5f812}
-\BIBentrySTDinterwordspacing
-
 \bibitem{HomebrewInstallation}
 \BIBentryALTinterwordspacing
 \emph{{Homebrew Installation}}, Homebrew, accessed: October 13, 2026. [Online].
