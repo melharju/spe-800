@@ -1,0 +1,29 @@
+{
+  "review_date": "2026-12-06",
+  "reviewers": [
+    "James Meyer",
+    "Melanie Harju"
+  ],
+  "decision": "Accepted",
+  "scope": "Current Assignment 3 diagrams and AI-authored work in delivered document0.3.1",
+  "accepted_pdf_version": "0.3.1",
+  "accepted_pdf_sha256": "cb8ff7c67300eb67fcf50b722e3d53fa163458624aecb5068d76018926ea9866",
+  "evidence_origin": "Explicit requester confirmation in this chat; no meeting attendance or signatures inferred",
+  "team_explanation_verbatim": "When acquisition begins the system takes the raw sample buffer data in and feeds it into the sample processor. Once processed the sample is then fed into the file recorder where the data is saved off for future use. Prior to stopping acquisition all sample data is drained from the buffer. In the case of any errors the system will stop and require a reset.",
+  "approved_diagram_sources_sha256": {
+    "TikZ/spe_800ArchitectureOverview/spe_800InitialAcquisitionArchitecture.tex": "09419b04f551ade835ba6ef818947cc559b2b57c7d680e1216ab585ca1413ec1",
+    "TikZ/spe_800LogicalView/spe_800AcquisitionClassDiagram.tex": "fc2fd140bfbb1b00a4f811cb5ee04c63afc8c85c232e8efcb0d85c2dade8e61f",
+    "TikZ/spe_800LogicalView/spe_800AcquisitionDataClassDiagram.tex": "05e47b35ab9e95fcbca4ef1a29beabf7c1d411e922ada78e131bf1e71bb2641b",
+    "TikZ/spe_800ProcessView/spe_800AcquisitionPipelineSequence.tex": "948eca3d76f10441db3ce5fba2c3f952906971e734020dec43604604068a36f7",
+    "TikZ/spe_800ProcessView/spe_800AcquisitionSequence.tex": "6d766ad1457993387e8cb2d7b0cb011733f020ad2a0049decbf0bc649f2f70e0",
+    "TikZ/spe_800ProcessView/spe_800AcquisitionShutdownSequence.tex": "f7d75948b857e0374461ca75166a82791acd17811c2deb1cf6a1cf3283543e35",
+    "TikZ/spe_800ProcessView/spe_800AcquisitionState.tex": "198e454482cf28e7723d96fa8f1a025acdb4bb748c0406fff3e7a91fb0af77cb",
+    "TikZ/spe_800ProcessView/spe_800AcquisitionStatusSequence.tex": "083fd73cb81b3ef9b56c0c75dcbb5e90644d32e5ede7a03e7f117195ce567d8e",
+    "TikZ/spe_800UseCases/spe_800AcquisitionUseCases.tex": "ac31d7e60e578fc02b7ea7f11e5ca935a96ac367c4e6ec6084a4e612f705cf44"
+  },
+  "requirement_and_story_status": "Open",
+  "product_check_status": "Planned except existing confirmed OMS Blocked pairs",
+  "unapproved_values": "TBD",
+  "approval_limits": "Diagram and AI-authored document acceptance only; no product test execution, requirement-baseline approval or official release inferred",
+  "reset_mechanism": "TBD; controlled stop/restart and fault mapping remain in the referenced design and decisions"
+}

@@ -100,7 +100,7 @@ Identifier & \ValidationID{VAL-009}\\
 Need / story & \hyperref[Need:SN-006]{SN-006}; \UserStoryRef{US-009}\\
 Scenario / stakeholder & Agreed exercise for the operator or maintainer: stop acquisition after a request or shutdown fault and recover deliberately. Actual participant TBD.\\
 Intended benefit & leave the subsystem in its defined safe stopped state without an unintended restart\\
-Acceptance & Starting from Running or Faulted, request stop or inject a shutdown-requiring fault. The stakeholder can distinguish Stopping, Stopped and stop failure; Stopped is shown only when the agreed stop procedure has succeeded. Buffered-data disposition, hardware safe state, cancellation limit and restart authorization are TBD. Recovery does not occur merely because the fault disappears.\\
+Acceptance & From Running, Starting or Faulted, request stop or inject an SDK read error. The operator/maintainer observes requested stop separately from completed shutdown. Accepted samples drain before file close; source quiescence and all activity/file completion acknowledgements are required. A read error remains Faulted and requires deliberate authorized restart after cleanup and requalification. Failed draining cannot be reported Stopped. Hardware safe actions, cancellation limits, exact access roles, durability and failed-drain recovery remain TBD.\\
 Procedure / mappings & \TestCaseRef{TC-034}; \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}; \RequirementRef{REQ-F-009}, \RequirementRef{REQ-F-010}, \RequirementRef{REQ-F-011}, \RequirementRef{REQ-F-016}, \RequirementRef{REQ-S-004}\\
 Expected evidence & Actual stakeholder decisions, observations, rationale and authorized disposition. None is recorded yet.\\
 Status & \StatusPlanned; not executed or accepted.\\
@@ -131,6 +131,13 @@ Procedure / mappings & \TestCaseRef{TC-046}; \UseCaseRef{UC-004}, \UseCaseRef{UC
 Expected evidence & Actual stakeholder decisions, observations, rationale and authorized disposition. None is recorded yet.\\
 Status & \StatusPlanned; not executed or accepted.\\
 \bottomrule\end{tabularx}
+
+\paragraph{Confirmed Assignment 3 stop policy.}
+The December 6 human decision selects draining accepted samples before file
+close and stop after every SDK read error, followed only by deliberate
+authorized restart. Failed draining/closing remains a visible fault; detailed
+cancellation, timing, durability and access-role values remain TBD. See
+\hyperref[Section:AcquisitionStopAndReadError]{the shared stop definition}.
 
 \section{Retained Template Guidance and Examples}
 \section{Validation Register}

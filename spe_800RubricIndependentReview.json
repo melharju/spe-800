@@ -1,0 +1,158 @@
+{
+  "reviewer": "Codex Independent Reviewer IR-02 \u2014 rubric follow-up",
+  "reviewer_type": "Independent AI reviewer, not a human teammate",
+  "date": "2026-12-06",
+  "scope": "Read-only review against mseManualStudent-V1.52 Section 4.25.6 Table 4.6 physical pages129\u2013130; source correction author is parent agent. No product tests or human acceptance.",
+  "review_status": "Open",
+  "target_delivery_version": "0.3.1",
+  "historical_review": "Version0.3.0 review remains historical and is not replaced by this follow-up.",
+  "grading_limitation": "No awarded course score or full-grade claim. Human team explanation/acceptance component remains Open pending actual human evidence.",
+  "criteria": [
+    {
+      "criterion": "Use case diagram and table",
+      "rubric_points": 15,
+      "assessment": "Boundary, external actors and goals present; complete UC004 fields and alternatives/postconditions present. Mainflow currently omits processor/ready queue and misattributes source opening; RB01."
+    },
+    {
+      "criterion": "Initial class diagram",
+      "rubric_points": 20,
+      "assessment": "Acquisition, transfer, processing, recording/control allocated; composition justification and register links present. Merged raw/ready associations produce ambiguous association-end multiplicities; RB02."
+    },
+    {
+      "criterion": "Sequence diagram",
+      "rubric_points": 15,
+      "assessment": "Linked startup/repeated concurrent pipeline/stop/status diagrams cover handoff, unconditional SDK-error controlled stop and pending accepted-data draining. No new sequence deficiency found in this source review."
+    },
+    {
+      "criterion": "State machine diagram",
+      "rubric_points": 15,
+      "assessment": "Legal states and restart guard present. Faulted permits cleanup pending, but no explicit all-ended completion event sets shutdownComplete after a latched-fault drain; RB03."
+    },
+    {
+      "criterion": "Class responsibility register",
+      "rubric_points": 15,
+      "assessment": "All11 modeled class/interface/enum entries have purpose, responsibility, collaborators, ownership and lifetime. Raw/ready role adjustment must synchronize register prose."
+    },
+    {
+      "criterion": "Traceability and design rationale",
+      "rubric_points": 10,
+      "assessment": "Source stories, requirements, representative cross-view support and planned verification/validation links present; assumptions and ARC001\u2013003 alternatives/rationales present. Numeric limits remainTBD."
+    },
+    {
+      "criterion": "Integrated manual and team review",
+      "rubric_points": 10,
+      "assessment": "Artifacts in correct chapters with named links and prior documented findings. Latest0.3.0 link/layout check clean. v1.52 review changes and remaining questions must be added without rewriting historical0.3.0 acceptance; human-team explanation/acceptance remainsOpen (2point component)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "RB01",
+      "criterion": "Use case diagram and table",
+      "severity": "Medium",
+      "source": "spe_800UseCases.tex:60",
+      "observation": "UC004 steps2\u20134 describe controller opening the source and a two-stage Worker\u2192Buffer\u2192Recorder path, while class/sequence assign Worker.prepare to source opening and use processor plus distinct raw/ready queues.",
+      "necessary_action": "Update abstract success flow to match delegated source preparation and three-stage data handoff; preserve goal-level wording.",
+      "status": "Open",
+      "disposition": "Source correction independently verified; final rendered-PDF layout check Planned."
+    },
+    {
+      "id": "RB02",
+      "criterion": "Initial class diagram",
+      "severity": "Medium",
+      "source": "TikZ/spe_800LogicalView/spe_800AcquisitionDataClassDiagram.tex:25\u201327",
+      "observation": "A single processor-to-SampleBuffer association with multiplicity2 conflates raw-input and ready-output roles. Worker and recorder each1 at opposite buffer ends then misleadingly apply to both roles.",
+      "necessary_action": "Separate named raw and ready role associations, each exactly1 queue per prepared activity. Opposite ends0..1 plus role/invariant constraints avoid claiming every queue has both a worker and recorder. Retain one SampleBuffer class and its2 instances; capacities remainTBD.",
+      "status": "Open",
+      "disposition": "Source correction independently verified; final rendered-PDF layout check Planned."
+    },
+    {
+      "id": "RB03",
+      "criterion": "State machine diagram",
+      "severity": "Medium",
+      "source": "TikZ/spe_800ProcessView/spe_800AcquisitionState.tex:18\u201326",
+      "observation": "Faulted may legitimately be reached before shutdown completes, yet diagram has no explicit all-activities-ended/drained/fileClosed event setting shutdownComplete for a faulted session. Restart guard therefore depends on prose-only completion effect.",
+      "necessary_action": "Show all-ended guarded fault completion and effect shutdownComplete=true, with failure/incomplete handling retainingfalse. Do not pretend enteringFaulted itself proves completed shutdown or change always-stop/drain policy.",
+      "status": "Open",
+      "disposition": "Source correction independently verified; final rendered-PDF layout check Planned."
+    },
+    {
+      "id": "RB04",
+      "criterion": "Integrated manual and team review",
+      "severity": "Open human decision",
+      "source": "spe_800DevelopmentPlan.tex: independent review/human team section",
+      "observation": "AI-only candidate acceptance cannot satisfy the human explanation and acceptance component.",
+      "necessary_action": "RetainOpen, ask owners for actual human review findings/explanation/acceptance; never invent approval.",
+      "status": "Open"
+    }
+  ],
+  "final_pdf_recheck": "Accepted after independent final hash, metadata, named destinations, internal links, clean log, stable indexes and rendered corrections/quote check.",
+  "baseline_pdf_sha256": "351e50ffa7054f80a89e99255e7a33d358fcb3fecd83208c9abae8c865e8a31c",
+  "source_correction_recheck": {
+    "reviewer": "Codex Independent Reviewer IR-02 \u2014 rubric follow-up",
+    "status": "Open",
+    "corrected_findings": [
+      "RB01",
+      "RB02",
+      "RB03"
+    ],
+    "assessment": "UC004 now matches delegated source preparation and the3-stage pipeline, with separate success/minimal postconditions. Distinct raw and ready queue associations have coherent1queue-per-activity multiplicities and exclusive producer/consumer constraints. Faulted internal shutdownOK/shutdownFailed effects and shared completion predicate preserve fault visibility and restart guards. No confirmed human policy is changed.",
+    "formal_notation_followup": "Resolved and independently inspected in rendered PDF: guarded fault completion and separate shutdownFailed trigger; explicitStarting reset and Faulted internal completion/failure effects.",
+    "source_sha256": {
+      "spe_800UseCases.tex": "4255c9de8a6f4e82d40a6879c0ef5cd6baca8c42427e4e5f51cf009af9ff7a00",
+      "spe_800LogicalView.tex": "13dc1106282f4c802433c5cd637ef76586a868c734fef8f71f797a1e48182c16",
+      "spe_800ProcessView.tex": "39e23f51380f1e29073dab6973ce1f82f9c3f0c08ee7fb11a5acd0dc14031e87",
+      "TikZ/spe_800LogicalView/spe_800AcquisitionDataClassDiagram.tex": "97b96c29639a5808f61506b278841ed6746d7c32ee6e587e1df115675a101a73",
+      "TikZ/spe_800ProcessView/spe_800AcquisitionState.tex": "9f854939059addcd9c73af157fa27d13653a546276ad4ad95cb11026e26f3363"
+    },
+    "source_acceptance": "Accepted as corrected initial candidate architecture source for continued development, subject to final PDF layout/link review. Human acceptance remains Open."
+  },
+  "candidate_acceptance": {
+    "reviewer": "Codex Independent Reviewer IR-02 \u2014 rubric follow-up",
+    "quote": "Accepted as a corrected initial Assignment 3 candidate architecture against the v1.52 rubric for continued development; RB-01\u201303 are addressed, and human team explanation and acceptance remain Open/TBD.",
+    "scope": "Independent AI document/model acceptance only; no grade, human acceptance, product tests, verification, validation or release approval.",
+    "visual_inspection": {
+      "pages": [
+        99,
+        100,
+        117,
+        131
+      ],
+      "result": "UC004 flow and separate postconditions, raw/ready associations with multiplicities, and state failure/completion routes are legible; no observed overlap or clipping."
+    },
+    "final_disposition": "Accepted after independent final hash, metadata, named destinations, internal links, clean log, stable indexes and rendered corrections/quote check."
+  },
+  "final_generated_pdf_recheck": {
+    "pdf_sha256": "cb8ff7c67300eb67fcf50b722e3d53fa163458624aecb5068d76018926ea9866",
+    "pages": 303,
+    "internal_links": 3687,
+    "named_destinations": 1237,
+    "unresolved_targets": [],
+    "latex_warnings": 0,
+    "index_references_stable": true,
+    "version": "0.3.1",
+    "exact_acceptance_quote_pages": [
+      42
+    ],
+    "diagram_pages": {
+      "UML class diagram, collaboration": [
+        117
+      ],
+      "UML state-machine diagram:": [
+        131
+      ],
+      "Recording sensor data use case": [
+        99
+      ],
+      "Rubric Evidence and Review": []
+    },
+    "visual_recheck": "Independently inspected final acceptance quote page42, data-class117 and state131: exact quote accurately recorded; multiplicities, guards, effects and routes legible with no observed collision/clipping. UC004 pages99\u2013100 independently inspected in preceding candidate; content/layout retained.",
+    "scope": "AI document/model/layout/link review only; human acceptance Open/TBD and product checks unexecuted.",
+    "last_visual_change": "Independently inspected latest state131 after removal of SourceError label white background. Horizontal connector and both bends remain visible; shortened label is legible below line; no text/box/arrow overlap observed. Acceptance unchanged."
+  },
+  "acceptance": {
+    "reviewer": "Codex Independent Reviewer IR-02 \u2014 rubric follow-up",
+    "disposition": "Accepted for continued candidate-document development after final generated-PDF checks.",
+    "human_acceptance": "Open/TBD by explicit human response; no full-grade claim.",
+    "product_evidence": "No product test execution or verification/validation acceptance implied."
+  }
+}

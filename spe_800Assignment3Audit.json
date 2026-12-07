@@ -1,0 +1,45 @@
+{
+  "stories": 8,
+  "requirements": 29,
+  "project_use_cases": 3,
+  "class_register_entries": 11,
+  "editable_uml_projections": 9,
+  "reciprocal_trace": true,
+  "allowed_statuses": true,
+  "canonical_text_consistent": true,
+  "date": "2026-12-06",
+  "version": "0.3.0",
+  "pdf_pages": 298,
+  "pdf_sha256": "351e50ffa7054f80a89e99255e7a33d358fcb3fecd83208c9abae8c865e8a31c",
+  "internal_links": 3655,
+  "invalid_internal_destinations": [],
+  "diagram_pages": {
+    "AcquisitionUseCases": 95,
+    "AcquisitionClassDiagram": 112,
+    "AcquisitionDataClassDiagram": 113,
+    "AcquisitionSequence": 122,
+    "AcquisitionPipelineSequence": 123,
+    "AcquisitionShutdownSequence": 124,
+    "AcquisitionStatusSequence": 125,
+    "AcquisitionState": 127
+  },
+  "build_engine": "Tectonic 0.17.0",
+  "index_references_stable": true,
+  "latex_layout_warnings": [],
+  "independent_reviewer": "Codex Independent Reviewer IR-02",
+  "independent_acceptance": {
+    "reviewer": "Codex Independent Reviewer IR-02",
+    "date": "2026-12-06",
+    "disposition": "Accepted as an initial Assignment 3 candidate architecture for continued development, with remaining hardware, timing, queue, durability and human team decisions explicitly Open.",
+    "scope": "Independent AI candidate-document/model review only; not human/course acceptance, baseline implementation approval, product verification/validation, release or OMS conformance.",
+    "final_pdf_recheck": "Accepted after independent generated-PDF text, internal-link, metadata and visual checks; no pending final-PDF recheck."
+  },
+  "human_acceptance": "Open; actual human team review and contribution evidence TBD",
+  "confirmed_policy": {
+    "pending_accepted_samples": "Drain before closing",
+    "SDK_read_error": "Always stop; deliberate restart required",
+    "durability_and_flush_guarantees": "TBD",
+    "version_patch": "Increment only for delivered PDFs"
+  },
+  "new_commit_or_push": false
+}

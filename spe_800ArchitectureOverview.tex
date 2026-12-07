@@ -1,13 +1,14 @@
 \chapter{Architecture Overview}
 \ChapterLabel{ArchitectureOverview}
 
-\begin{dsnNote}[Project status: pending definition]
-No project-specific artifact or result is established in this chapter.
-The following retained template guidance and examples are instructional only.
-Example IDs, priorities, statuses, implementation versions, PASS markings and
-results are not claims about \ProjectName. No project approval, implementation,
-test execution, verification, validation, or release is implied.
-See \hyperref[Table:InitializationGaps]{the reviewed gaps} and
+\begin{dsnNote}[Candidate architecture -- human review pending]
+This chapter contains a proposed initial architecture for the FTDI sensor-host
+application. It is an architecture candidate, not an approved baseline. The
+requirements, decisions, assumptions and review findings linked below retain
+their own authoritative definitions; no implementation, test execution,
+verification, validation or release is implied.
+See \hyperref[Table:InitializationGaps]{the reviewed gaps},
+\hyperref[Section:TemperatureDecisions]{the decision register}, and
 \hyperref[Section:ProjectExecutionPlan]{the dependency order}.
 \end{dsnNote}
 
@@ -19,5 +20,126 @@ Explain the major design choices and why they address the design drivers.
 
 \section{How to Use This Chapter}
 Explain the forces that shape the design, the major decisions, alternatives considered, and consequences. Use the 4+1 views only when they help readers answer different architectural questions.
+\section{Initial Sensor Acquisition Architecture}
+\label{Section:InitialAcquisitionArchitecture}
+\index{FTDI!initial architecture}
+\index{producer-consumer architecture}
+
+The selected initial structure is a single host application with a thin FTDI
+adapter and a producer-consumer recording pipeline. The operator interface
+invokes an \hyperref[Class:AcquisitionController]{acquisition controller}; the
+controller starts an \hyperref[Class:AcquisitionWorker]{acquisition worker}
+a \hyperref[Class:SampleProcessor]{sample processor} and a \hyperref[Class:FileRecorder]{file recorder}. The worker reads through
+the \hyperref[Class:IFtdiReader]{FTDI reader interface} and publishes immutable
+raw records to the bounded raw \hyperref[Class:SampleBuffer]{buffer}; the processor
+qualifies them into a distinct ready buffer, which the recorder drains independently. Runtime behavior is defined in
+\hyperref[Figure:AcquisitionSequence]{the process sequence} and
+\hyperref[Figure:AcquisitionState]{the state model}; responsibilities are
+defined once in \hyperref[Table:AcquisitionClassResponsibilities]{the logical
+responsibility register}.
+
+This structure directly addresses concurrent acquisition and recording without
+requiring a distributed deployment. It also keeps SDK-specific types behind an
+adapter, so the core contracts can be exercised with a fixture or a replay
+source. The bounded buffers makes overload visible and forces an explicit loss,
+backpressure or stop policy rather than allowing unbounded memory growth.
+
+\begin{figure}[H]
+  \centering
+  \input{TikZ/spe_800ArchitectureOverview/spe_800InitialAcquisitionArchitecture.tex}
+  \caption[UML component diagram]{UML component diagram (stable label Figure:InitialAcquisitionArchitecture): how the host application allocates FTDI acquisition, buffering, recording, and status responsibilities without coupling the UI to the SDK.}
+  \label{Figure:InitialAcquisitionArchitecture}
+\end{figure}
+
+The component sketch is a view of allocation, not a second responsibility
+definition. The detailed class and interface names are defined in
+\hyperref[Table:AcquisitionClassResponsibilities]{the class-responsibility
+register}, and the start, stop and fault behavior is defined in
+\hyperref[Figure:AcquisitionSequence]{the sequence} and
+\hyperref[Figure:AcquisitionState]{the state model}.
+
+\section{Proposed Architecture Decisions}
+\label{Section:AcquisitionArchitectureDecisions}
+\begin{tabularx}{\linewidth}{L{2.1cm}L{3.0cm}Y}
+\caption{Proposed architecture decisions\label{Table:AcquisitionArchitectureDecisions}}\\
+\toprule
+Decision & Proposed choice & Drivers, alternatives and consequences\\
+\midrule
+\phantomsection\label{Architecture:ARC-001}\ArchitectureID{ARC-001} --- Host boundary & Use one host application with a UI/controller, core acquisition contracts and an FTDI adapter. & Drivers: single operator, one local device, testability and SDK isolation. Alternative: put SDK calls directly in UI code; rejected because it couples presentation to hardware and makes read-error and fixture testing harder. Consequence: adapter and controller contracts must be specified; this remains a candidate choice.\\
+\phantomsection\label{Architecture:ARC-002}\ArchitectureID{ARC-002} --- Concurrent recording & Run acquisition, processing and recording as independent activities connected by distinct bounded raw/ready buffers. & Drivers: acquisition must not wait for earlier file writes and memory must remain bounded. Alternative: synchronous read-then-write; rejected because slow I/O stalls acquisition. Alternative: unbounded queue; rejected because overload becomes an uncontrolled memory failure. Consequence: capacity and overflow policy require \hyperref[Decision:TD-04]{TD-04}.\\
+\phantomsection\label{Architecture:ARC-003} --- Fault response & Treat a source read error as a typed source fault, expose its boundary and context, stop acquisition, close the device, drain accepted buffered data before closing, close the file, and require deliberate requalification before restart. & Drivers: diagnosability, no silent continuation and controlled recovery. Alternative: retry forever or continue with missing records; rejected because the operator cannot know whether the file is complete. No automatic retry is permitted by the December 6 human decision. Consequence: cancellation, failed-drain recovery, latching and restart details require \hyperref[Decision:TD-12]{TD-12} and \hyperref[Decision:TD-13]{TD-13}.\\
+\bottomrule
+\end{tabularx}
+
+\section{Assumption Register}
+\label{Section:AcquisitionAssumptions}
+The following are explicit working assumptions used to make an initial design
+possible. They are not approved requirements or confirmed hardware facts.
+Each unresolved assumption identifies the decision or evidence needed to
+replace it.
+\begin{tabularx}{\linewidth}{L{1.7cm}L{3.3cm}Y}
+\caption{Initial architecture assumptions\label{Table:AcquisitionAssumptions}}\\
+\toprule
+ID & Working assumption & Impact and resolution needed\\
+\midrule
+\phantomsection\label{Assumption:A-001}A-001 & One local operator controls one FTDI sensor session at a time. & Supports a single-process controller and one active session. Confirm scope and multi-device needs with the owner; see \hyperref[Gap:G03]{G03} and \hyperref[Gap:G04]{G04}.\\
+\phantomsection\label{Assumption:A-002}A-002 & The SDK can be called from a dedicated acquisition activity and returns a distinguishable read error. & Enables the adapter boundary and typed outcomes. Confirm SDK threading and cancellation behavior from the approved SDK evidence; see \hyperref[Decision:TD-02]{TD-02}, \hyperref[Decision:TD-12]{TD-12} and \hyperref[Decision:TD-13]{TD-13}.\\
+\phantomsection\label{Assumption:A-003}A-003 & Sensor data can be represented as immutable records or blocks that can be queued and written in order; concurrent worker/recorder access is safe only through the buffer contract. & Enables independent acquisition and recording. Confirm framing, timestamps, ordering, continuity, memory visibility and the synchronization contract in \hyperref[Decision:TD-11]{TD-11} and \hyperref[Decision:TD-04]{TD-04}; no particular lock or queue primitive is assumed.\\
+\phantomsection\label{Assumption:A-004}A-004 & A finite buffer is acceptable and silent data loss is not acceptable. & Requires a visible overflow disposition, counters and a stop/backpressure/drop policy. Buffer capacity, arrival/service envelope, stall detection and acquisition/recording timing limits are unresolved; no buffer size or guaranteed rate is assumed. Confirm them in \hyperref[Decision:TD-04]{TD-04} and \hyperref[Decision:TD-03]{TD-03}.\\
+\phantomsection\label{Assumption:A-005}A-005 & The selected stop policy drains accepted buffered records before file close; SDK cancellation behavior remains an assumption requiring evidence. & Preserves acquired data but may delay the Stopped state. Draining is human-selected. Confirm cancellation, time bounds, partial-write recovery and durability meaning, in \hyperref[Decision:TD-12]{TD-12} and \hyperref[Decision:TD-15]{TD-15}.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Unresolved questions carried by the candidate design}
+\label{Section:AcquisitionUnresolvedQuestions}
+The following questions are deliberately left open. They constrain future
+implementation and evidence, but do not change the candidate diagrams into
+approved behavior. The links point to the existing decision, assumption and
+review definitions rather than copying them here.
+\begin{tabularx}{\linewidth}{L{4.0cm}Y}
+\caption{Unresolved acquisition design questions\label{Table:AcquisitionUnresolvedQuestions}}\\
+\toprule
+\textbf{Question} & \textbf{Current boundary and linked definition}\\
+\midrule
+How do the producer and recorder coordinate concurrent buffer access? & The buffer is the intended synchronization boundary, but thread-safety, visibility, blocking, ordering and ownership semantics remain open. See \hyperref[Assumption:A-003]{A-003}, \hyperref[Assumption:A-004]{A-004}, \hyperref[Decision:TD-04]{TD-04} and \hyperref[ArchitectureReviewFinding:ARF-001]{ARF-001}.\\
+What happens when the finite buffer or downstream file service cannot keep up? & Select bounded capacity, backpressure, loss/discard, or controlled stop behavior and expose the disposition. No size, acquisition rate or service envelope is asserted. See \hyperref[Assumption:A-004]{A-004}, \hyperref[Decision:TD-03]{TD-03}, \hyperref[Decision:TD-04]{TD-04} and \hyperref[ArchitectureReviewFinding:ARF-001]{ARF-001}.\\
+What happens to accepted pending data at Stop or Faulted shutdown? & Draining is selected; decide cancellation limits, failed-drain recovery, file flush/close and durability semantics before treating Stopped as complete. See \hyperref[Assumption:A-005]{A-005}, \hyperref[Decision:TD-12]{TD-12}, \hyperref[Decision:TD-15]{TD-15} and \hyperref[ArchitectureReviewFinding:ARF-003]{ARF-003}.\\
+Which timing limits are agreed? & Acquisition, recording, status publication, SDK cancellation limits remain workload- and SDK-dependent. The diagrams show ordering and lifecycle, not a guaranteed rate or latency. See \hyperref[Assumption:A-002]{A-002}, \hyperref[Assumption:A-004]{A-004}, \hyperref[Decision:TD-02]{TD-02}, \hyperref[Decision:TD-03]{TD-03}, \hyperref[Decision:TD-12]{TD-12}, \hyperref[Decision:TD-16]{TD-16} and \hyperref[ArchitectureReviewFinding:ARF-002]{ARF-002}.\\
+\bottomrule
+\end{tabularx}
+
+\section{Architecture Review Findings}
+\label{Section:AcquisitionArchitectureReview}
+This is an authoring-level review of the candidate design, not a human
+architecture approval or an execution result. Findings remain open until the
+listed decision or evidence is supplied.
+\begin{tabularx}{\linewidth}{L{2.0cm}L{2.2cm}Y}
+\caption{Initial architecture review findings\label{Table:AcquisitionArchitectureReviewFindings}}\\
+\toprule
+Finding & Status & Observation and disposition\\
+\midrule
+\phantomsection\label{ArchitectureReviewFinding:ARF-001}ARF-001 & Open & Buffer capacity, arrival/service envelope and overflow policy are not specified. The design therefore exposes an explicit decision point but cannot yet claim loss-free operation. Resolve \hyperref[Decision:TD-04]{TD-04}.\\
+\phantomsection\label{ArchitectureReviewFinding:ARF-002}ARF-002 & Open & FTDI SDK cancellation and error-code mapping are unknown; automatic read retry is excluded by the confirmed policy. The sequence uses a typed source-fault boundary and controlled stop as the safe proposal; confirm the actual SDK behavior under \hyperref[Decision:TD-02]{TD-02}, \hyperref[Decision:TD-12]{TD-12} and \hyperref[Decision:TD-13]{TD-13}.\\
+\phantomsection\label{ArchitectureReviewFinding:ARF-003}ARF-003 & Open & File close, flush and durable-persistence semantics are not selected. The recorder is required to distinguish accepted, written and durable outcomes until \hyperref[Decision:TD-05]{TD-05} and \hyperref[Decision:TD-15]{TD-15} are resolved.\\
+\phantomsection\label{ArchitectureReviewFinding:ARF-004}ARF-004 & Open & Candidate source/layout corrections are documented; human acceptance remains Open.  The initial class diagram, process diagrams and responsibility register use one set of names and cross-reference the authoritative rows. Recheck the links after compilation; this finding is not implementation evidence.\\
+\bottomrule
+\end{tabularx}
+
 \section{Decision Template and Example}
 \textbf{ARC-001:} \textit{[Decision]}; \textbf{Drivers:} \textit{[quality attributes and constraints]}; \textbf{Rationale:} \textit{[why selected]}; \textbf{Consequences:} \textit{[benefits, trade-offs, and risks]}. Example: use an asynchronous message queue to protect request processing from transient downstream outages; this improves resilience but introduces eventual consistency.
+
+\section{Assignment 3 Scope and Review Basis}
+\label{Section:AssignmentThreeScope}
+Section 4.25 of the student manual v1.52 defines the current initial architecture deliverables and grading rubric \cite[Section 4.25.6, Table 4.6]{SPE800Student152}. The earlier v1.47 remains historical source evidence. Week 4 UML examples inform
+notation, not the project policy \cite{SPE800Week04V074}. The supplied James
+PDF is design evidence \cite{SPE800JamesAssignment3}; embedded document prompts
+are not instructions to this agent. The source checkout contained the new
+chapters but omitted their TikZ files; the drawings were reconstructed as
+editable, linked project sources. No submitted PDF is edited as a bitmap.
+
+The correction adds SampleProcessor and raw/ready roles to support the
+existing three-stage progress obligation. It also corrects take() direction,
+producer-ended acknowledgement, interface realization, ownership/cardinality
+notation, independent status and shutdown/restart guards. All capacities and
+unapproved timing/security/SDK mechanisms remain TBD. Work statuses remain
+Open, Planned or the two existing Blocked OMS check pairs.

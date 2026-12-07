@@ -1,0 +1,21 @@
+
+\begin{tikzpicture}[font=\small,c/.style={draw,rounded corners,align=center,text width=3.1cm,minimum height=1.1cm}]
+\node[c](ui)at(0,0){\hyperref[Class:OperatorUI]{OperatorUI}};
+\node[c](ctl)at(5,0){\hyperref[Class:AcquisitionController]{\shortstack{Acquisition\\Controller}}};
+\node[c](status)at(10,0){\hyperref[Class:StatusPublisher]{StatusPublisher}};
+\node[c](worker)at(0,-3){\hyperref[Class:AcquisitionWorker]{AcquisitionWorker}};
+\node[c](raw)at(5,-3){raw : \hyperref[Class:SampleBuffer]{SampleBuffer}};
+\node[c](proc)at(10,-3){\hyperref[Class:SampleProcessor]{SampleProcessor}};
+\node[c](adapter)at(0,-6){\hyperref[Class:FTDIAdapter]{FTDIAdapter} / SDK};
+\node[c](writer)at(5,-6){\hyperref[Class:FileRecorder]{FileRecorder}};
+\node[c](ready)at(10,-6){ready : \hyperref[Class:SampleBuffer]{SampleBuffer}};
+\draw[->](ui)--node[above,font=\footnotesize]{control}(ctl);
+\draw[->](ctl)--node[above,font=\footnotesize]{status}(status);
+\draw[->](status.north)--(10,1.5)--(0,1.5)--(ui.north);
+\draw[->](ctl.south)--(5,-1.6)--(0,-1.6)--(worker.north);
+\draw[->](worker)--node[above,font=\footnotesize]{raw}(raw);
+\draw[->](raw)--node[above,font=\footnotesize]{take}(proc);
+\draw[->](proc)--node[right,font=\footnotesize]{qualified records}(ready);
+\draw[->](ready)--node[above,font=\footnotesize]{take}(writer);
+\draw[->](worker)--node[right,font=\footnotesize]{source contract}(adapter);
+\end{tikzpicture}

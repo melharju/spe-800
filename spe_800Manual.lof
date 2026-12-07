@@ -7,8 +7,19 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {6.1}{\ignorespaces Simple UML use-case diagram for the temperature sensor subsystem.}}{72}{figure.6.1}%
-\contentsline {figure}{\numberline {6.2}{\ignorespaces Generic high-level use case diagram.}}{76}{figure.6.2}%
+\contentsline {figure}{\numberline {6.1}{\ignorespaces UML use-case diagram}}{79}{figure.6.1}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {7.1}{\ignorespaces UML component diagram}}{87}{figure.7.1}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {9.1}{\ignorespaces UML class diagram: ownership}}{97}{figure.9.1}%
+\contentsline {figure}{\numberline {9.2}{\ignorespaces UML class diagram: source and data}}{98}{figure.9.2}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {10.1}{\ignorespaces UML sequence diagram: start}}{107}{figure.10.1}%
+\contentsline {figure}{\numberline {10.2}{\ignorespaces UML sequence diagram: concurrent pipeline}}{108}{figure.10.2}%
+\contentsline {figure}{\numberline {10.3}{\ignorespaces UML sequence diagram: stop and SDK read error}}{109}{figure.10.3}%
+\contentsline {figure}{\numberline {10.4}{\ignorespaces UML sequence diagram: independent status}}{110}{figure.10.4}%
+\contentsline {figure}{\numberline {10.5}{\ignorespaces UML state-machine diagram}}{112}{figure.10.5}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
@@ -20,14 +31,10 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
+\contentsline {figure}{\numberline {C.1}{\ignorespaces AI agent activity from repository instructions through the generic skill, AIS selection, Context, Steps, Acceptance, and execution.}}{233}{figure.C.1}%
 \addvspace {10\p@ }
-\addvspace {10\p@ }
-\addvspace {10\p@ }
-\addvspace {10\p@ }
-\contentsline {figure}{\numberline {C.1}{\ignorespaces AI agent activity from repository instructions through the generic skill, AIS selection, Context, Steps, Acceptance, and execution.}}{199}{figure.C.1}%
-\addvspace {10\p@ }
-\contentsline {figure}{\numberline {D.1}{\ignorespaces AI-assisted development and validation handoffs.}}{223}{figure.D.1}%
-\contentsline {figure}{\numberline {D.2}{\ignorespaces Activity connecting Appendix C skill definitions and Acceptance to Appendix D execution. The agent-count decision belongs to Appendix D for every selected task.}}{224}{figure.D.2}%
+\contentsline {figure}{\numberline {D.1}{\ignorespaces AI-assisted development and validation handoffs.}}{257}{figure.D.1}%
+\contentsline {figure}{\numberline {D.2}{\ignorespaces Activity connecting Appendix C skill definitions and Acceptance to Appendix D execution. The agent-count decision belongs to Appendix D for every selected task.}}{258}{figure.D.2}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }

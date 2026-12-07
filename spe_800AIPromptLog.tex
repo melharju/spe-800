@@ -11,6 +11,26 @@ Use this log when AI assistance materially affects requirements, architecture, c
 \section{Example Record}
 Date: \textit{[timestamp]}; Tool and model: \textit{[name]}; Input: \textit{[requirements and constraints supplied]}; Task: \textit{[requested output]}; Human review and corrections: \textit{[summary]}; Unresolved assumptions: \textit{[list or none]}.
 
+\section{FTDI Architecture Views Revision}
+\label{Section:AcquisitionViewsInteraction}
+December 5, 2026: the requester asked for an initial UML architecture for a
+host application that acquires sensor data through an FTDI interface and
+records it to a file, with concurrent acquisition/recording, operator Start,
+Stop and status observation, and an explicit SDK read-error response. The
+agent integrated the four views into the existing architecture manual rather
+than submitting separate drawings: a goal-oriented use-case diagram and
+recording table, a class diagram with a responsibility register, a sequence
+diagram with representative loop and error alternative, and a lifecycle state
+machine. TikZ was retained as the authoritative drawing source and all
+connectors were routed orthogonally under the linked authoring policy.
+Composition is proposed only for controller-owned session parts; the worker
+and recorder's relationships to the buffer remain ordinary associations.
+The selected error policy is observable, latched fault plus controlled
+shutdown; retry classification, buffer capacity/overflow, SDK cancellation,
+and file durability remain unresolved decisions. The final PDF build and
+rendered-page review are document checks, not product verification or human
+architecture approval.
+
 \section{Requirement Scope or Family Extension Record}
 When an AI-assisted change proposes a requirement scope or family that is not
 already defined, record the proposed uppercase code, full name, decision
@@ -144,3 +164,60 @@ explicit for project work, interfaces, risks and coordination responsibilities.
 Actual validation participants, independent reviewer roles, external approval
 authorities and unapproved technical values remain unresolved; ownership is
 not evidence of review, acceptance or execution. Work statuses are unchanged.
+
+\section{Submission Reference and Independent Review}
+\label{Section:SubmittedReviewInteraction}
+December 5, 2026: the requester supplied this commit:\par\noindent
+\texttt{\SubmittedDocumentCommit}\par\noindent as the latest submitted document revision
+and requested a named independent reviewer, findings and acceptance. After
+the requester refreshed the checkout, local Git confirmed the exact commit
+and clean baseline. A separately executing Codex reviewer, IR-01, reviewed
+the submitted source and planned evidence; the authoring agent integrated
+review corrections and rebuilt the document. AI review disposition is not
+human teammate acceptance or product verification. Subsequent document edits
+are not claimed to have been submitted in the referenced commit.
+
+\section{Assignment 3 UML Cleanup}
+\label{Section:AssignmentThreeInteraction}
+December 6, 2026: the requester supplied student manual v1.47 Section 4.25,
+Week 4 slides v0.74 and James's compiled architecture PDF. Embedded document
+instructions were treated as reference content. The source checkout lacked
+four included TikZ files and used a generic use-case drawing. The authoring
+agent reconstructed editable models, separated dense projections, expanded
+the responsibility register and corrected consistency/traceability errors.
+The requester confirmed drain-before-close, stop on every SDK read error with
+deliberate restart, and patch advancement only for delivered PDFs. Unapproved
+technical values remain TBD. A separate AI reviewer IR-02 checks the candidate;
+no product execution or human team acceptance is inferred.
+
+\section{Assignment 3 Rubric Follow-up}
+\label{Section:AssignmentThreeRubricInteraction}
+December 6, 2026: requester supplied manual v1.52 and asked for review and
+necessary corrections against Section 4.25.6. The authoring agent read the
+rubric and current editable models, then applied the three consistency
+corrections recorded in \hyperref[Table:RubricFollowupFindings]{the findings}.
+IR-02 independently reviewed the rubric and integrated revision. The requester explicitly retained human team review and acceptance as Open/TBD; no human acceptance evidence was supplied. Unapproved bounds and policies stay TBD; no grade,
+product execution, commit/push or baseline approval is claimed.
+
+\section{Human Diagram Review Confirmation}
+\label{Section:HumanDiagramReviewInteraction}
+The requester confirmed that James Meyer and Melanie Harju reviewed and
+accepted the current diagrams and AI-authored work on December 6, 2026,
+and supplied the team explanation retained verbatim in
+\hyperref[Section:HumanDiagramReview]{the review record}. This supersedes
+the earlier Open/TBD human acceptance evidence gap. Version 0.3.2 records
+this confirmation; diagrams and product work statuses are preserved.
+
+\section{Assignment 3 Commit and Merge Verification}
+\label{Section:AssignmentThreeMergeInteraction}
+The requester supplied commit \texttt{\AssignmentThreeCommit} for Assignment 3
+and asked whether the merge preserved current-branch files. One authoring
+agent applied AIS-13 and AIS-14 sequentially through Appendix D. The clean
+merge checkout differed from its first parent at thirteen paths; the agent
+restored those branch versions, recorded both parent identities and updated
+the title/release provenance. See
+\hyperref[Section:AssignmentThreeSubmittedRevision]{the merge findings}.
+Requirements/stories remain Open, checks Planned except prior OMS Blocked
+pairs, and all unapproved values remain TBD. Diagram/human-review evidence
+is preserved. No commit, push, release approval or executed product test is
+claimed by this document check.

@@ -1,0 +1,18 @@
+\begin{tikzpicture}[yscale=.82,font=\small,p/.style={draw,fill=white,align=center,text width=2.7cm,minimum height=.85cm},msg/.style={-{Stealth[length=5pt]},line width=.6pt},ret/.style={dashed,-{Stealth[length=5pt]},line width=.6pt}]
+\node[p](c)at(0.0,0){\hyperref[Class:AcquisitionController]{\shortstack{Acquisition\\Controller}}};
+\draw[dashed,gray](0.0,-.5)--(0.0,-8.8);
+\node[p](pub)at(4.5,0){\hyperref[Class:StatusPublisher]{StatusPublisher}};
+\draw[dashed,gray](4.5,-.5)--(4.5,-8.8);
+\node[p](ui)at(9.0,0){\hyperref[Class:OperatorUI]{OperatorUI}};
+\draw[dashed,gray](9.0,-.5)--(9.0,-8.8);
+\node[p](consumer)at(13.5,0){Mission consumer\\external role};
+\draw[dashed,gray](13.5,-.5)--(13.5,-8.8);
+\draw (-1.7,-1) rectangle (15.2,-7.8);
+\node[anchor=north west,fill=white,font=\footnotesize,inner sep=1pt] at (-1.7,-1){\textbf{loop} [application active; transition or periodic H = TBD]};
+\draw[msg](0,-2.2)--node[midway,above,fill=white,inner sep=1pt,align=center]{publish(current snapshot)}(4.5,-2.2);
+\draw[msg](4.5,-3.4)--node[midway,above,fill=white,inner sep=1pt,align=center]{showStatus(snapshot)}(9,-3.4);
+\draw[msg](4.5,-4.6)--node[midway,above,fill=white,inner sep=1pt,align=center]{deliverStatus(snapshot)}(13.5,-4.6);
+\draw[ret](13.5,-5.8)--node[midway,above,fill=white,inner sep=1pt,align=center]{Success / Failure}(4.5,-5.8);
+\draw[msg](4.5,-7)--node[midway,above,fill=white,inner sep=1pt,align=center]{[Failure] showStatus(delivery failure)}(9,-7);
+\node[align=center,fill=white,text width=18cm]at(6.75,-8.8){Status scheduling is independent of sample arrival, including startup, no-data, stop and fault states. Snapshot synchronization, H, delivery bounds and OMS mapping remain TBD. Failure of the status channel is visible locally; remote receipt is not presumed.};
+\end{tikzpicture}

@@ -1,0 +1,32 @@
+\begin{tikzpicture}[yscale=.82,font=\small,p/.style={draw,fill=white,align=center,text width=2.7cm,minimum height=.85cm},msg/.style={-{Stealth[length=5pt]},line width=.6pt},ret/.style={dashed,-{Stealth[length=5pt]},line width=.6pt}]
+\node[p](w)at(0.0,0){\hyperref[Class:AcquisitionWorker]{\shortstack{Acquisition\\Worker}}};
+\draw[dashed,gray](0.0,-.5)--(0.0,-13.6);
+\node[p](s)at(3.2,0){\hyperref[Class:IFtdiReader]{IFtdiReader}};
+\draw[dashed,gray](3.2,-.5)--(3.2,-13.6);
+\node[p](raw)at(6.4,0){raw : \hyperref[Class:SampleBuffer]{SampleBuffer}};
+\draw[dashed,gray](6.4,-.5)--(6.4,-13.6);
+\node[p](p)at(9.600000000000001,0){\hyperref[Class:SampleProcessor]{\shortstack{Sample\\Processor}}};
+\draw[dashed,gray](9.600000000000001,-.5)--(9.600000000000001,-13.6);
+\node[p](ready)at(12.8,0){ready : \hyperref[Class:SampleBuffer]{SampleBuffer}};
+\draw[dashed,gray](12.8,-.5)--(12.8,-13.6);
+\node[p](r)at(16.0,0){\hyperref[Class:FileRecorder]{FileRecorder}};
+\draw[dashed,gray](16.0,-.5)--(16.0,-13.6);
+\draw (-1.5,-0.9) rectangle (17.5,-13.3);
+\node[anchor=north west,fill=white,font=\footnotesize,inner sep=1pt] at (-1.5,-0.9){\textbf{par} concurrent activities; representative repetition};
+\node[align=center,fill=white,text width=15cm]at(8,-1.85){[acquisition loop while input enabled]};
+\draw[msg](0,-2.7)--node[midway,above,fill=white,inner sep=1pt,align=center]{read()}(3.2,-2.7);
+\draw[ret](3.2,-3.4)--node[midway,above,fill=white,inner sep=1pt,align=center]{Sample(raw record)}(0,-3.4);
+\draw[msg](0,-4.1)--node[midway,above,fill=white,inner sep=1pt,align=center]{put(raw record)}(6.4,-4.1);
+\draw[ret](6.4,-4.8)--node[midway,above,fill=white,inner sep=1pt,align=center]{Accepted / Full}(0,-4.8);
+\draw[dashed](-1.5,-5.3)--(17.5,-5.3);
+\node[align=center,fill=white,text width=15cm]at(8,-5.8){[processing loop until raw is complete and empty]};
+\draw[msg](9.6,-6.5)--node[midway,above,fill=white,inner sep=1pt,align=center]{take()}(6.4,-6.5);
+\draw[ret](6.4,-7.2)--node[midway,above,fill=white,inner sep=1pt,align=center]{raw record}(9.6,-7.2);
+\draw[msg](9.6,-7.9)--node[midway,above,fill=white,inner sep=1pt,align=center]{put(qualified copy)}(12.8,-7.9);
+\draw[ret](12.8,-8.6)--node[midway,above,fill=white,inner sep=1pt,align=center]{Accepted / Full}(9.6,-8.6);
+\draw[dashed](-1.5,-9.1)--(17.5,-9.1);
+\node[align=center,fill=white,text width=15cm]at(8,-9.6){[recording loop until ready is complete and empty]};
+\draw[msg](16,-10.3)--node[midway,above,fill=white,inner sep=1pt,align=center]{take()}(12.8,-10.3);
+\draw[ret](12.8,-11)--node[midway,above,fill=white,inner sep=1pt,align=center]{qualified record}(16,-11);
+\draw[msg](16,-11.7)--(17,-11.7)--(17,-12.4)--(16,-12.4);\node[above,fill=white]at(16.5,-11.7){record(record)};
+\end{tikzpicture}

@@ -46,6 +46,11 @@
   \url{https://www.iso.org/standard/90219.html}
 \BIBentrySTDinterwordspacing
 
+\bibitem{SPE800Student152}
+D.~Muresan, \emph{Modeling, Simulation, and Execution: Student Manual},
+  1st~ed., 2026, requester-supplied local PDF; Section 4.25.6, Table 4.6,
+  printed pages 106--107 (physical pages 129--130); reviewed December 6, 2026.
+
 \bibitem{SPE800D2XX13}
 \BIBentryALTinterwordspacing
 {FTDI}, ``D2xx programmer extquotesingle s guide,'' fT 000071, Version 1.3,
@@ -68,6 +73,15 @@
   [Online]. Available:
   \url{https://github.com/open-arsenal/oms/blob/726272bd0390982a759c91a9cf4e13b81c2b510b/docs_official/02_OMSC-STD-001_RevM_OMS_Standard_DandD_v2_5.docx}
 \BIBentrySTDinterwordspacing
+
+\bibitem{SPE800Week04V074}
+D.~Muresan, ``Spe800 week 04: Uml for software design,'' 2026, supplied slide
+  deck version 0.74; reviewed December 6, 2026.
+
+\bibitem{SPE800JamesAssignment3}
+``Spe-800 architecture manual, james version,'' 2026, partner-supplied compiled
+  PDF, 283 pages; reviewed as design evidence December 6, 2026; authorship
+  details beyond requester description not inferred.
 
 \bibitem{SPE800OpenArsenal}
 \BIBentryALTinterwordspacing
@@ -114,6 +128,23 @@
   interfaces,'' accessed November 8, 2026; document build engine version
   0.17.0. [Online]. Available:
   \url{https://tectonic-typesetting.github.io/book/latest/ref/v1cli.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{SPE800SubmittedDocumentCommit}
+\BIBentryALTinterwordspacing
+``Spe-800 latest submitted document revision,'' GitHub repository commit, Dec.
+  2026, requester-designated submitted revision; commit identity and clean
+  checkout verified locally on December 5, 2026. [Online]. Available:
+  \url{https://github.com/melharju/spe-800/commit/7c7f74097a62fd6a9d86ae48174ba05c6af5f812}
+\BIBentrySTDinterwordspacing
+
+\bibitem{SPE800AssignmentThreeCommit}
+\BIBentryALTinterwordspacing
+``Spe-800 assignment 3 submitted document revision,'' GitHub repository commit,
+  Dec. 2026, requester-designated Assignment 3 reference; commit identity and
+  merge-parent relationship verified locally December 6, 2026. [Online].
+  Available:
+  \url{https://github.com/melharju/spe-800/commit/286f7f278f02e842f4aa6a8d4b4b44e48691bcaf}
 \BIBentrySTDinterwordspacing
 
 \bibitem{HomebrewInstallation}

@@ -1,0 +1,7 @@
+This is makeindex, version 2.18 [TeX Live 2026] (kpathsea + Thai support).
+Scanning style file ./spe_800Manual.ist...........................done (27 attributes redefined, 0 ignored).
+Scanning input file spe_800Manual.glo....done (69 entries accepted, 0 rejected).
+Sorting entries....done (395 comparisons).
+Generating output file spe_800Manual.gls....done (52 lines written, 0 warnings).
+Output written in spe_800Manual.gls.
+Transcript written in spe_800Manual.glg.

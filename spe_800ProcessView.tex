@@ -1,14 +1,12 @@
 \chapter{Process View}
 \ChapterLabel{ProcessView}
 
-\begin{dsnNote}[Project status: pending definition]
-No project-specific artifact or result is established in this chapter.
-The following retained template guidance and examples are instructional only.
-Example IDs, priorities, statuses, implementation versions, PASS markings and
-results are not claims about \ProjectName. No project approval, implementation,
-test execution, verification, validation, or release is implied.
-See \hyperref[Table:InitializationGaps]{the reviewed gaps} and
-\hyperref[Section:ProjectExecutionPlan]{the dependency order}.
+\begin{dsnNote}[Candidate process view -- human review pending]
+The runtime model below is a proposed behavior for the candidate acquisition
+architecture. It explains concurrency, graceful stop and FTDI read-error
+handling; it is not evidence that the SDK or a product implementation behaves
+this way. Timing, cancellation, buffer and durability values remain open under
+the linked decisions.
 \end{dsnNote}
 
 \section{Chapter Responsibility}
@@ -19,5 +17,71 @@ Explain how the system behaves while it is running.
 
 \section{How to Use This Chapter}
 Describe runtime behavior, concurrency, state transitions, workflows, error handling, and significant sequences. Use activity, sequence, or state diagrams when prose is insufficient.
+\section{Acquisition Runtime Behavior}
+\label{Section:AcquisitionRuntimeBehavior}
+The recording interaction is split into linked UML sequence views so messages,
+guards and frame labels have dedicated space. Names and operations match
+\hyperref[Table:AcquisitionClassResponsibilities]{the class register}.
+The controller calls worker.prepare(config), which opens and qualifies the source; it opens the file before enabling the
+three candidate activities: acquisition, processing and recording.
+\RequirementRef{REQ-F-012} drives this concurrent allocation; exact scheduling
+and numerical queue capacities remain TBD.
+\begin{landscape}\begin{figure}[p]\centering
+\resizebox{.98\linewidth}{!}{\input{TikZ/spe_800ProcessView/spe_800AcquisitionSequence.tex}}
+\caption[UML sequence diagram: start]{UML sequence diagram: start: How does an authorized start prepare resources before activities run?}
+\label{Figure:AcquisitionSequence}\end{figure}\end{landscape}
+\begin{landscape}\begin{figure}[p]\centering
+\resizebox{.98\linewidth}{!}{\input{TikZ/spe_800ProcessView/spe_800AcquisitionPipelineSequence.tex}}
+\caption[UML sequence diagram: concurrent pipeline]{UML sequence diagram: concurrent pipeline: How do acquisition, processing and recording transfer records through raw and ready buffers?}
+\label{Figure:AcquisitionPipelineSequence}\end{figure}\end{landscape}
+\begin{landscape}\begin{figure}[p]\centering
+\resizebox{.98\linewidth}{!}{\input{TikZ/spe_800ProcessView/spe_800AcquisitionShutdownSequence.tex}}
+\caption[UML sequence diagram: stop and SDK read error]{UML sequence diagram: stop and SDK read error: Which acknowledgements prove draining and resource shutdown before completion?}
+\label{Figure:AcquisitionShutdownSequence}\end{figure}\end{landscape}
+\begin{landscape}\begin{figure}[p]\centering
+\resizebox{.98\linewidth}{!}{\input{TikZ/spe_800ProcessView/spe_800AcquisitionStatusSequence.tex}}
+\caption[UML sequence diagram: independent status]{UML sequence diagram: independent status: How is status visible when no samples arrive or delivery fails?}
+\label{Figure:AcquisitionStatusSequence}\end{figure}\end{landscape}
+
+\subsection{Stop, drain and SDK read-error policy}
+\label{Section:AcquisitionStopAndReadError}
+On December 6, 2026 the requester selected draining of accepted samples before
+closing and unconditional controlled stop after an SDK read error, with a
+deliberate restart. There is no automatic retry branch. Cancellation limits,
+SDK guarantees, buffer sizes, partial-write recovery and durability remain TBD.
+
+The controller stops new reads. The worker quiesces and closes its source,
+then emits workerEnded(sourceClosed); only then may raw.complete() prohibit
+further puts. The processor drains raw, qualifies/accounts each accepted
+record and completes ready after its final put. The recorder drains ready,
+flushes/closes and reports recorderClosed(account). Controller completion
+requires all activity-ended acknowledgements, closed resources and accounting
+for accepted records. Failed writes, qualification/accounting or close remain
+visible faults; they cannot be called a successfully drained Stopped session.
+No automatic discard is selected to make a failed drain appear complete. Only a successful put transfers ownership; Full leaves ownership with the caller. No sample yet creates no record. SourceError transfers control to the fault shutdown interaction. WorkerEnded(true) means sourceClosed was confirmed. EndOfInput occurs only after the relevant producer completed the queue and it became empty; repeated drain takes are elided from the shutdown projection.
+
+An SDK SourceError latches a fault and follows the same shutdown ordering. This rule also applies to an in-flight read error during Starting, StopRequested or Stopping: latch the fault and request or continue cleanup, so completion cannot be mistaken for a no-fault Stopped session.
+After successful draining it remains Faulted with shutdownComplete true.
+shutdownOK is a controller event raised only when all activity-ended acknowledgements, source/file closure and accepted-record accounting have succeeded. The Starting entry action resetCompletion resets shutdownComplete to false. The Faulted state explicitly handles shutdownOK by setting shutdownComplete true without clearing the fault; shutdownFailed leaves it false. If shutdown is incomplete the flag stays false. Restart requires an explicit
+authorized request and completed shutdown, then Starting reopens/requalifies
+source, configuration and calibration before new usable Live data.
+OpenFailed names a source/file open or configuration failure during Starting. An open failure or Stop during Starting also cleans up partial resources;
+unstarted activities must acknowledge that no producer remains.
+See \hyperref[Decision:TD-12]{TD-12}, \hyperref[Decision:TD-13]{TD-13}
+and \hyperref[Decision:TD-15]{TD-15} for remaining details.
+
+\begin{figure}[p]\centering
+\resizebox{.92\linewidth}{!}{\input{TikZ/spe_800ProcessView/spe_800AcquisitionState.tex}}
+\caption[UML state-machine diagram]{UML state-machine diagram: which events and completion guards distinguish requested stop, draining, completed shutdown and a latched fault?}
+\label{Figure:AcquisitionState}\end{figure}
+
+The state and sequence views agree on worker/source quiescence before raw
+completion, processing before ready completion, and recorder closure before
+shutdownComplete. Faulted may have cleanup still pending; fault clearance
+alone does not permit restart. Status is independently scheduled as shown in
+\hyperref[Figure:AcquisitionStatusSequence]{the status interaction}; this is a
+candidate contract, not evidence of real SDK timing or OMS conformance.
 \section{Example State Model}
 Request states are Draft, Submitted, Under Review, Approved, Rejected, and Cancelled. Submission moves Draft to Submitted only when required data is valid. Approval and rejection are terminal except for an authorized correction workflow.
+
+\paragraph{Terminology alignment.} The Running precondition in the requirements and use-case tables means the active acquisition condition modeled here as Acquiring; it does not introduce a separate runtime state. File close and accepted-record accounting do not establish durable persistence. The requester explicitly retained flush guarantees and recording durability as TBD on December 6, 2026.
