@@ -19,7 +19,7 @@ Identify the release and define contents, approvals, evidence, known limitations
 \section{Example Checklist}
 Confirm the version and artifact IDs are current; all required traceability is complete; required tests, verification, and validation pass or have approved waivers; release notes and known limitations are published; and the release authority approves the exact package.
 
-\section{Latest Submitted Document Revision}
+\section{Historical Assignment 2 Submitted Revision}
 \label{Section:SubmittedDocumentRevision}
 The requester designated the following GitHub commit as the latest submitted
 document version on December 5, 2026. Local Git inspection confirmed that the
@@ -30,14 +30,48 @@ Scenario info updates.''
 
 \noindent\textbf{Submitted Assignment 2 document version:} 0.1.01.\par
 \noindent\textbf{Current Assignment 3 working document:} \DocumentVersion.\par
-\noindent\textbf{Latest submitted GitHub commit:}\par
+\noindent\textbf{Assignment 2 submitted GitHub commit:}\par
 \noindent\href{\SubmittedDocumentCommitURL}{\texttt{\SubmittedDocumentCommit}}\par
 \noindent\textbf{Repository:} \url{https://github.com/melharju/spe-800}.\par
 \noindent\textbf{Source:} Requester designation and local Git commit metadata
 \cite{SPE800SubmittedDocumentCommit}.\par
 
-The current working document adds submission provenance, independent AI review
-and any documented review corrections after that submitted revision.
+Later working revisions add submission provenance, independent AI review and documented review corrections after that historical Assignment 2 revision.
 Submission of these subsequent edits remains Open. No new Git commit or push
 is implied. The independent review record is linked from
 \hyperref[Section:TemperatureReview]{the team review log}.
+
+\section{Assignment 3 Submission}
+\label{Section:AssignmentThreeSubmittedRevision}
+The requester designated the following commit as the Assignment 3 submission
+reference on December 6, 2026 \cite{SPE800AssignmentThreeCommit}:
+\par\noindent\href{\AssignmentThreeCommitURL}{\texttt{\AssignmentThreeCommit}}\par
+Local Git confirms the commit exists, is titled ``add human approval and
+explanation of design'', and is the first parent of the current merge commit.
+Its compiled document is version 0.3.2. The title page now identifies this
+Assignment 3 reference; the Assignment 2 reference is preserved historically.
+The current working version \DocumentVersion{} records the reference and
+merge corrections; it is subsequent uncommitted work, not content falsely
+attributed to the submitted hash.
+
+\paragraph{Merge verification.}
+The current branch is assignment\_3. Its merge commit is:\par
+\noindent\texttt{da01c621a34adcb37be10de937cfa9fd066ffb3e}\par
+The first parent is the submitted Assignment 3 commit above. The second
+parent from origin/main is:\par
+\noindent\texttt{cdcf8bcc2835219fd5aa604b77a9584f2d46b8f0}\par
+The merge had no unresolved index entries or
+authored-source conflict markers, but thirteen paths differed from the
+current-branch parent. The merge reverted the complete-sample latency oracle
+in \RequirementRef{REQ-Q-002}, \VerificationRef{VER-019}, \TestCaseRef{TC-019}
+and the candidate JSON, and deleted two historical review records. The
+remaining differences included introduction wording and derived evidence.
+
+All thirteen branch versions were restored from the first parent before
+adding this provenance update. The latency check again evaluates every
+accepted in-envelope sample, including missing or late successful delivery;
+the historical review evidence is restored. The human-approved diagram
+sources are preserved. Detailed path/hash comparisons and complete-build
+checks are retained in:\par
+\noindent\texttt{spe\_800MergeVerification.json}\par
+No merge history was rewritten; no new commit or push is implied.

@@ -811,33 +811,33 @@ File: l3backend-xetex.def 2022-02-07 L3 backend support: XeTeX
 )
 \openout1 = `spe_800Manual.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 148.
-LaTeX Font Info:    ... okay on input line 148.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 148.
-LaTeX Font Info:    ... okay on input line 148.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 148.
-LaTeX Font Info:    ... okay on input line 148.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 148.
-LaTeX Font Info:    ... okay on input line 148.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 148.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 150.
+LaTeX Font Info:    ... okay on input line 150.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 150.
+LaTeX Font Info:    ... okay on input line 150.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 150.
+LaTeX Font Info:    ... okay on input line 150.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 150.
+LaTeX Font Info:    ... okay on input line 150.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 150.
 LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 1
-48.
+50.
  (ts1cmr.fd
 File: ts1cmr.fd 2019/12/16 v2.5j Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 148.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 148.
-LaTeX Font Info:    ... okay on input line 148.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 148.
-LaTeX Font Info:    ... okay on input line 148.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 148.
-LaTeX Font Info:    ... okay on input line 148.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 148.
-LaTeX Font Info:    ... okay on input line 148.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 148.
-LaTeX Font Info:    ... okay on input line 148.
+LaTeX Font Info:    ... okay on input line 150.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 150.
+LaTeX Font Info:    ... okay on input line 150.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 150.
+LaTeX Font Info:    ... okay on input line 150.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 150.
+LaTeX Font Info:    ... okay on input line 150.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 150.
+LaTeX Font Info:    ... okay on input line 150.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 150.
+LaTeX Font Info:    ... okay on input line 150.
 \c@lstlisting=\count356
-Package hyperref Info: Link coloring ON on input line 148.
+Package hyperref Info: Link coloring ON on input line 150.
  (nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
  (refcount.sty
@@ -847,9 +847,9 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count357
 )
-LaTeX Info: Redefining \ref on input line 148.
-LaTeX Info: Redefining \pageref on input line 148.
-LaTeX Info: Redefining \nameref on input line 148.
+LaTeX Info: Redefining \ref on input line 150.
+LaTeX Info: Redefining \pageref on input line 150.
+LaTeX Info: Redefining \nameref on input line 150.
 
 (spe_800Manual.out) (spe_800Manual.out)
 \@outlinefile=\write8
@@ -1201,12 +1201,12 @@ Appendix E.
 
 
 
-] [260] [261] [262]) [263]
+] [260] [261] [262]) [263] [264]
 \openout2 = `spe_800TestEvidence.aux'.
 
  (spe_800TestEvidence.tex
 Appendix F.
-) [264
+) [265
 
 
 
@@ -1216,42 +1216,42 @@ Appendix F.
 
  (spe_800DocumentHistory.tex
 Appendix G.
-[265
+[266
 
 
 
 
-] [266] [267] [268] [269] [270] [271] [272] [273]) [274] (spe_800Manual.gls [27
-5
+] [267] [268] [269] [270] [271] [272] [273] [274] [275]) [276]
+(spe_800Manual.gls [277
 
 
-]) (spe_800Manual.acr [276
+]) (spe_800Manual.acr [278
 
 
-]) (spe_800Manual.bbl [277
+]) (spe_800Manual.bbl [279
 
 
-] [278
+]
+[280
 
-] [279])
-[280] (spe_800Manual.ind [281
+] [281]) [282] (spe_800Manual.ind [283
 
 
-] [282] [283] [284
+] [284] [285] [286
 
-]) (spe_800Manual.aux
-(spe_800Prologue.aux) (spe_800Introduction.aux) (spe_800DevelopmentPlan.aux)
-(spe_800SystemContext.aux) (spe_800UserStories.aux) (spe_800Requirements.aux)
-(spe_800UseCases.aux) (spe_800ArchitectureOverview.aux)
-(spe_800UserInterfaceDesign.aux) (spe_800LogicalView.aux)
-(spe_800ProcessView.aux) (spe_800DevelopmentView.aux) (spe_800PhysicalView.aux)
-(spe_800Implementation.aux) (spe_800Tests.aux) (spe_800Traceability.aux)
-(spe_800Verification.aux) (spe_800Validation.aux) (spe_800Release.aux)
-(spe_800DocumentGuide.aux) (spe_800EmbeddedSystemsProfile.aux)
-(spe_800AIAgentGuide.aux) (spe_800AIImplementationWorkflow.aux)
-(spe_800AIPromptLog.aux) (spe_800TestEvidence.aux) (spe_800DocumentHistory.aux)
-)
+])
+(spe_800Manual.aux (spe_800Prologue.aux) (spe_800Introduction.aux)
+(spe_800DevelopmentPlan.aux) (spe_800SystemContext.aux) (spe_800UserStories.aux
+) (spe_800Requirements.aux) (spe_800UseCases.aux)
+(spe_800ArchitectureOverview.aux) (spe_800UserInterfaceDesign.aux)
+(spe_800LogicalView.aux) (spe_800ProcessView.aux) (spe_800DevelopmentView.aux)
+(spe_800PhysicalView.aux) (spe_800Implementation.aux) (spe_800Tests.aux)
+(spe_800Traceability.aux) (spe_800Verification.aux) (spe_800Validation.aux)
+(spe_800Release.aux) (spe_800DocumentGuide.aux)
+(spe_800EmbeddedSystemsProfile.aux) (spe_800AIAgentGuide.aux)
+(spe_800AIImplementationWorkflow.aux) (spe_800AIPromptLog.aux)
+(spe_800TestEvidence.aux) (spe_800DocumentHistory.aux))
 Package rerunfilecheck Info: File `spe_800Manual.out' has not changed.
-(rerunfilecheck)             Checksum: 67584BB2BBBFE0A97B4DF3E7F568ECF9;75040.
+(rerunfilecheck)             Checksum: 851773CF2846A6B24EF78E8344A6DBB1;75545.
  )
-Output written on spe_800Manual.xdv (304 pages, 1875460 bytes).
+Output written on spe_800Manual.xdv (306 pages, 1884444 bytes).

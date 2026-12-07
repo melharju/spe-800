@@ -263,7 +263,9 @@
 \contentsline {section}{\numberline {18.1}Chapter Responsibility}{207}{section.18.1}%
 \contentsline {section}{\numberline {18.2}How to Use This Chapter}{207}{section.18.2}%
 \contentsline {section}{\numberline {18.3}Example Checklist}{207}{section.18.3}%
-\contentsline {section}{\numberline {18.4}Latest Submitted Document Revision}{207}{section.18.4}%
+\contentsline {section}{\numberline {18.4}Historical Assignment 2 Submitted Revision}{207}{section.18.4}%
+\contentsline {section}{\numberline {18.5}Assignment 3 Submission}{208}{section.18.5}%
+\contentsline {paragraph}{Merge verification.}{208}{section*.654}%
 \contentsline {chapter}{\numberline {A}Document Authoring Guide}{209}{appendix.A}%
 \contentsline {section}{\numberline {A.1}Chapter Responsibility}{209}{section.A.1}%
 \contentsline {section}{\numberline {A.2}How to Use This Appendix}{209}{section.A.2}%
@@ -307,11 +309,11 @@
 \contentsline {section}{\numberline {C.1}Chapter Responsibility}{228}{section.C.1}%
 \contentsline {section}{\numberline {C.2}How to Use This Appendix}{228}{section.C.2}%
 \contentsline {section}{\numberline {C.3}Governing Principles}{228}{section.C.3}%
-\contentsline {paragraph}{Consistent terminology.}{229}{section*.672}%
-\contentsline {paragraph}{Linked architecture references.}{229}{section*.673}%
+\contentsline {paragraph}{Consistent terminology.}{229}{section*.673}%
+\contentsline {paragraph}{Linked architecture references.}{229}{section*.674}%
 \contentsline {section}{\numberline {C.4}AI Quick Start}{229}{section.C.4}%
 \contentsline {section}{\numberline {C.5}Repository AI Bootstrap}{230}{section.C.5}%
-\contentsline {paragraph}{AI Skills and tasks.}{231}{section*.674}%
+\contentsline {paragraph}{AI Skills and tasks.}{231}{section*.675}%
 \contentsline {section}{\numberline {C.6}Guide Activity}{232}{section.C.6}%
 \contentsline {section}{\numberline {C.7}AI Skills Register}{232}{section.C.7}%
 \contentsline {section}{\numberline {C.8}Task-Specific Context Packs}{236}{section.C.8}%
@@ -341,7 +343,7 @@
 \contentsline {subsection}{\numberline {C.10.13}Review Consistency}{243}{subsection.C.10.13}%
 \contentsline {subsection}{\numberline {C.10.14}Compile or Troubleshoot}{244}{subsection.C.10.14}%
 \contentsline {section}{\numberline {C.11}Example AI Requests and Prompts}{244}{section.C.11}%
-\contentsline {paragraph}{Prompt formatting.}{244}{section*.745}%
+\contentsline {paragraph}{Prompt formatting.}{244}{section*.746}%
 \contentsline {subsection}{\numberline {C.11.1}Initialize the Architecture Book}{244}{subsection.C.11.1}%
 \contentsline {subsection}{\numberline {C.11.2}Tailor an Embedded System}{245}{subsection.C.11.2}%
 \contentsline {subsection}{\numberline {C.11.3}Create Repository AI Bootstrap Files}{245}{subsection.C.11.3}%
@@ -377,24 +379,25 @@
 \contentsline {section}{\numberline {E.8}Temperature Assignment Draft Interaction}{260}{section.E.8}%
 \contentsline {section}{\numberline {E.9}User-Supplied Story Revision}{261}{section.E.9}%
 \contentsline {section}{\numberline {E.10}Title Metadata Update}{261}{section.E.10}%
-\contentsline {paragraph}{Cover status removal.}{261}{section*.746}%
+\contentsline {paragraph}{Cover status removal.}{261}{section*.747}%
 \contentsline {section}{\numberline {E.11}Planned Status and UML Update}{261}{section.E.11}%
 \contentsline {section}{\numberline {E.12}Fault Handling and Core Contract Expansion}{262}{section.E.12}%
-\contentsline {paragraph}{Organization name.}{262}{section*.747}%
+\contentsline {paragraph}{Organization name.}{262}{section*.748}%
 \contentsline {section}{\numberline {E.13}Five-Gap Update Interaction}{262}{section.E.13}%
-\contentsline {paragraph}{Assigned owner clarification.}{262}{section*.748}%
+\contentsline {paragraph}{Assigned owner clarification.}{262}{section*.749}%
 \contentsline {section}{\numberline {E.14}Submission Reference and Independent Review}{263}{section.E.14}%
 \contentsline {section}{\numberline {E.15}Assignment 3 UML Cleanup}{263}{section.E.15}%
 \contentsline {section}{\numberline {E.16}Assignment 3 Rubric Follow-up}{263}{section.E.16}%
 \contentsline {section}{\numberline {E.17}Human Diagram Review Confirmation}{263}{section.E.17}%
-\contentsline {chapter}{\numberline {F}Test Evidence}{264}{appendix.F}%
-\contentsline {section}{\numberline {F.1}Chapter Responsibility}{264}{section.F.1}%
-\contentsline {section}{\numberline {F.2}How to Use This Appendix}{264}{section.F.2}%
-\contentsline {section}{\numberline {F.3}Example Evidence Record}{264}{section.F.3}%
-\contentsline {chapter}{\numberline {G}Document History}{265}{appendix.G}%
-\contentsline {section}{\numberline {G.1}Chapter Responsibility}{265}{section.G.1}%
-\contentsline {section}{\numberline {G.2}How to Use This Appendix}{265}{section.G.2}%
-\contentsline {chapter}{Glossary}{276}{section*.749}%
-\contentsline {chapter}{Acronyms}{277}{section*.751}%
-\contentsline {chapter}{Bibliography}{278}{appendix*.753}%
-\contentsline {chapter}{Index}{281}{section*.754}%
+\contentsline {section}{\numberline {E.18}Assignment 3 Commit and Merge Verification}{264}{section.E.18}%
+\contentsline {chapter}{\numberline {F}Test Evidence}{265}{appendix.F}%
+\contentsline {section}{\numberline {F.1}Chapter Responsibility}{265}{section.F.1}%
+\contentsline {section}{\numberline {F.2}How to Use This Appendix}{265}{section.F.2}%
+\contentsline {section}{\numberline {F.3}Example Evidence Record}{265}{section.F.3}%
+\contentsline {chapter}{\numberline {G}Document History}{266}{appendix.G}%
+\contentsline {section}{\numberline {G.1}Chapter Responsibility}{266}{section.G.1}%
+\contentsline {section}{\numberline {G.2}How to Use This Appendix}{266}{section.G.2}%
+\contentsline {chapter}{Glossary}{278}{section*.750}%
+\contentsline {chapter}{Acronyms}{279}{section*.752}%
+\contentsline {chapter}{Bibliography}{280}{appendix*.754}%
+\contentsline {chapter}{Index}{283}{section*.755}%
