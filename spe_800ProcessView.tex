@@ -62,10 +62,10 @@ No automatic discard is selected to make a failed drain appear complete. Only a 
 
 An SDK SourceError latches a fault and follows the same shutdown ordering. This rule also applies to an in-flight read error during Starting, StopRequested or Stopping: latch the fault and request or continue cleanup, so completion cannot be mistaken for a no-fault Stopped session.
 After successful draining it remains Faulted with shutdownComplete true.
-If shutdown is incomplete the flag stays false. Restart requires an explicit
+shutdownOK is a controller event raised only when all activity-ended acknowledgements, source/file closure and accepted-record accounting have succeeded. The Starting entry action resetCompletion resets shutdownComplete to false. The Faulted state explicitly handles shutdownOK by setting shutdownComplete true without clearing the fault; shutdownFailed leaves it false. If shutdown is incomplete the flag stays false. Restart requires an explicit
 authorized request and completed shutdown, then Starting reopens/requalifies
 source, configuration and calibration before new usable Live data.
-An open failure or Stop during Starting also cleans up partial resources;
+OpenFailed names a source/file open or configuration failure during Starting. An open failure or Stop during Starting also cleans up partial resources;
 unstarted activities must acknowledge that no producer remains.
 See \hyperref[Decision:TD-12]{TD-12}, \hyperref[Decision:TD-13]{TD-13}
 and \hyperref[Decision:TD-15]{TD-15} for remaining details.

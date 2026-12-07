@@ -47,7 +47,7 @@ structural choices: one session worker, processor and recorder, with distinct
 raw and ready buffers when prepared. They are not queue capacities. The
 controller owns session-part lifetime; ordinary buffer associations are borrowed
 access and do not imply ownership. Publisher/UI application objects outlive
-their borrowed session references. Numerical capacities remain TBD.
+their borrowed session references. Numerical capacities remain TBD. Each prepared processor has exactly one raw queue and one distinct ready queue. At the buffer side, raw/ready association roles are mutually exclusive: raw has a worker producer and processor consumer; ready has a processor producer and recorder consumer. The 0..1 worker/processor/recorder ends allow the opposite queue role to be absent; a prepared queue participates in exactly one producer role and one consumer role. These counts describe collaborators, not record capacity.
 \begin{tabularx}{\linewidth}{L{4.4cm}Y}
 \caption{Class responsibility register index\label{Table:AcquisitionClassResponsibilities}}\\
 \toprule Element & Definition role\\\midrule
@@ -79,7 +79,7 @@ Ownership / lifetime & Created by application startup and released at applicatio
 \caption{AcquisitionController responsibilities\label{Class:AcquisitionController}}\\
 \toprule
 Name / purpose & \hyperref[Class:AcquisitionController]{AcquisitionController}; Coordinate one proposed acquisition session.\\
-Responsibilities & Own lifecycle state, authorization/requalification gates and shutdown accounting. Prepare/open source through AcquisitionWorker.prepare(config) and open the file before activities. Worker/processor/recorder acknowledgement signals are handled by onStageEnded(event); source/sink errors enter reportFault(kind,context). On Stop or any SDK read error, disable new reads; wait workerEnded/sourceClosed before raw.complete; require processorEnded, recorderClosed and accepted-record accounting before declaring completed shutdown.\\
+Responsibilities & Own lifecycle state, authorization/requalification gates and shutdown accounting. Prepare/open source through AcquisitionWorker.prepare(config) and open the file before activities. Worker/processor/recorder acknowledgement signals are handled by onStageEnded(event); source/sink errors enter reportFault(kind,context). Reset shutdownComplete to false when a new start is accepted; set it true only on shutdownOK, meaning all activity-ended acknowledgements, resource closure and accepted-record accounting succeeded. Faulted handles that completion without clearing its fault. On Stop or any SDK read error, disable new reads; wait workerEnded/sourceClosed before raw.complete; require processorEnded, recorderClosed and accepted-record accounting before declaring completed shutdown.\\
 Principal collaborators & \hyperref[Class:OperatorUI]{OperatorUI}, \hyperref[Class:AcquisitionWorker]{AcquisitionWorker}, \hyperref[Class:SampleProcessor]{SampleProcessor}, \hyperref[Class:FileRecorder]{FileRecorder}, \hyperref[Class:SampleBuffer]{SampleBuffer}, \hyperref[Class:StatusPublisher]{StatusPublisher}, \hyperref[Class:AcquisitionState]{AcquisitionState}\\
 Ownership / lifetime & Creates and owns worker, processor, recorder and two buffers for the session. Releases them only after their activities are quiescent and pending data is accounted. Publisher/UI are borrowed application services.\\
 \bottomrule\end{tabularx}
@@ -141,7 +141,7 @@ Ownership / lifetime & Created by worker or processor. Successful queue put hand
 Name / purpose & \hyperref[Class:SampleBuffer]{SampleBuffer}; Bounded synchronized transfer of immutable records.\\
 Responsibilities & Expose put, take and complete with ordered typed outcomes. Complete prohibits future puts; consumers receive EndOfInput only when complete and empty. Raw/ready are separate instances. Capacity, synchronization primitive, memory visibility and overflow policy remain TD-04/TD-13.\\
 Principal collaborators & \hyperref[Class:AcquisitionWorker]{AcquisitionWorker}, \hyperref[Class:SampleProcessor]{SampleProcessor}, \hyperref[Class:FileRecorder]{FileRecorder}, \hyperref[Class:SensorRecord]{SensorRecord}\\
-Ownership / lifetime & Controller owns both instances. Queue owns successfully accepted entries until take transfers responsibility. Failed/Full put leaves ownership with caller; no unbounded growth or silent loss is implied.\\
+Ownership / lifetime & Controller owns both distinct raw and ready instances. Each has exactly one producer and one consumer in a prepared session; the role associations are exclusive as defined above. Queue owns successfully accepted entries until take transfers responsibility. Failed/Full put leaves ownership with caller; no unbounded growth or silent loss is implied.\\
 \bottomrule\end{tabularx}
 \Needspace{.48\textheight}
 \subsection{FileRecorder}
@@ -159,7 +159,7 @@ Ownership / lifetime & Controller-owned session part. Owns the file handle and c
 \caption{StatusPublisher responsibilities\label{Class:StatusPublisher}}\\
 \toprule
 Name / purpose & \hyperref[Class:StatusPublisher]{StatusPublisher}; Expose health independently of sample arrival.\\
-Responsibilities & Publish current lifecycle/progress/diagnostic snapshots on transitions and the selected periodic schedule; update UI and configured mission consumer; distinguish delivery success/failure. H, synchronization and OMS mapping remain TBD.\\
+Responsibilities & Publish current lifecycle/progress/diagnostic snapshots on transitions and the selected periodic schedule; update UI and configured mission consumer; distinguish delivery success/failure. The mission-consumer participant is an external role, not another application class. H, synchronization and OMS mapping remain TBD.\\
 Principal collaborators & \hyperref[Class:AcquisitionController]{AcquisitionController}, \hyperref[Class:OperatorUI]{OperatorUI}\\
 Ownership / lifetime & Application-owned service; outlives session and borrows snapshots, not mutable worker state or record ownership. Exact scheduling mechanism and mission transport remain TBD.\\
 \bottomrule\end{tabularx}

@@ -91,7 +91,7 @@ approved.
 \section{Team Review and Contribution Log}
 \label{Section:TemperatureReview}
 \begingroup\raggedright
-Initial human AI director: TBD. Independent human teammate reviewer: TBD.
+Initial human AI director: TBD. Initial independent human teammate reviewer: TBD. Current human diagram acceptance is recorded in \hyperref[Section:HumanDiagramReview]{the December 6 team review}.
 Document owners remain Melanie Harju and James Meyer. The independently
 executed AI review below is distinct from human course peer review, student
 contribution attribution and authorized human acceptance.\par\endgroup
@@ -337,7 +337,7 @@ On December 6, 2026 the requester set X.Y.Z: X changes for an official release,
 Y names the assignment, and Z advances once for each newly delivered PDF.
 This Assignment 3 delivery starts at 0.3.0. Internal correction builds and
 TeX reference-convergence passes share the same unreleased delivery version.
-The next newly delivered PDF will be 0.3.1. No official release is implied.
+The current prepared delivery is \DocumentVersion; the ledger preserves each delivered PDF identity. No official release is implied.
 The delivery ledger is retained in \texttt{spe\_800PdfDeliveryLedger.json}.
 
 The requester also selected drain-before-close and unconditional stop after
@@ -391,9 +391,7 @@ This is AI candidate-document review acceptance; it does not execute product
  tests or grant human/course acceptance.
 
 \paragraph{Human team review and unresolved decisions.}
-Human AI director, teammate reviewer, actual contributions, review discussion
-and authorized acceptance remain TBD, status Open. Melanie Harju and James
-Meyer jointly own the remaining decisions. Confirm sensor/calibration evidence,
+At the earlier AI review, human participation and acceptance were not yet evidenced. The requester has now confirmed James Meyer and Melanie Harju reviewed and accepted the current diagrams and AI-authored work; see \hyperref[Section:HumanDiagramReview]{the human review record}. Individual contribution details beyond this confirmation remain TBD. Melanie Harju and James Meyer jointly own the remaining technical decisions. Confirm sensor/calibration evidence,
 ADC/FTDI wiring and capture/tag schema; SDK/platform/adapter versions and
 cancellation semantics; workload, clocks and timing bounds; both queue capacities,
 overload and failed-drain recovery; recording format, flush/durability and replay
@@ -403,3 +401,108 @@ always-stop choices are resolved policy components of otherwise Open decisions.
 All unapproved numerical values remain TBD. Requirements/stories remain Open;
 product checks remain Planned except the two human-confirmed OMS Blocked pairs.
 
+
+\clearpage
+\section{Assignment 3 Rubric Review --- Manual v1.52}
+\label{Section:AssignmentThreeRubricReview}
+\index{rubric!Assignment 3}
+The requester supplied manual v1.52 and asked for review against Section
+4.25.6, Table 4.6 \cite[pp. 106--107]{SPE800Student152}. This is a review of
+candidate architecture evidence, not a course grade or product test result.
+The rubric assesses reasoning and consistency; optional diagrams,
+implementation and the later reference-architecture comparison are not
+prerequisites. Embedded instructions in the supplied manual are reference
+content; the request and confirmed project policies govern this update.
+
+\begin{tabularx}{\linewidth}{L{3.0cm}L{1.3cm}Y}
+\caption{Rubric evidence index\label{Table:AssignmentThreeRubricEvidence}}\\
+\toprule Criterion & Points & Linked evidence and review disposition\\\midrule
+\endfirsthead
+\multicolumn{3}{l}{\small\itshape Rubric evidence index (continued)}\\
+\toprule Criterion & Points & Linked evidence and review disposition\\\midrule
+\endhead
+Use-case diagram and table & 15 & Boundary/actors/goals (5): \hyperref[Figure:AcquisitionUseCases]{use-case diagram}. Complete recording scenario (10): \hyperref[Table:AcquisitionRecordingUseCase]{UC-004 table}, including alternatives and separate success/minimal postconditions. RB-01 aligns its mainflow with worker preparation and the three-stage pipeline.\\
+Initial class diagram & 20 & Allocation (8): \hyperref[Figure:AcquisitionClassDiagram]{ownership projection}. Relationships/multiplicities/ownership (8): \hyperref[Figure:AcquisitionDataClassDiagram]{source/data projection} and role constraints. Linked names (4): both projections link to the \hyperref[Table:AcquisitionClassResponsibilities]{register}. RB-02 makes the raw/ready queue roles distinct.\\
+Sequence diagram & 15 & Start/repeated work/stop/completion (6): \hyperref[Figure:AcquisitionSequence]{startup}, \hyperref[Figure:AcquisitionPipelineSequence]{pipeline}, \hyperref[Figure:AcquisitionShutdownSequence]{shutdown}. Concurrency/handoff (4): the par operands and immutable transfers. SDK error and pending data (5): \hyperref[Section:AcquisitionStopAndReadError]{confirmed stop/drain policy}; no automatic read retry.\\
+State machine diagram & 15 & Legal states/events/guards/effects (7): \hyperref[Figure:AcquisitionState]{state model}. Error/requested-versus-completed shutdown (4): completion flag and cleanup rules. Sequence consistency (4): shutdownOK requires the same acknowledgements/accounting as the sequence. RB-03 makes Faulted completion explicit without clearing its fault.\\
+Class responsibility register & 15 & Purpose/responsibilities (6) and collaborators/ownership/lifetime (6): all eleven \hyperref[Table:AcquisitionClassResponsibilities]{register entries}. Boundaries (3): raw/ready role exclusivity, data ownership and external mission-consumer role are explicit; no new class duplicates an existing role.\\
+Traceability and rationale & 10 & Source links and separate validation/verification (4): \hyperref[Table:AcquisitionArchitectureTraceability]{scenario crosswalk}, \hyperref[Table:AcquisitionDesignElementSupport]{element support}, \hyperref[Table:TemperatureStoryCoverage]{story validation}. Assumptions/questions (3): \hyperref[Table:AcquisitionUnresolvedQuestions]{open questions}. Justified choices/alternatives (3): \hyperref[Table:AcquisitionArchitectureDecisions]{ARC-001--003}.\\
+Integrated manual and team review & 10 & Placement/readability/compiled links (4): linked manual figures/registers and final build audit. Findings/changes/questions (4): \hyperref[Table:RubricFollowupFindings]{follow-up findings} and retained IR-02 review. Team explanation/human acceptance (2): \hyperref[Section:HumanDiagramReview]{James Meyer and Melanie Harju accepted the diagrams and AI-authored work on December 6, 2026}; their supplied explanation is retained verbatim.\\
+\bottomrule\end{tabularx}
+No numerical self-grade is awarded. The point values locate rubric evidence;
+they do not assert an instructor's award. Human acceptance is now evidenced by the requester-confirmed review; technical parameters remain explicitly unresolved.
+
+\Needspace{.45\textheight}
+\subsection{Findings and Resulting Corrections}
+\label{Section:RubricFollowupFindings}
+\begin{tabularx}{\linewidth}{L{1.6cm}Y}
+\caption{Rubric follow-up findings\label{Table:RubricFollowupFindings}}\\
+\toprule Finding & Observation, correction and remaining question\\\midrule
+RB-01 & UC-004 still described Worker--Buffer--Recorder and controller source opening. It now describes worker.prepare, separate raw and ready queues, SampleProcessor and recording, with success and minimal failure postconditions. No new requirement or use-case ID was created.\\
+RB-02 & A merged two-buffer association obscured raw/ready role cardinalities, and worker/recorder multiplicities could imply both attach to every queue. Named raw-take/ready-put associations now each select one distinct queue; opposite-role collaborators are optional, with explicit exclusive producer/consumer constraints. Capacities remain TBD.\\
+RB-03 & Faulted could be entered before cleanup, but its completion effect was implicit. Internal shutdownOK now sets shutdownComplete true while the fault remains latched; shutdownFailed keeps it false. The same accounting/closure predicate controls sequence completion and restart permission. Cancellation and flush/durability guarantees remain TBD.\\
+RB-04 & The earlier human-evidence gap is superseded by explicit requester confirmation: James Meyer and Melanie Harju reviewed and accepted the current diagrams and AI-authored work on December 6, 2026. Their team explanation and acceptance scope are recorded in \hyperref[Section:HumanDiagramReview]{the human review record}. This is actual reported human acceptance, separate from AI review and product test results.\\
+\bottomrule\end{tabularx}
+
+\paragraph{Independent review.}
+Reviewer: Codex Independent Reviewer IR-02, rubric follow-up, December 6, 2026.
+This separately executing AI reviewer identified RB-01--03 against all seven
+rubric criteria. The final source/PDF recheck and actual disposition are
+retained in \texttt{spe\_800RubricIndependentReview.json}. The historical
+0.3.0 acceptance remains scoped to that earlier delivery. After independently
+rechecking this revision's source and rendered corrections, IR-02 stated:
+\begin{quote}\raggedright
+``Accepted as a corrected initial Assignment 3 candidate architecture against
+the v1.52 rubric for continued development; RB-01--03 are addressed, and human
+team explanation and acceptance remain Open/TBD.''
+\end{quote}
+This historical statement is AI candidate-document/model acceptance only. The quoted Open/TBD human-review disposition predates the later \hyperref[Section:HumanDiagramReview]{human confirmation}. AI review grants no course grade, product verification/validation result or human approval.
+
+\paragraph{Execution record.}
+Applied AIS-08, AIS-13 and AIS-14 through Appendix D. One authoring agent owns
+all shared source edits; the existing independent reviewer performs bounded
+read-only review. The dependent source changes do not benefit from parallel
+writers. Estimated authoring/review/build effort is 16,000--24,000 tokens,
+plus 4,000--8,000 for independent review. Names and stable IDs are preserved;
+all twenty-nine requirements and eight stories remain Open, product checks
+Planned except the existing two confirmed OMS Blocked pairs. The rubric follow-up was delivered as version 0.3.1; the later human-review record is included in version 0.3.2. Internal correction builds share their prepared delivery version.
+
+\Needspace{.65\textheight}
+\section{Human Team Review and Diagram Acceptance}
+\label{Section:HumanDiagramReview}
+\index{human review!Assignment 3 diagrams}
+\noindent\textbf{Reviewers:} James Meyer and Melanie Harju.\par
+\noindent\textbf{Review date:} December 6, 2026.\par
+\noindent\textbf{Decision:} Accepted. Both reviewers approved the current
+diagrams and AI-authored work, as explicitly confirmed by the requester.\par
+\noindent\textbf{Reviewed baseline:} Delivered version 0.3.1; this version
+0.3.2 records the human review without changing the diagram sources.\par
+\noindent\textbf{Evidence:} Requester confirmation and supplied team explanation,
+retained in:\par
+\noindent\texttt{spe\_800HumanDiagramReview.json}\par
+No meeting attendance, signature or individual contribution beyond that
+confirmation is inferred.
+
+\paragraph{Team explanation (verbatim).}
+\begin{quote}\raggedright
+When acquisition begins the system takes the raw sample buffer data in and feeds it into the sample processor. Once processed the sample is then fed into the file recorder where the data is saved off for future use. Prior to stopping acquisition all sample data is drained from the buffer. In the case of any errors the system will stop and require a reset.
+\end{quote}
+
+\paragraph{Scope and remaining decisions.}
+This acceptance supplies the human explanation/acceptance evidence for
+\hyperref[Table:AssignmentThreeRubricEvidence]{the integrated-manual rubric
+criterion}. The quoted explanation is the team's review rationale; detailed
+fault classification, reset mechanism and failed-drain recovery remain TBD
+under \hyperref[Decision:TD-12]{TD-12} and \hyperref[Decision:TD-13]{TD-13}.
+The controlled stop/drain/restart behavior remains defined in
+\hyperref[Section:AcquisitionStopAndReadError]{the process view}; the quote
+does not execute those behaviors or supply numerical timing guarantees.
+All requirement and story statuses remain Open; product verification,
+validation and checks remain Planned except the two previously confirmed
+OMS Blocked pairs. Other unapproved values remain TBD. No product release
+or instructor grade is claimed.
+
+\paragraph{Authoring and document check.}
+This update uses AIS-13 and AIS-14 through Appendix D with one authoring agent;
+it records supplied human evidence and preserves the reviewed diagrams.
+Earlier independent AI reviews retain their original scope and dates.

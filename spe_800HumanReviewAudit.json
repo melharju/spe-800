@@ -1,0 +1,30 @@
+{
+  "stories": 8,
+  "requirements": 29,
+  "project_use_cases": 3,
+  "class_register_entries": 11,
+  "editable_uml_projections": 9,
+  "reciprocal_trace": true,
+  "allowed_statuses": true,
+  "canonical_text_consistent": true,
+  "version": "0.3.2",
+  "date": "2026-12-06",
+  "human_reviewers": [
+    "James Meyer",
+    "Melanie Harju"
+  ],
+  "human_review_date": "2026-12-06",
+  "human_diagram_acceptance": "Accepted by requester confirmation",
+  "accepted_baseline": "0.3.1",
+  "review_record_page": 43,
+  "verbatim_explanation_verified": true,
+  "diagram_sources_unchanged": true,
+  "pdf_pages": 304,
+  "pdf_sha256": "cc5cf1e7aee43ca9d06537ee0cd5083d7d798f5865a8309732448fcb94b95c59",
+  "internal_links": 3705,
+  "invalid_internal_destinations": [],
+  "latex_warnings": [],
+  "index_references_stable": true,
+  "new_product_results": false,
+  "new_commit_or_push": false
+}

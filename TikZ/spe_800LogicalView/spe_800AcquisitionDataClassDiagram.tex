@@ -13,10 +13,11 @@ dep/.style={dashed,-{Stealth[length=5pt]},line width=.6pt}]
 
 \draw[assoc,->] (AcquisitionWorker.west)--node[pos=.1,above]{1} node[pos=.9,above]{1} node[midway,below]{source}(IFtdiReader.east);
 \draw[dashed,-{Triangle[open,length=7pt,width=7pt]}] (FTDIAdapter.north)--node[midway,right]{realizes}(IFtdiReader.south);
-\draw[assoc,->] (AcquisitionWorker.east)--node[pos=.1,above]{1} node[pos=.9,above]{1} node[midway,below]{raw put}(SampleBuffer.west);
-\draw[assoc,->] (FileRecorder.west)--node[pos=.1,above]{1} node[pos=.9,above]{1} node[midway,below]{ready take}(SampleBuffer.east);
-\draw[assoc,->] (SampleProcessor.north)--node[pos=.15,right]{1} node[pos=.85,right]{2} node[midway,left,align=right]{raw take\\ready put}(SampleBuffer.south);
-\draw[assoc] ([yshift=-6mm]SampleBuffer.east)--(14.8,-.6)--(14.8,-2.65)--(18,-2.65)--node[pos=.8,right]{0..*}(SensorRecord.north);
-\node[left] at (14.8,-1.9){0..1 queue};
+\draw[assoc,->] (AcquisitionWorker.east)--node[pos=.1,above]{0..1} node[pos=.9,above]{1} node[midway,below]{raw put}(SampleBuffer.west);
+\draw[assoc,->] (FileRecorder.west)--node[pos=.1,above]{0..1} node[pos=.9,above]{1} node[midway,below]{ready take}(SampleBuffer.east);
+\draw[assoc,->] ([xshift=-8mm]SampleProcessor.north)--node[pos=.15,left]{0..1} node[pos=.85,left]{1} node[midway,left]{raw take}([xshift=-8mm]SampleBuffer.south);
+\draw[assoc,->] ([xshift=8mm]SampleProcessor.north)--node[pos=.15,right]{0..1} node[pos=.85,right]{1} node[midway,right]{ready put}([xshift=8mm]SampleBuffer.south);
+\draw[assoc] ([yshift=-6mm]SampleBuffer.east)--(15.5,-.6)--(15.5,-2.65)--(18,-2.65)--node[pos=.8,right]{0..*}(SensorRecord.north);
+\node[left] at (15.5,-1.9){0..1 queue};
 \draw[dep] (SampleProcessor.east)--node[midway,above,font=\footnotesize]{qualifies}(SensorRecord.west);
 \end{tikzpicture}

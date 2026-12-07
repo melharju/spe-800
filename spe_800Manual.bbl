@@ -46,6 +46,11 @@
   \url{https://www.iso.org/standard/90219.html}
 \BIBentrySTDinterwordspacing
 
+\bibitem{SPE800Student152}
+D.~Muresan, \emph{Modeling, Simulation, and Execution: Student Manual},
+  1st~ed., 2026, requester-supplied local PDF; Section 4.25.6, Table 4.6,
+  printed pages 106--107 (physical pages 129--130); reviewed December 6, 2026.
+
 \bibitem{SPE800D2XX13}
 \BIBentryALTinterwordspacing
 {FTDI}, ``D2xx programmer extquotesingle s guide,'' fT 000071, Version 1.3,
@@ -69,14 +74,9 @@
   \url{https://github.com/open-arsenal/oms/blob/726272bd0390982a759c91a9cf4e13b81c2b510b/docs_official/02_OMSC-STD-001_RevM_OMS_Standard_DandD_v2_5.docx}
 \BIBentrySTDinterwordspacing
 
-\bibitem{SPE800Student147}
-D.~Muresan, \emph{Modeling, Simulation, and Execution: Student Manual},
-  1st~ed., 2026, supplied local PDF; Section 4.25, printed pages 103--105;
-  reviewed December 6, 2026.
-
 \bibitem{SPE800Week04V074}
-------, ``Spe800 week 04: Uml for software design,'' 2026, supplied slide deck
-  version 0.74; reviewed December 6, 2026.
+D.~Muresan, ``Spe800 week 04: Uml for software design,'' 2026, supplied slide
+  deck version 0.74; reviewed December 6, 2026.
 
 \bibitem{SPE800JamesAssignment3}
 ``Spe-800 architecture manual, james version,'' 2026, partner-supplied compiled

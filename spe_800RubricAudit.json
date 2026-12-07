@@ -1,0 +1,70 @@
+{
+  "stories": 8,
+  "requirements": 29,
+  "project_use_cases": 3,
+  "class_register_entries": 11,
+  "editable_uml_projections": 9,
+  "reciprocal_trace": true,
+  "allowed_statuses": true,
+  "canonical_text_consistent": true,
+  "version": "0.3.1",
+  "date": "2026-12-06",
+  "source_baseline": {
+    "source_git_commit": "0025506973c6c513f4561d695e5cbe0c9d03d58d",
+    "manual152_sha256": "034ce2e386c73ced90831beb558771ce00b1f362fa51a87dee308513c59412d0",
+    "changed_baseline_sources": {
+      "spe_800Manual.tex": "e2ee8a8ae2bb0f92390f83777a7fb5ef2c4634516c2349714f51b01759379d55",
+      "spe_800UseCases.tex": "970d9fb4e079baed3d1a24d03680573a5e43682bebed00e05ef2dbd9ca78f93d",
+      "spe_800LogicalView.tex": "50947f922146250aa7d92b7688a48d1fa4d8dc3ece6fb2e1c07548d704e4019b",
+      "spe_800ProcessView.tex": "ec8e0eef999b3428bb2f34367504426f3d0a1afd6a531249ea386938f15bd394",
+      "spe_800DevelopmentPlan.tex": "6ed511916d5a0dd72fd317408e9856c75e11f845a82fad77dc2cf3d7e9dc9773",
+      "spe_800ArchitectureOverview.tex": "7d9616a99457a31add0f890e1532fb7c59d19de8b1db8d92db9d519de3ac2b05",
+      "spe_800DocumentHistory.tex": "d928837f691c5078f45cb40b338a77c6ef820fd0eebccedfdb1ee904e41b143f",
+      "spe_800AIPromptLog.tex": "f81a40afb4e8cc4c83c4a69f83603ca27f87605e68fda2b66bac6eb0fb7252ad",
+      "spe_800References.bib": "690a9fc4727cd1f460b35f3c1629c24f0ffc0fe4033971f85aa70d0618d80d95",
+      "spe_800PdfDeliveryLedger.json": "ccf34ed27dd1760ffe2b7444bf02ca29f212f1f14229e3d34996887a2a33fa57",
+      "TikZ/spe_800LogicalView/spe_800AcquisitionDataClassDiagram.tex": "336a280269c71585f7ff4d1c0b7b37f386c0afb7c3fa8f29fb00daa4d0ce96b1",
+      "TikZ/spe_800ProcessView/spe_800AcquisitionState.tex": "a4c7735c523712f2582adfe3b33e932d849e7eab980f7770a791fab40e4be988"
+    }
+  },
+  "rubric_reference": "Manual v1.52 Section 4.25.6 Table4.6; printed106-107 / physical129-130",
+  "all_seven_rubric_criteria_reviewed": true,
+  "course_grade_awarded": false,
+  "human_review_and_acceptance": "Open/TBD; explicitly retained by requester",
+  "unchanged_product_registers": [
+    "spe_800TemperatureCandidates.json",
+    "spe_800UserStories.tex",
+    "spe_800Requirements.tex",
+    "spe_800Tests.tex",
+    "spe_800Verification.tex",
+    "spe_800Validation.tex",
+    "spe_800Traceability.tex"
+  ],
+  "pdf_pages": 303,
+  "pdf_sha256": "cb8ff7c67300eb67fcf50b722e3d53fa163458624aecb5068d76018926ea9866",
+  "internal_links": 3687,
+  "invalid_internal_destinations": [],
+  "evidence_pages": {
+    "Figure:AcquisitionUseCases": 98,
+    "Figure:AcquisitionClassDiagram": 116,
+    "Figure:AcquisitionDataClassDiagram": 117,
+    "Figure:AcquisitionSequence": 126,
+    "Figure:AcquisitionPipelineSequence": 127,
+    "Figure:AcquisitionShutdownSequence": 128,
+    "Figure:AcquisitionStatusSequence": 129,
+    "Figure:AcquisitionState": 131,
+    "Table:AssignmentThreeRubricEvidence": 40,
+    "Table:RubricFollowupFindings": 41,
+    "Table:AcquisitionRecordingUseCase": 99
+  },
+  "latex_warnings": [],
+  "index_references_stable": true,
+  "independent_reviewer": "Codex Independent Reviewer IR-02 \u2014 rubric follow-up",
+  "independent_acceptance": {
+    "reviewer": "Codex Independent Reviewer IR-02 \u2014 rubric follow-up",
+    "disposition": "Accepted for continued candidate-document development after final generated-PDF checks.",
+    "human_acceptance": "Open/TBD by explicit human response; no full-grade claim.",
+    "product_evidence": "No product test execution or verification/validation acceptance implied."
+  },
+  "new_commit_or_push": false
+}

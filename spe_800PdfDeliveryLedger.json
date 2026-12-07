@@ -1,14 +1,26 @@
 {
   "policy": "X official release; Y assignment; Z newly delivered PDF only",
   "current_assignment": 3,
-  "prepared_version": "0.3.0",
+  "prepared_version": "0.3.2",
   "deliveries": [
     {
       "version": "0.3.0",
       "date": "2026-12-06",
       "filename": "spe_800ManualV0.3.0.pdf",
       "sha256": "351e50ffa7054f80a89e99255e7a33d358fcb3fecd83208c9abae8c865e8a31c"
+    },
+    {
+      "version": "0.3.1",
+      "date": "2026-12-06",
+      "filename": "spe_800ManualV0.3.1.pdf",
+      "sha256": "cb8ff7c67300eb67fcf50b722e3d53fa163458624aecb5068d76018926ea9866"
+    },
+    {
+      "version": "0.3.2",
+      "date": "2026-12-06",
+      "filename": "spe_800ManualV0.3.2.pdf",
+      "sha256": "cc5cf1e7aee43ca9d06537ee0cd5083d7d798f5865a8309732448fcb94b95c59"
     }
   ],
-  "next_delivery_version": "0.3.1"
+  "next_delivery_version": "0.3.3"
 }
