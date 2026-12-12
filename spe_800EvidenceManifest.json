@@ -80,5 +80,35 @@
     "sha256": "b1c3c07872570fb4f2c84fd819076b1b588148ef28225f5a8e23433efe94b1a7",
     "access_date": "2026-11-23",
     "authority": "Official public source; researched baseline, not a project-selected conformance baseline"
+  },
+  {
+    "source": "C:\\Users\\luann\\Downloads\\mseManualStudent-V1.77.pdf",
+    "copy": "evidence/spe_800StudentManual177.pdf",
+    "sha256": "f5ec14411ccb19382c838e7745c4513ecb556ebc34b4259874520deefea88132",
+    "authority": "Supplied course input; exercise source retained for candidate analysis, not an approved project baseline"
+  },
+  {
+    "source": "C:\\Users\\luann\\Downloads\\DS_FT245R.pdf",
+    "copy": "evidence/spe_800FT245RDataSheet.pdf",
+    "sha256": "a550fef584d633eaf09202024a3b17d7808831a6c020aca2e8d4200e2d376911",
+    "authority": "Supplied manufacturer data sheet; candidate hardware evidence, not an approved project baseline"
+  },
+  {
+    "source": "C:\\Users\\luann\\Downloads\\DS_UM245R.pdf",
+    "copy": "evidence/spe_800UM245RDataSheet.pdf",
+    "sha256": "2cc42031f5470adbb198db60f5176a7706d24a7ad0d25c61119c2208467d08b4",
+    "authority": "Supplied manufacturer data sheet; candidate hardware evidence, not an approved project baseline"
+  },
+  {
+    "source": "C:\\Users\\luann\\Downloads\\adc0804-n.pdf",
+    "copy": "evidence/spe_800ADC0804DataSheet.pdf",
+    "sha256": "b6c1c25b7f733ef69269814b0ba5feeab7537178cf187c68a77b2efbe244eb39",
+    "authority": "Supplied manufacturer data sheet; candidate hardware evidence, not an approved project baseline"
+  },
+  {
+    "source": "C:\\Users\\luann\\Downloads\\sn74ls193.pdf",
+    "copy": "evidence/spe_800SN74LS193DataSheet.pdf",
+    "sha256": "6eb02c68ae307527717f0f4f71139bf100d28881feca9615ef762ce92aea78c4",
+    "authority": "Supplied manufacturer data sheet; candidate hardware evidence, not an approved project baseline"
   }
 ]

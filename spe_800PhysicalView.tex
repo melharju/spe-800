@@ -1,12 +1,12 @@
 \chapter{Physical View}
 \ChapterLabel{PhysicalView}
 
-\begin{dsnNote}[Project status: pending definition]
-No project-specific artifact or result is established in this chapter.
-The following retained template guidance and examples are instructional only.
-Example IDs, priorities, statuses, implementation versions, PASS markings and
-results are not claims about \ProjectName. No project approval, implementation,
-test execution, verification, validation, or release is implied.
+\begin{dsnNote}[Project status: candidate hardware analysis]
+This chapter now retains a candidate, calculation-based hardware loading and
+power analysis. It is not an approved electrical design, a product test result,
+or a release decision. The LED identity and a guaranteed maximum module supply
+current remain unresolved. Example IDs, priorities, statuses, implementation
+versions, PASS markings and results are not claims about \ProjectName.
 See \hyperref[Table:InitializationGaps]{the reviewed gaps} and
 \hyperref[Section:ProjectExecutionPlan]{the dependency order}.
 \end{dsnNote}
@@ -19,5 +19,204 @@ Describe where the system runs and how deployed elements communicate.
 
 \section{How to Use This Chapter}
 Describe deployment nodes, networks, environments, runtime dependencies, trust boundaries, data stores, and operations constraints. Include a deployment diagram for distributed systems.
+
+\section{Hardware Power Budgets}
+\label{Section:HardwareLoadingPower}
+\noindent\textbf{Responsibility:} Bound the electrical loading and USB-fed
+power questions for the kit hardware without presenting an unexecuted bench
+check as verification.
+
+\noindent The analysis uses the supplied student manual's Exercise 8.3,
+Sections 7.2.3 and 7.10.5, and Chapter 14 \cite[Exercise 8.3, Sections 7.2.3,
+7.10.5 and Chapter 14]{SPE800MSE177}. The candidate configuration is the
+UM245R bus-powered arrangement with J2 pins 1--2 connected and J1 pins 2--3
+connected, so the FT245R VCCIO interface is the USB-fed 5 V rail. The UM245R
+EEPROM's default high-current I/O option is disabled. The all-input acquisition
+case makes ADC0804 DB0--DB7 outputs drive UM245R D0--D7 inputs; the separate
+loading case uses one UM245R output for ADC0804 WR and one or more SN74LS193N
+UP inputs. DOWN and LOAD are held high, and CLR is asserted high and then
+released low. These are distinct arrangements: an enabled ADC or counter
+output shall never be connected to an FT245R output.
+
+\noindent\textbf{Instruction/evidence boundary:} Exercise 8.3 and Chapter 14
+are instructional source material and define the requested analysis and
+example wiring; they are not, by themselves, an approved product requirement
+or a bench measurement. The calculations below use guaranteed data-sheet
+limits where available. The supplied files do not identify the loose LED, and
+no current measurement, host descriptor readback, oscilloscope trace, or
+thermal test has been supplied. Consequently, ``conditional'', ``candidate'',
+and ``insufficient evidence'' are conclusions about the present analysis, not
+claims that the kit has been verified.
+
+\begin{tabularx}{\linewidth}{L{2.6cm}L{3.0cm}L{3.0cm}Y}
+\caption{Candidate kit pin/load configurations\label{Table:HardwarePinLoads}}\\
+\toprule
+\textbf{Net} & \textbf{Driver} & \textbf{Receiver} & \textbf{Direction, supply, and active-level contract}\\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{\small\itshape Candidate kit pin/load configurations (continued)}\\
+\toprule
+\textbf{Net} & \textbf{Driver} & \textbf{Receiver} & \textbf{Direction, supply, and active-level contract}\\
+\midrule
+\endhead
+DB0--DB7 & ADC0804 DB0--DB7 (18, 17, 16, 15, 14, 13, 12, 11) & UM245R D0--D7 (1, 5, 3, 10, 2, 8, 9, 6) & ADC output to FT input; 5 V logic; CS and RD low keep the ADC data outputs enabled.\\
+WR test net & UM245R data output & ADC0804 WR (3) plus one or more SN74LS193N UP inputs (5) & FT output to inputs; 5 V VCCIO; ADC start is active-low, while the counter increments on an UP rising edge.\\
+Counter controls & Fixed 5 V or ground levels & SN74LS193N DOWN (4), LOAD (11), CLR (14), and data inputs (15,1,10,9) & DOWN and LOAD high; CLR high to clear, then low; every unused input has a defined level.\\
+Counter outputs & SN74LS193N QA--QD (3,2,6,7) & Later capture/FT inputs & Counter output to inputs only after settling; no FT output drives these nets in the all-input case.\\
+5 V rail & USB VBUS through UM245R J2 (1--2) to VCC pins 15/21 & ADC VCC (20), potentiometer, counter VCC, and external branches & Common ground at UM245R pins 7/24; J1 2--3 selects VCC as 5 V VIO.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Source limits and test conditions}
+\label{Section:HardwareSourceLimits}
+The following are the limits used, not typical switching values. The FT245R
+data sheet is FT\_000052, Version 2.15. Section 5.2 Table 5.2, printed page
+15, gives VCC = 4.0--5.25 V with the internal oscillator, VCCIO = 1.8--5.25
+V, 15 mA typical normal operating current, and 50--100 $\mu$A USB-suspend
+current. Table 5.3 on the same printed page gives the 5 V standard-drive
+guarantees used here: VOH $\geq$ 3.2 V at 2 mA source and VOL $\leq$ 0.6 V
+at 2 mA sink \cite[Section 5.2, Tables 5.2--5.3, printed p.~15]{SPE800FT245R215}.
+The matching UM245R data sheet is FT\_000202, Version 1.05; its Tables 6.2 and
+6.3, printed pages 15--16, repeat the module supply and FIFO-interface
+conditions \cite[Tables 6.2--6.3, printed pp.~15--16]{SPE800UM245R105}.
+
+\begin{tabularx}{\linewidth}{L{2.8cm}L{2.7cm}L{2.7cm}Y}
+\caption{Electrical values used in the loading calculation\label{Table:HardwareElectricalLimits}}\\
+\toprule
+\textbf{Item} & \textbf{Minimum / maximum} & \textbf{Test condition} & \textbf{Source location}\\
+\midrule
+FT245R standard output & VOH,min 3.2 V; VOL,max 0.6 V; 2 mA source/sink & VCCIO = 5.0 V, standard drive & FT245R Table 5.3, p.~15; UM245R Table 6.3, p.~16\\
+SN74LS193N input & VIH,min 2 V; VIL,max 0.8 V; IIH,max 20 $\mu$A; $|$IIL$|$,max 0.4 mA & SN74LS193 column; VCC 4.75--5.25 V; IIH at VI = 2.7 V, IIL at VI = 0.4 V & SDLS074 printed p.~8, recommended operating conditions and electrical characteristics\\
+ADC0804 operating range & VCC = 4.5--5.5 V; analog input GND--0.05 to VCC+0.05 V & Recommended operating conditions, free-air range unless noted & SNOSBI1C Rev. C, Section 6.3, printed p.~4\\
+ADC0804 control input & VIH,min 2 V; VIL,max 0.8 V; $|$IIN$|$,max 1 $\mu$A & VCC = 5 V, TMIN $\leq$ TA $\leq$ TMAX, fCLK = 640 kHz; high input at 5 V and low input at 0 V & SNOSBI1C Rev. C, Section 6.6, printed p.~6\\
+ADC0804 supply & ICC,max 2.5 mA for ADC0804LCN or LCWM; 1.9 mA typical & VCC = 5 V, fCLK = 640 kHz, TA = 25 deg C, CS = 5 V & SNOSBI1C Rev. C, Section 6.6, printed p.~6\\
+SN74LS193N supply & ICC,max 34 mA & VCC = 5.25 V; outputs open; clear and load inputs grounded; other inputs at 4.5 V & SDLS074 printed p.~8, SN74LS193 column and note 2\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Signal fan-out result}
+\label{Section:HardwareFanoutResult}
+For identical SN74LS193N inputs, Section 7.2.3's current-budget equation
+gives
+\[
+ N_H = \frac{2\,\mathrm{mA}}{20\,\mu\mathrm{A}} = 100,\qquad
+ N_L = \frac{2\,\mathrm{mA}}{0.4\,\mathrm{mA}} = 5,
+ \qquad N_{DC}=5.
+\]
+The low-state current is restrictive. With one additional ADC0804 WR input,
+the bounds become
+\[
+ N_H = \left\lfloor\frac{2\,\mathrm{mA}-1\,\mu\mathrm{A}}
+ {20\,\mu\mathrm{A}}\right\rfloor=99,\qquad
+ N_L = \left\lfloor\frac{2\,\mathrm{mA}-1\,\mu\mathrm{A}}
+ {0.4\,\mathrm{mA}}\right\rfloor=4.
+\]
+Thus the static result is five SN74LS193N UP inputs without the ADC WR load,
+or four UP inputs plus one ADC WR input on the shared test net. At the latter
+limit, the logic-current sums are 81 $\mu$A high and 1.601 mA low. The
+conservative voltage noise margins are
+\[
+ NM_H=3.2-2.0=1.2\,\mathrm{V},\qquad
+ NM_L=0.8-0.6=0.2\,\mathrm{V}.
+\]
+These are DC bounds only. Capacitive loading, edge rate, propagation delay,
+clock pulse width, simultaneous switching, and the counter's setup/hold timing
+still require an instrumented timing check. Enabling the UM245R high-current
+I/O option would change the source/sink table, but that is not the configured
+default and is not silently substituted here. The ADC read bus is the reverse
+direction: its eight outputs drive FT inputs, so the all-input byte leaves no
+UM245R data pins for ADC control outputs without different wiring or additional
+interface logic.
+The ADC0804 data-output guarantees are VOUT(1) $\geq$ 2.4 V at IO =
+$-$360 $\mu$A and VOUT(0) $\leq$ 0.4 V at IOUT = 1.6 mA, VCC = 4.75 V
+(Section 6.6, printed p.~6); the UM245R Table 6.3 `Vin' entry is an input
+switching threshold, not a full VIH/VIL guarantee. Thus this reverse path is
+directionally valid, but its dynamic and complete logic interface still needs
+the instrumented check required by the manual.
+
+The software references constrain the mode rather than supplying extra
+electrical margin: the FIFO timing contract is in the supplied FIFO Basics
+note, the asynchronous BitBang direction rule is in the supplied BitBang note,
+and the host API is in the supplied D2XX Programmer's Guide
+\cite[Sections 3--4]{SPE800FTFIFO}\cite[Sections 2--3]{SPE800FTBitBang}
+\cite[Section 3]{SPE800D2XX13}. The TTL loading method is also consistent with
+the supplied 1988 TTL/LS data book; the SN74LS193-specific values below remain
+those of SDLS074, not a substituted family column \cite{SPE800TTL1988}.
+
+\subsection{LED and 5 V rail budget}
+\label{Section:HardwarePowerResult}
+No manufacturer part number or LED data sheet for the supplied LED was present
+in the supplied files or the kit evidence. The LED calculation therefore uses
+an explicit, non-guaranteed assumption: red indicator, $V_{F,min}=2.0$ V, and
+each stated 1 k$\Omega$ resistor is $\pm5\%$. At the 5.25 V upper rail,
+\[
+ I_{LED,max}=\frac{5.25-2.0}{950\,\Omega}=3.421\,\mathrm{mA},
+ \qquad 4I_{LED,max}=13.684\,\mathrm{mA}.
+\]
+The identity must be recovered and its manufacturer data sheet attached before
+this becomes a component guarantee. A 1 k$\Omega$ resistor alone does not make
+an LED a safe FT245R load: an LED on the shared output can request more than
+the standard-drive 2 mA source or sink test current. With the four logic loads
+plus ADC WR, the low-side estimate is already 1.601 mA before the LED branch;
+an active-low LED branch at the stated assumption can add approximately
+$(5.25-2.0-0.6)/950=2.789$ mA. Active-high operation is also not guaranteed
+at the stated 1 k$\Omega$ value because its requested current can exceed the
+2 mA source characterization. Use a buffer or a substantially larger resistor
+after selecting the LED; do not infer a guaranteed LED current from this
+illustration.
+
+The UM245R is bus-powered with J2 pins 1--2 connected. The 5 V path is USB
+connector pin 14/USB through J2 to VCC pins 15 and 21; the schematic then shows
+the FT245RL VCC load, FB1, C1, C2/C3, C4, the J1 VIO selector, the on-board 3V3
+regulator and its C5 decoupler, and the PU1/PU2 resistor network. No indicator
+LED is shown on Figure 8.1. The module data sheet's pin descriptions, jumper
+tables, bus-powered configuration and Figure 8.1 are the sources for this
+path (printed pp.~10--12, 19, 24); its Table 9.1 default EEPROM requests
+100 mA and disables high-current I/O (printed p.~25). The module data sheet
+permits up to 500 mA only for a high-power bus-powered design with the required
+power-switch configuration. The module itself is 15 mA typical in normal
+operation; this is not a stated maximum.
+The 5 V rail calculation below uses the configured 100 mA allowance, the
+typical module current, maximum specified IC currents, the 10 k$\Omega$
+potentiometer at 5.25 V, four assumed LED branches, and two 10 k$\Omega$
+control pull-ups at their worst-case rail current:
+\[
+\begin{split}
+ I_{remaining} &=100-(15+2.5+34+0.525+13.684+1.05)\\
+                &=33.241\,\mathrm{mA}.
+\end{split}
+\]
+This is a conditional budget, not a guaranteed allowance, because the module
+current maximum, actual USB host/hub policy, LED identity, rail drop, and
+startup behavior are not established. The FT245R's regulated 3.3 V output is
+separate from the USB-fed 5 V rail and is not added to the 5 V budget. ADC0804
+Section 10 requires a local 10 $\mu$F bypass capacitor; its capacitor and the
+UM245R's decoupling capacitors are not steady-state DC loads
+\cite[Section 10, printed p.~48]{SPE800ADC0804}.
+
+With a 20 mA design reserve, the conditional budget leaves 13.241 mA for
+additional identical 1 k$\Omega$ LED branches, so
+\[
+ \left\lfloor\frac{13.241}{3.421}\right\rfloor=3
+\]
+additional branches fit the stated assumptions. This does not authorize their
+connection: USB enumeration, suspend, power switching, rail voltage, LED
+identity, and measured module current must be checked first. The candidate
+conclusion is therefore \textbf{insufficient evidence for a guaranteed product
+budget}; the useful engineering result is the conditional fan-out bound and
+the three-branch budgetary estimate.
+
+\subsection{Evidence and open actions}
+\label{Section:HardwareEvidenceActions}
+The retained evidence includes the current MSE student manual, FT245R and
+UM245R data sheets, ADC0804 data sheet, and SDLS074 data sheet. The supplied
+LED remains an evidence gap: record its manufacturer, exact part number,
+package, $V_F$ test current and maximum continuous current, then replace the
+explicit 2.0 V assumption. Measure the UM245R rail during enumeration,
+configured operation and suspend; confirm the host or hub's permitted current;
+verify J1/J2 settings and the actual pull-up population; and instrument the
+shared control net for voltage, current and edge timing before treating the
+analysis as verification.
+
 \section{Example}
 A browser communicates over TLS with an API service. The API service uses a private database network; backups are encrypted and access is limited to the operations role. Define availability targets, monitoring, and recovery responsibilities.
