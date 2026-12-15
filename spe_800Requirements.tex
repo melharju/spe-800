@@ -213,7 +213,7 @@ Verification / check & \VerificationRef{VER-021}; \TestCaseRef{TC-021}; \StatusB
 \caption{REQ-F-010 candidate\label{Table:CandidateREQF010}}\\
 \toprule
 Identifier & \RequirementID{REQ-F-010}\\
-Obligation & When an operator or maintainer requests stop, or a reported fault requires shutdown while the system is Running or Faulted, the acquisition subsystem shall execute the approved stop procedure before reporting Stopped.\\
+Obligation & When an operator or maintainer requests stop, or a reported fault requires shutdown while the system is Starting, Running or Faulted, the acquisition subsystem shall execute the approved stop procedure before reporting Stopped.\\
 Source and rationale & \UserStoryRef{US-009}; Stopping is distinct from restart qualification. Safe stopped state must be defined for this hardware and process.\\
 Allocation / owner & Acquisition lifecycle boundary; \hyperref[Section:TemperatureTeam]{joint owners}\\
 Priority / maturity / status / In Version & \gls{must}; Candidate; \ReqStatusOpen; \NoVersion\\

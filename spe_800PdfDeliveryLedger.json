@@ -1,7 +1,7 @@
 {
   "policy": "X official release; Y assignment; Z newly delivered PDF only",
-  "current_assignment": 3,
-  "prepared_version": "0.3.3",
+  "current_assignment": 4,
+  "prepared_version": "0.4.5",
   "deliveries": [
     {
       "version": "0.3.0",
@@ -26,7 +26,38 @@
       "date": "2026-12-06",
       "filename": "spe_800ManualV0.3.3.pdf",
       "sha256": "691d327d97a04bc5b369b4d1e8e68601d87047cd84686220a99ea44f2004d7fa"
+    },
+    {
+      "version": "0.4.2",
+      "date": "2026-12-12",
+      "filename": "spe_800ManualV0.4.2.pdf",
+      "sha256": "15cf2ddd1d042ff49544eda50663c9551d434f2b588623fa76e7637de271027b"
+    },
+    {
+      "version": "0.4.3",
+      "date": "2026-12-12",
+      "filename": "spe_800ManualV0.4.3.pdf",
+      "sha256": "f0bf4b59e9e040d904556e0283b10fc7ce9ec0c0c429c72fb74039545c67c68b"
+    },
+    {
+      "version": "0.4.4",
+      "date": "2026-12-13",
+      "filename": "spe_800ManualV0.4.4.pdf",
+      "sha256": "9350d7a9477fd9434d1caea9a31f5e019a7c03c49dd74add1773758c6f93ca57"
+    },
+    {
+      "version": "0.4.5",
+      "date": "2026-12-14",
+      "filename": "spe_800ManualV0.4.5.pdf",
+      "sha256": "aa18190e2548b30ecb7d5042a7bfb830e2e892aab10cee993ae8eed59060f7a0"
+    },
+    {
+      "version": "0.4.6",
+      "date": "2026-12-14",
+      "filename": "spe_800ManualV0.4.6.pdf",
+      "sha256": "1e026a8c91c59bc3372e24cbf860f4f37cd07829907e75ed5a6bd47843d8dee0"
     }
   ],
-  "next_delivery_version": "0.3.4"
+  "next_delivery_version": "0.4.7",
+  "assignment4_version_basis": "Partner contributed at least one prior Assignment4 increment as requester instructed. First AI delivery was0.4.2; independent-review delivery is0.4.3; only delivered PDFs increment patch."
 }

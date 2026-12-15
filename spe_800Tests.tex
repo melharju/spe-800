@@ -205,7 +205,7 @@ Identifier & \TestCaseID{TC-027}\\
 Links & \RequirementRef{REQ-F-010}; \VerificationRef{VER-022}; \UserStoryRef{US-009}\\
 Method / prerequisites & Test and inspection; resolve \hyperref[Decision:TD-06]{TD-06}, \hyperref[Decision:TD-12]{TD-12}.\\
 Stimulus & Request stop during an active read and during downstream work; inject a shutdown fault and a failed stop action.\\
-Procedure & Inspect the approved stop policy, trace new-capture acceptance, in-flight work and resource actions, and compare the reported terminal state with completion conditions.\\
+Procedure & Exercise separate Starting (before all activities are launched), Running and Faulted fixtures. Inspect the approved stop policy, trace new-capture acceptance, in-flight work and resource actions, and compare the reported terminal state with completion conditions.\\
 Expected observation & No Stopped indication precedes confirmed stop completion; stop failure remains visible and cannot trigger an unqualified restart.\\
 Acceptance & Exercise actor-requested stop and SDK read-error stop from Running/Starting or Faulted. Disable new reads, wait for acquisition/source quiescence, drain accepted raw and ready records through processing and recording, then close the file. Completion requires all activity-ended acknowledgements and accepted-record accounting; a latched read error remains Faulted after cleanup. A failed drain/write/close is visible and cannot establish Stopped or shutdownComplete. No automatic discard is selected. Detailed hardware safe actions, cancellation limits, authorization roles, failure recovery and durability remain TBD.\\
 Status / actual evidence & \StatusPlanned; not executed; no actual result or evidence recorded.\\

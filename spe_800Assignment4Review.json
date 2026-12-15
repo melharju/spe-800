@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-12",
+  "version": "0.4.2",
+  "baseline_branch": "spe_800_architecture_4",
+  "baseline_commit": "ab4c178c68f129109e47d7d2b78c7a9cbc004d42",
+  "reviewer": "OpenAI Codex authoring agent; source review, not separate independent review",
+  "review_findings": [
+    "A4-01 chapter promotion",
+    "A4-02 fan-out condition qualification",
+    "A4-03 both reverse interfaces",
+    "A4-04 LED/load-line and rail accounting",
+    "A4-05 USB states and source-current conditions",
+    "A4-06 nine evidence inputs verified",
+    "A4-07 Starting stop consistency",
+    "A4-08 Assignment4 version basis"
+  ],
+  "register_checks": {
+    "stories": 8,
+    "requirements": 29,
+    "project_use_cases": 3,
+    "class_register_entries": 11,
+    "editable_uml_projections": 9,
+    "reciprocal_trace": true,
+    "allowed_statuses": true,
+    "canonical_text_consistent": true
+  },
+  "evidence_inputs": [
+    {
+      "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\1988_TTL_Logic_Standard_TTL_S_LS_Data_Book.pdf",
+      "sha256": "24bb40279e0fbae1613906754fe1d0686142f06a9bb2f32e4990f6b9b100d97c",
+      "pages": 1252,
+      "existing_evidence_matches": []
+    },
+    {
+      "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\adc0804-n.pdf",
+      "sha256": "b6c1c25b7f733ef69269814b0ba5feeab7537178cf187c68a77b2efbe244eb39",
+      "pages": 58,
+      "existing_evidence_matches": [
+        "evidence/spe_800ADC0804DataSheet.pdf"
+      ]
+    },
+    {
+      "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\DS_FT245R.pdf",
+      "sha256": "a550fef584d633eaf09202024a3b17d7808831a6c020aca2e8d4200e2d376911",
+      "pages": 35,
+      "existing_evidence_matches": [
+        "evidence/spe_800FT245RDataSheet.pdf"
+      ]
+    },
+    {
+      "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\DS_UM245R.pdf",
+      "sha256": "2cc42031f5470adbb198db60f5176a7706d24a7ad0d25c61119c2208467d08b4",
+      "pages": 29,
+      "existing_evidence_matches": [
+        "evidence/spe_800UM245RDataSheet.pdf"
+      ]
+    },
+    {
+      "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\FT245R_BitBangMode.pdf",
+      "sha256": "8de646787ea8ea73a73536e5dfa82e4c0c3f8538d94f1d70cbdf43728df91cb6",
+      "pages": 13,
+      "existing_evidence_matches": [
+        "evidence/spe_800FTBitBang.pdf"
+      ]
+    },
+    {
+      "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\FT245R_D2XX_Programmer's_Guide.pdf",
+      "sha256": "c6a73f711bded80457c3d851116fab9097ead281f73631b523ee6057e50fce71",
+      "pages": 112,
+      "existing_evidence_matches": [
+        "evidence/spe_800D2XX13.pdf"
+      ]
+    },
+    {
+      "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\FT245R_FIFO_Basics.pdf",
+      "sha256": "724d663f553e86b25f91f7001f4f5e637b89feb3fb2665cfc90ca9fd8ced28ad",
+      "pages": 30,
+      "existing_evidence_matches": [
+        "evidence/spe_800FTFIFO.pdf"
+      ]
+    },
+    {
+      "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\mseManualStudent-V1.77.pdf",
+      "sha256": "f5ec14411ccb19382c838e7745c4513ecb556ebc34b4259874520deefea88132",
+      "pages": 302,
+      "existing_evidence_matches": [
+        "evidence/spe_800StudentManual177.pdf"
+      ]
+    },
+    {
+      "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\sn74ls193.pdf",
+      "sha256": "6eb02c68ae307527717f0f4f71139bf100d28881feca9615ef762ce92aea78c4",
+      "pages": 30,
+      "existing_evidence_matches": [
+        "evidence/spe_800SN74LS193DataSheet.pdf"
+      ]
+    }
+  ],
+  "hardware_checks": "Planned; no measurements or product results supplied",
+  "unresolved": [
+    "LED identity/Vf/current",
+    "resistor tolerance and approved reserve",
+    "actual J1/J2 and EEPROM readback",
+    "selected output bit",
+    "actual USB host/hub allowance",
+    "guaranteed operating currents and dynamic interface/load data"
+  ],
+  "chapter_is_standalone": true,
+  "uc006_reqf010_tc027_starting_aligned": true,
+  "diagram_sources_unchanged": true,
+  "pdf_pages": 319,
+  "pdf_sha256": "15cf2ddd1d042ff49544eda50663c9551d434f2b588623fa76e7637de271027b",
+  "internal_links": 3766,
+  "invalid_internal_destinations": [],
+  "latex_warnings": [],
+  "index_references_stable": true,
+  "evidence_pages": {
+    "Chapter:HardwarePowerBudgets": 140,
+    "Section:HardwareLoadingPower": 140,
+    "Figure:AcquisitionState": 135,
+    "UseCase:UC-006": 105,
+    "Requirement:REQ-F-010": 72,
+    "TestCase:TC-027": 164,
+    "Table:AssignmentFourFindings": 44
+  },
+  "rendered_pages": [
+    1,
+    43,
+    44,
+    105,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    297
+  ],
+  "review_acceptance": "Document source checks satisfied; new human hardware-analysis acceptance remains Open",
+  "repo_application": "Applied to active spe_800_architecture_4 working tree after filesystem approval; no commit or push",
+  "commit_or_push": false,
+  "applied_file_count": 64
+}

@@ -1,0 +1,315 @@
+{
+  "reviewer_name": "Codex Independent Reviewer IR-03",
+  "reviewer_role": "aiaReviewer; separately executing AI agent uninvolved in implementation",
+  "date": "2026-12-12",
+  "review_type": "Independent read-only source and document review; not human acceptance",
+  "baseline": {
+    "repository": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\spe_800_repo",
+    "branch": "spe_800_architecture_4",
+    "commit": "ab4c178c68f129109e47d7d2b78c7a9cbc004d42",
+    "intentional_uncommitted_updates": true,
+    "version": "0.4.2",
+    "pdf_sha256": "15cf2ddd1d042ff49544eda50663c9551d434f2b588623fa76e7637de271027b",
+    "pdf_pages": 319,
+    "source_sha256": {
+      "spe_800Manual.tex": "4839fd09fa88d0183c95ceb5700ae21c9a72c394d746f92dfb777fe77b496b26",
+      "spe_800HardwarePowerBudgets.tex": "98e7c0dce0b7b9dd1b94d892642c3b4c9380bfb75411e9de2a2dd82b4aad354f",
+      "spe_800PhysicalView.tex": "f4ea400ec44e4075acc9e20d5587c7528e5c90737674a05f7fefe5028422e35e",
+      "spe_800UseCases.tex": "00b6a0214a37978f7314b5fcba62e0a663ce43d48683dca6a446209f38eebd4b",
+      "spe_800Requirements.tex": "7221ddc4e69ccf0d198a97be3589aa3fe1d8f82025982bbfd473122ab38edab1",
+      "spe_800Tests.tex": "74ec998fe4c1b0996e98c8b27ab39a5ca6a443a7989b1e0363bb49b4b1cd44c7",
+      "spe_800TemperatureCandidates.json": "33c33ec156b10a71e8cd2455783b2df97001cb94db30a1ee498f089160bab3d8",
+      "spe_800EvidenceManifest.json": "2cfdd0084cc3742fee922c3d6d40945305dec2e6ea288c486acc0a3d7554c587",
+      "spe_800DevelopmentPlan.tex": "4466c0a9f4a537588710fca69540ac6542d14ccb040171d3eca21f884c3548c7",
+      "spe_800DocumentHistory.tex": "0a9d1b75e06af41db2287dd1e625f29c0114ad08f9149f02f397c03da2bc1b08",
+      "spe_800AIPromptLog.tex": "f888f5e350c9ca6d9cf2c07fd99189ede26eacd20074e5426096d67f2a5c949d"
+    },
+    "diagram_source_sha256": {
+      "TikZ/spe_800AIAgentGuide/spe_800AIGuideActivity.tex": "66ba6203288047013123ca2b43da85cb8ee89bcbcd73139e51bd9ec03dd04136",
+      "TikZ/spe_800AIImplementationWorkflow/spe_800AIImplementationSequence.tex": "49ee7eed90bd79945f2633d6b20dbf7a0b0d208ca58e1c0b62c54a186ba9d89b",
+      "TikZ/spe_800AIImplementationWorkflow/spe_800AITaskExecutionActivity.tex": "49626834bba3d30ae671c4960b74e0a527d3041d455aeb3c515f786b11e99a93",
+      "TikZ/spe_800ArchitectureOverview/spe_800InitialAcquisitionArchitecture.tex": "09419b04f551ade835ba6ef818947cc559b2b57c7d680e1216ab585ca1413ec1",
+      "TikZ/spe_800Introduction/spe_800ArchitectureUpdateFeedback.tex": "5278e271bcfc23e7533eefd1b74cd5ea9f8a42e1327de2df494bec59764943ff",
+      "TikZ/spe_800Introduction/spe_800MaintainedSourceComparison.tex": "06442baf78ff07571e4d2da7baa31a4f4fbd915bed1bd66e307741ba572a672b",
+      "TikZ/spe_800Introduction/spe_800VModel.tex": "980fd99213e5dd1d1020441ccf9d201e526b2f5dc3097e52a546721a08de6892",
+      "TikZ/spe_800LogicalView/spe_800AcquisitionClassDiagram.tex": "fc2fd140bfbb1b00a4f811cb5ee04c63afc8c85c232e8efcb0d85c2dade8e61f",
+      "TikZ/spe_800LogicalView/spe_800AcquisitionDataClassDiagram.tex": "05e47b35ab9e95fcbca4ef1a29beabf7c1d411e922ada78e131bf1e71bb2641b",
+      "TikZ/spe_800ProcessView/spe_800AcquisitionPipelineSequence.tex": "948eca3d76f10441db3ce5fba2c3f952906971e734020dec43604604068a36f7",
+      "TikZ/spe_800ProcessView/spe_800AcquisitionSequence.tex": "6d766ad1457993387e8cb2d7b0cb011733f020ad2a0049decbf0bc649f2f70e0",
+      "TikZ/spe_800ProcessView/spe_800AcquisitionShutdownSequence.tex": "f7d75948b857e0374461ca75166a82791acd17811c2deb1cf6a1cf3283543e35",
+      "TikZ/spe_800ProcessView/spe_800AcquisitionState.tex": "198e454482cf28e7723d96fa8f1a025acdb4bb748c0406fff3e7a91fb0af77cb",
+      "TikZ/spe_800ProcessView/spe_800AcquisitionStatusSequence.tex": "083fd73cb81b3ef9b56c0c75dcbb5e90644d32e5ede7a03e7f117195ce567d8e",
+      "TikZ/spe_800UseCases/spe_800AcquisitionUseCases.tex": "ac31d7e60e578fc02b7ea7f11e5ca935a96ac367c4e6ec6084a4e612f705cf44",
+      "TikZ/spe_800UseCases/spe_800TemperatureUseCases.tex": "178b7dc2b319508f394e6b5c4afad33ac4a0ffbcaffc18fb1b1cb49502a91ad2",
+      "TikZ/spe_800UseCases/spe_800UseCaseDiagram.tex": "c9ab93837016f2ee3b0167127f1a7a1de5ca35820cf2a9215c4a3db983609413"
+    }
+  },
+  "evidence_inputs": [
+    {
+      "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\FT245R_BitBangMode.pdf",
+      "retained_copy": "evidence/spe_800FTBitBang.pdf",
+      "sha256": "8de646787ea8ea73a73536e5dfa82e4c0c3f8538d94f1d70cbdf43728df91cb6",
+      "copy_sha256": "8de646787ea8ea73a73536e5dfa82e4c0c3f8538d94f1d70cbdf43728df91cb6",
+      "manifest_matches": true
+    },
+    {
+      "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\FT245R_D2XX_Programmer's_Guide.pdf",
+      "retained_copy": "evidence/spe_800D2XX13.pdf",
+      "sha256": "c6a73f711bded80457c3d851116fab9097ead281f73631b523ee6057e50fce71",
+      "copy_sha256": "c6a73f711bded80457c3d851116fab9097ead281f73631b523ee6057e50fce71",
+      "manifest_matches": true
+    },
+    {
+      "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\FT245R_FIFO_Basics.pdf",
+      "retained_copy": "evidence/spe_800FTFIFO.pdf",
+      "sha256": "724d663f553e86b25f91f7001f4f5e637b89feb3fb2665cfc90ca9fd8ced28ad",
+      "copy_sha256": "724d663f553e86b25f91f7001f4f5e637b89feb3fb2665cfc90ca9fd8ced28ad",
+      "manifest_matches": true
+    },
+    {
+      "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\mseManualStudent-V1.77.pdf",
+      "retained_copy": "evidence/spe_800StudentManual177.pdf",
+      "sha256": "f5ec14411ccb19382c838e7745c4513ecb556ebc34b4259874520deefea88132",
+      "copy_sha256": "f5ec14411ccb19382c838e7745c4513ecb556ebc34b4259874520deefea88132",
+      "manifest_matches": true
+    },
+    {
+      "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\DS_FT245R.pdf",
+      "retained_copy": "evidence/spe_800FT245RDataSheet.pdf",
+      "sha256": "a550fef584d633eaf09202024a3b17d7808831a6c020aca2e8d4200e2d376911",
+      "copy_sha256": "a550fef584d633eaf09202024a3b17d7808831a6c020aca2e8d4200e2d376911",
+      "manifest_matches": true
+    },
+    {
+      "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\DS_UM245R.pdf",
+      "retained_copy": "evidence/spe_800UM245RDataSheet.pdf",
+      "sha256": "2cc42031f5470adbb198db60f5176a7706d24a7ad0d25c61119c2208467d08b4",
+      "copy_sha256": "2cc42031f5470adbb198db60f5176a7706d24a7ad0d25c61119c2208467d08b4",
+      "manifest_matches": true
+    },
+    {
+      "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\adc0804-n.pdf",
+      "retained_copy": "evidence/spe_800ADC0804DataSheet.pdf",
+      "sha256": "b6c1c25b7f733ef69269814b0ba5feeab7537178cf187c68a77b2efbe244eb39",
+      "copy_sha256": "b6c1c25b7f733ef69269814b0ba5feeab7537178cf187c68a77b2efbe244eb39",
+      "manifest_matches": true
+    },
+    {
+      "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\sn74ls193.pdf",
+      "retained_copy": "evidence/spe_800SN74LS193DataSheet.pdf",
+      "sha256": "6eb02c68ae307527717f0f4f71139bf100d28881feca9615ef762ce92aea78c4",
+      "copy_sha256": "6eb02c68ae307527717f0f4f71139bf100d28881feca9615ef762ce92aea78c4",
+      "manifest_matches": true
+    },
+    {
+      "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\1988_TTL_Logic_Standard_TTL_S_LS_Data_Book.pdf",
+      "retained_copy": "evidence/spe_800TTL1988DataBook.pdf",
+      "sha256": "24bb40279e0fbae1613906754fe1d0686142f06a9bb2f32e4990f6b9b100d97c",
+      "copy_sha256": "24bb40279e0fbae1613906754fe1d0686142f06a9bb2f32e4990f6b9b100d97c",
+      "manifest_matches": true
+    }
+  ],
+  "reading_scope": [
+    "AGENTS.md",
+    "SKILL.md",
+    "spe_800AIAgentGuide.tex AIS-08/13/14 Context, Steps, Acceptance and mandatory rules",
+    "spe_800AIImplementationWorkflow.tex Appendix D",
+    "spe_800DocumentGuide.tex",
+    "spe_800EmbeddedSystemsProfile.tex",
+    "Exercise 8.3 student manual v1.77 printed 169-170 / physical 193-194",
+    "FT245R v2.15 p15",
+    "UM245R v1.05 pp10-12,15-17,19,21-25",
+    "ADC0804 SNOSBI1C pp4,6,48",
+    "SN74LS193 SDLS074 p8 visually inspected",
+    "affected chapters/registers, canonical candidate data and unchanged state model"
+  ],
+  "evidence_locations": [
+    "C:\\Users\\Melanie\\Documents\\ChatGPT\\spe-800\\work\\spe_800EvidencePages",
+    "C:\\Users\\Melanie\\Documents\\ChatGPT\\spe-800\\work\\spe_800Assignment4FinalRendered",
+    "C:\\Users\\Melanie\\Documents\\NG_CLASS\\spe_800_repo\\build-evidence\\spe_800BuildResult.json"
+  ],
+  "findings": [
+    {
+      "id": "IR03-F01",
+      "severity": "Medium",
+      "location": "spe_800HardwarePowerBudgets.tex LED and 5 V rail budget; supply-path paragraph",
+      "finding": "The source calls module header pin 14 a USB connector pin. CN1 VBUS is contact 1; header pin 14 exposes the USB net. This can misdirect a wiring review.",
+      "correction": "Distinguish CN1 contact 1, USB net/module header pin 14, J2 pins 1-2, FB1 and VCC pins 15/21.",
+      "basis": "UM245R v1.05 Figure 8.1 printed p24, visually inspected",
+      "correction_verified": true,
+      "correction_disposition": "Source correction independently verified against cited primary evidence"
+    },
+    {
+      "id": "IR03-F02",
+      "severity": "Medium",
+      "location": "spe_800HardwarePowerBudgets.tex Table HardwarePinLoads WR test net row",
+      "finding": "Calling ADC start active-low is incomplete and can be read as a falling-edge start. WR low holds/reset-arms conversion; low-to-high initiates conversion with CS low.",
+      "correction": "State both WR low reset/arm and rising-edge conversion initiation, preserving the counter rising-edge behavior and separate loading-test scope.",
+      "basis": "ADC0804 SNOSBI1C p6 note3, visually inspected",
+      "correction_verified": true,
+      "correction_disposition": "Source correction independently verified against cited primary evidence"
+    },
+    {
+      "id": "IR03-F03",
+      "severity": "Low",
+      "location": "spe_800HardwarePowerBudgets.tex Table HardwareElectricalLimits ADC control and supply rows",
+      "finding": "Section-wide VCC=5 V obscures explicit threshold-test overrides VIH at 5.25 V and VIL at 4.75 V. ADC supply entry also omits VREF/2=NC. Exercise8.3 asks for test conditions.",
+      "correction": "Retain explicit per-row supply overrides and VREF/2=NC alongside existing current-test, clock, temperature and CS conditions.",
+      "basis": "ADC0804 SNOSBI1C p6 CONTROL INPUTS and POWER SUPPLY, visually inspected",
+      "correction_verified": true,
+      "correction_disposition": "Source correction independently verified against cited primary evidence"
+    }
+  ],
+  "independent_arithmetic": {
+    "counter_only_high": 100,
+    "counter_only_low": 5,
+    "counter_plus_WR_high": 99,
+    "counter_plus_WR_low": 4,
+    "four_plus_WR_high_uA": 81,
+    "four_plus_WR_low_mA": 1.601,
+    "NMH_V": 1.2,
+    "NML_V": 0.2,
+    "illustrative_one_LED_mA": 3.4210526316,
+    "illustrative_four_LED_mA": 13.6842105263,
+    "four_plus_WR_sink_at_0_6V_mA": 4.3904736842,
+    "one_plus_WR_sink_at_0_6V_mA": 3.1904736842,
+    "four_plus_WR_source_at_3_2V_mA": 1.3441578947,
+    "illustrative_remainder_mA_rounded": 33.241,
+    "illustrative_additional_branches_after_20mA_reserve": 3,
+    "disposition": "Arithmetic agrees. It is not a guaranteed interface or board maximum because condition/current/rail evidence gaps remain."
+  },
+  "positives": [
+    "Standalone Hardware Power Budgets chapter included once; stable old section anchor retained; Physical View links to authoritative analysis.",
+    "Part-specific commercial SN74LS193 column is used; 0.4 V receiver-current versus 0.6 V driver-output mismatch and high-state test points are explicit.",
+    "Both LED polarities are analyzed; high-boundary and rail-upper estimates are distinguished; no unsupported active-high failure is asserted.",
+    "Signal fan-out is separated from one-counter board current; additional counters and branch double counting are addressed.",
+    "USB startup, configured and suspend cases are distinct; request is not host grant; 15 mA typical is not promoted to maximum.",
+    "ADC and counter reverse paths, threshold/pull-up limitations, settling, all-input pin exhaustion and contention are explicit.",
+    "Unknown LED identity, reserve, tolerances, host grant, rail behavior, EEPROM/jumpers and dynamic evidence remain TBD; hardware checks remain Planned.",
+    "UC-006, REQ-F-010 and TC-027 now cover Starting, matching the state model; diagram sources have no working-tree changes.",
+    "Earlier human Assignment3 diagram acceptance is explicitly separated from new Assignment4 hardware-analysis acceptance."
+  ],
+  "unresolved_human_items": [
+    "LED manufacturer/part and minimum VF/current limits",
+    "Approved resistor/potentiometer/pull-up tolerances, actual population and design reserve",
+    "Selected FT output bit, actual wiring/J1/J2/EEPROM settings",
+    "Actual descriptor and host/hub allowed current; rail path ratings/drop and minimum at ICs",
+    "Guaranteed actual-workload supply currents, dynamic loads and input I-V/threshold conditions",
+    "Startup/inrush, suspend switching and total current, timing/edge/settling measurements",
+    "Human Assignment4 hardware-analysis acceptance remains Open; no grade or release authorization"
+  ],
+  "acceptance": {
+    "disposition": "Accepted within candidate document-analysis scope after final source/PDF recheck",
+    "actual_quote": "Accepted as a corrected Assignment 4 candidate document for continued development. IR03-F01\u201303 are corrected; the reviewed electrical calculations are consistent with their stated conditions and illustrative assumptions. Unresolved hardware values remain TBD, hardware checks remain Planned, and human Assignment 4 hardware-analysis acceptance remains Open. This independent AI review grants no product verification, course grade, human approval or release authorization.",
+    "editorial_findings_correction_verified": true,
+    "hardware_checks": "Planned",
+    "human_Assignment4_hardware_analysis_acceptance": "Open",
+    "scope": "Candidate document analysis and consistency only. No hardware execution, implementation verification, stakeholder validation, human approval, course grade or release acceptance."
+  },
+  "corrected_source_recheck": {
+    "path": "C:\\Users\\Melanie\\Documents\\ChatGPT\\spe-800\\spe_800Assignment4ReviewWorking\\spe_800HardwarePowerBudgets.tex",
+    "sha256": "f4923740cf05522f6c56f8be874279e8689459e9718962620f8bd7059fe2626a",
+    "findings_addressed": [
+      "IR03-F01",
+      "IR03-F02",
+      "IR03-F03"
+    ],
+    "actual_disposition": "Accepted as a corrected Assignment 4 candidate analysis for continued development: IR03-F01\u201303 are addressed in source, arithmetic is consistent with the stated illustrative assumptions, and hardware verification and human hardware-analysis acceptance remain Open/Planned. Final PDF layout and link acceptance awaits the rebuilt 0.4.3 artifact."
+  },
+  "initial_0_4_3_pdf_recheck": {
+    "pdf_path": "C:\\Users\\Melanie\\Documents\\ChatGPT\\spe-800\\spe_800Assignment4ReviewWorking\\spe_800Manual.pdf",
+    "sha256": "a309b13e24d8ad4b7ca458f7ec43891f3e5bc02fd04406d834d237b005c8480a",
+    "page_count": 321,
+    "internal_links": 3780,
+    "invalid_internal_destinations": [],
+    "chapter_title_pages": [
+      9,
+      43,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      299
+    ],
+    "reviewer_pages": [
+      6,
+      46,
+      299,
+      301,
+      319
+    ],
+    "findings_pages": [
+      46
+    ],
+    "hardware_starts": [
+      9,
+      17,
+      142,
+      143
+    ],
+    "warnings": [
+      "Overfull \\hbox (8.13412pt too wide) in paragraph at lines 562--563"
+    ],
+    "visual_pages": [
+      46,
+      143,
+      144,
+      145,
+      147,
+      149
+    ],
+    "visual_disposition": "Changed tables, corrected prose and reviewer/findings record legible with no clipping or overlap; baseline paragraph overfull warning reported to author and corrected in source pending final build."
+  },
+  "actual_candidate_document_acceptance": "Accepted as a corrected Assignment 4 candidate document for continued development. IR03-F01\u201303 are corrected; the reviewed electrical calculations are consistent with their stated conditions and illustrative assumptions. Unresolved hardware values remain TBD, hardware checks remain Planned, and human Assignment 4 hardware-analysis acceptance remains Open. This independent AI review grants no product verification, course grade, human approval or release authorization.",
+  "final_generated_pdf_recheck": {
+    "pdf_sha256": "f0bf4b59e9e040d904556e0283b10fc7ce9ec0c0c429c72fb74039545c67c68b",
+    "pdf_path": "C:\\Users\\Melanie\\Documents\\ChatGPT\\spe-800\\spe_800Assignment4ReviewWorking\\spe_800Manual.pdf",
+    "version": "0.4.3",
+    "pdf_pages": 321,
+    "internal_links": 3780,
+    "invalid_internal_destinations": [],
+    "latex_warnings": [],
+    "build_evidence_hash_matches": true,
+    "build_return_codes": [
+      0,
+      0
+    ],
+    "index_page_references_stable": true,
+    "source_sha256": {
+      "spe_800Manual.tex": "c6cd9b653a227c5eb21e55ae40a0f05f97b9728837d3ed3f3ed8c7c9521929b5",
+      "spe_800HardwarePowerBudgets.tex": "f4923740cf05522f6c56f8be874279e8689459e9718962620f8bd7059fe2626a",
+      "spe_800PhysicalView.tex": "f4ea400ec44e4075acc9e20d5587c7528e5c90737674a05f7fefe5028422e35e",
+      "spe_800UseCases.tex": "00b6a0214a37978f7314b5fcba62e0a663ce43d48683dca6a446209f38eebd4b",
+      "spe_800Requirements.tex": "7221ddc4e69ccf0d198a97be3589aa3fe1d8f82025982bbfd473122ab38edab1",
+      "spe_800Tests.tex": "74ec998fe4c1b0996e98c8b27ab39a5ca6a443a7989b1e0363bb49b4b1cd44c7",
+      "spe_800TemperatureCandidates.json": "33c33ec156b10a71e8cd2455783b2df97001cb94db30a1ee498f089160bab3d8",
+      "spe_800EvidenceManifest.json": "2cfdd0084cc3742fee922c3d6d40945305dec2e6ea288c486acc0a3d7554c587",
+      "spe_800DevelopmentPlan.tex": "7a93309e00ccc5cf62284bb144ea1dd8b10d65c6895012d7d5fdd5aec867403c",
+      "spe_800DocumentHistory.tex": "499f650be1977028cd818a8f53e7a0dc3283e2f58efe35662fdb508df66d6c27",
+      "spe_800AIPromptLog.tex": "3d9df4c7bfaf0ce0a530712d7474e76e0edba7202465c3328df0d3b674ca8e92"
+    },
+    "diagram_sources_match_baseline": true,
+    "visual_evidence_directory": "C:\\Users\\Melanie\\Documents\\ChatGPT\\spe-800\\work\\spe_800IR03Rendered",
+    "review_record_physical_pages": [
+      46,
+      47
+    ],
+    "hardware_chapter_physical_pages": [
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+    ],
+    "visual_disposition": "Corrected tables/prose and reviewer findings/actual acceptance are legible with no clipping or overlap. Initial integration overfull warnings were corrected; final build has no warnings. Final acceptance quote independently confirmed in generated PDF."
+  }
+}

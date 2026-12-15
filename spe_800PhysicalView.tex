@@ -1,12 +1,11 @@
 \chapter{Physical View}
 \ChapterLabel{PhysicalView}
 
-\begin{dsnNote}[Project status: pending definition]
-No project-specific artifact or result is established in this chapter.
-The following retained template guidance and examples are instructional only.
-Example IDs, priorities, statuses, implementation versions, PASS markings and
-results are not claims about \ProjectName. No project approval, implementation,
-test execution, verification, validation, or release is implied.
+\begin{dsnNote}[Project status: candidate hardware analysis]
+Candidate hardware loading and power analysis is retained in \ChapterRef{HardwarePowerBudgets}. It is not an approved electrical design, a product test result,
+or a release decision. The LED identity and a guaranteed maximum module supply
+current remain unresolved. Example IDs, priorities, statuses, implementation
+versions, PASS markings and results are not claims about \ProjectName.
 See \hyperref[Table:InitializationGaps]{the reviewed gaps} and
 \hyperref[Section:ProjectExecutionPlan]{the dependency order}.
 \end{dsnNote}
@@ -19,5 +18,11 @@ Describe where the system runs and how deployed elements communicate.
 
 \section{How to Use This Chapter}
 Describe deployment nodes, networks, environments, runtime dependencies, trust boundaries, data stores, and operations constraints. Include a deployment diagram for distributed systems.
+
+\section{Hardware Analysis Allocation}
+Candidate electrical loading and USB-fed rail analysis is maintained once in
+\ChapterRef{HardwarePowerBudgets}, including its source conditions, calculations
+and unresolved kit assumptions. This physical view retains deployment scope.
+
 \section{Example}
 A browser communicates over TLS with an API service. The API service uses a private database network; backups are encrypted and access is limited to the operations role. Define availability targets, monitoring, and recovery responsibilities.
