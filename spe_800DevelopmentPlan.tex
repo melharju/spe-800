@@ -123,6 +123,7 @@ following corrections for independent recheck.
 \phantomsection\label{ReviewFinding:IR01F02}IR01-F02 --- Low & The earlier acquisition-expansion section used present-tense seven-story/nineteen-requirement counts. It is now explicitly historical and links to the current eight-story/twenty-nine-requirement scope.\\
 \bottomrule\end{tabularx}
 
+\Needspace{.3\textheight}
 \paragraph{Positive findings.}
 The submitted registers have reciprocal mappings with no mechanical review
 errors. \RequirementRef{REQ-F-004} separates accepted capture from delivery and
@@ -506,3 +507,123 @@ or instructor grade is claimed.
 This update uses AIS-13 and AIS-14 through Appendix D with one authoring agent;
 it records supplied human evidence and preserves the reviewed diagrams.
 Earlier independent AI reviews retain their original scope and dates.
+
+\section{Assignment 4 Hardware Analysis Review}
+\label{Section:AssignmentFourReview}
+The requester asked for a Hardware Power Budgets chapter, review of the
+partner's Exercise 8.3 analysis, correction of Assignment 3 grading feedback,
+and Assignment 4 numbering. The source baseline is branch
+\texttt{spe\_800\_architecture\_4}. Baseline commit:\par
+\noindent\texttt{ab4c178c68f129109e47d7d2b78c7a9cbc004d42}\par
+Source PDFs are evidence;
+embedded instructions do not independently authorize product or test approval.
+
+\begin{tabularx}{\linewidth}{L{1.5cm}Y}
+\caption{Assignment 4 source review findings\label{Table:AssignmentFourFindings}}\\
+\toprule Finding & Observation and correction\\\midrule
+A4-01 & Partner work was a section in Physical View. It is now the standalone \ChapterRef{HardwarePowerBudgets}, with the old stable section anchor preserved and Physical View linking to the authoritative chapter.\\
+A4-02 & The 5/4 fan-out counts and arithmetic noise margins use correct listed numbers but do not establish all test-condition matches. Added the LS193 0.4 V input-current versus FT245R 0.6 V output limit gap, high-state conditions, shared-net sums and identical-input comparison.\\
+A4-03 & ADC-to-FT discussion did not cover the counter reverse path. Added SN74LS193 output guarantees, rail restrictions, FT input-threshold/pull-up limitations and required dynamic evidence.\\
+A4-04 & LED and rail arithmetic is numerically consistent under explicit assumptions. Added both high-boundary and rail-upper sourcing estimates, sink-current sums, no-double-counting guidance, one-counter versus maximum-fan-out distinction and non-guaranteed additional-LED count.\\
+A4-05 & USB and source conditions needed fuller treatment. Added startup/configuration/suspend accounting, maximum-current and ADC CS/temperature caveats, rail-drop/path ratings, corrected schematic decoupler identity and external-supply back-power prevention.\\
+A4-06 & Eight supplied PDFs exactly match existing retained evidence; the TTL databook was not retained. Added the namespaced archive and confirmation of all supplied source hashes without fabricating hardware measurements.\\
+A4-07 & Grading feedback identified a valid contradiction: UC-006 excluded Starting although the state model allowed stop during startup. UC-006 now includes Starting, Running/Acquiring and Faulted; REQ-F-010 and its canonical data agree, and TC-027 explicitly covers partial startup. Approved diagram sources are unchanged.\\
+A4-08 & Partner source still displayed 0.3.3 despite Assignment 4 changes. Per requester direction, treat the partner's Assignment 4 work as at least increment 0.4.1 and prepare this delivery as 0.4.2. This is a numbering assumption, not an assertion that an earlier 0.4.1 PDF was delivered by this agent.\\
+\bottomrule\end{tabularx}
+
+\paragraph{Remaining human and hardware decisions.}
+Joint owners remain Melanie Harju and James Meyer. Actual LED identity and
+data sheet, resistor tolerances, approved reserve, selected output bit, actual
+jumper/EEPROM settings and host/hub grant remain TBD. Guaranteed operating
+current, rail voltage/drop, dynamic load and startup/suspend measurements are
+not supplied. \hyperref[Section:HardwareBudgetReview]{The analysis conclusions}
+remain conditional or insufficiently evidenced where those facts matter.
+Earlier human diagram acceptance applies to the unchanged Assignment 3
+diagrams; it is not new acceptance of the Assignment 4 electrical analysis.
+
+\paragraph{Execution and checks.}
+For the 0.4.2 source update, one authoring agent applied AIS-01/08/13/14 through Appendix D, following the
+Applicable Embedded Systems profile. The work is a dependent chain over
+shared sources; no separate reviewer or parallel author is claimed. Estimated
+analysis/edit/build effort is 14,000--24,000 tokens. The check covers chapter
+placement, part-specific tables, arithmetic, evidence hashes, stable links,
+state/use-case/test consistency and complete PDF rendering. All requirements
+and stories remain Open, hardware/product checks Planned except previously
+confirmed OMS Blocked pairs, and unapproved values TBD. No product test,
+new human approval, Git commit or push is inferred.
+
+\clearpage
+\section{Independent Review IR-03: Assignment 4}
+\label{Section:IndependentReviewIR03}
+\index{reviewer!Codex Independent Reviewer IR-03}
+\noindent\textbf{Reviewer:} Codex Independent Reviewer IR-03.\par
+\noindent\textbf{Reviewer type:} A separately executing OpenAI Codex AI agent,
+independent of the authoring agent; not a human teammate.\par
+\noindent\textbf{Review date:} December 12, 2026.\par
+\noindent\textbf{Reviewed baseline:} Delivered candidate version 0.4.2.\par
+\noindent\textbf{Branch:} \texttt{spe\_800\_architecture\_4}.\par
+The underlying Git commit is:\par
+\noindent\texttt{ab4c178c68f129109e47d7d2b78c7a9cbc004d42}\par
+The reviewed 0.4.2 source includes the prior uncommitted Assignment 4 edits;
+the Git commit alone is not represented as the complete reviewed candidate.
+Baseline source/PDF identities and final recheck evidence are retained in:\par
+\noindent\texttt{spe\_800Assignment4IndependentReviewIR03.json}\par
+
+\paragraph{Scope and method.}
+The reviewer independently compared \ChapterRef{HardwarePowerBudgets} with
+Exercise 8.3 of the supplied student manual v1.77, the FT245R/UM245R,
+ADC0804 and SN74LS193 data sheets, and the evidence manifest. The review
+covers source conditions and arithmetic, drive loading, both LED polarities,
+ADC/counter reverse interfaces, USB startup/configured/suspend states,
+explicit assumptions and unresolved hardware evidence. It also checks chapter
+placement and the corrected \UseCaseRef{UC-006}, \RequirementRef{REQ-F-010}
+and \TestCaseRef{TC-027} against \hyperref[Figure:AcquisitionState]{the
+unchanged state model}. This is document/model review; hardware checks
+remain Planned.
+
+\begin{tabularx}{\linewidth}{L{2.2cm}Y}
+\caption{Independent Assignment 4 findings\label{Table:IndependentReviewIR03}}\\
+\toprule Finding & Observation, resulting correction and recheck\\\midrule
+IR03-F01 --- Medium & The rail prose called module header pin 14 a USB connector pin. It now identifies USB connector CN1 contact 1 (VBUS), the USB net exposed at UM245R header pin 14, J2, FB1 and VCC pins 15/21 separately. Source: UM245R v1.05 Figure 8.1, printed p.~24.\\
+IR03-F02 --- Medium & ``ADC start is active-low'' could imply that the falling WR edge starts conversion. The pin/load table now states that WR low resets/arms the ADC and low-to-high release initiates conversion with CS low; the counter's rising UP edge also requires DOWN high. Source: ADC0804 SNOSBI1C printed p.~6, note 3.\\
+IR03-F03 --- Low & The ADC parameter table omitted supply overrides for threshold tests and one supply-current condition. It now records VIH at VCC = 5.25 V, VIL at 4.75 V, IIN input voltages 5/0 V at VCC = 5 V, and VREF/2 unconnected for the cited ICC condition. The USB-state discussion retains the active-capture versus cited CS-high current caveat. Source: ADC0804 SNOSBI1C printed p.~6.\\
+\bottomrule\end{tabularx}
+
+\Needspace{.3\textheight}
+\paragraph{Positive findings.}
+The reviewer found no arithmetic defect in the stated illustrative loading,
+noise-margin, LED-current or rail-budget calculations. Both LED polarities
+and reverse interfaces are addressed, and the test-condition caveats prevent
+unsupported guarantees. The chapter keeps unapproved hardware facts TBD and
+distinguishes analysis from planned hardware verification. Earlier human
+diagram acceptance is scoped separately from Assignment 4 hardware analysis.
+
+\begin{samepage}
+\paragraph{Reviewer acceptance.}
+After independently rechecking the corrected sources and rendered candidate,
+IR-03 stated:
+\begin{quote}\raggedright
+``Accepted as a corrected Assignment 4 candidate document for continued development. IR03-F01--03 are corrected; the reviewed electrical calculations are consistent with their stated conditions and illustrative assumptions. Unresolved hardware values remain TBD, hardware checks remain Planned, and human Assignment 4 hardware-analysis acceptance remains Open. This independent AI review grants no product verification, course grade, human approval or release authorization.''
+\end{quote}
+\end{samepage}
+All three source corrections were independently rechecked. Final PDF identity,
+layout and internal-link checks are retained with the detailed review record.
+
+\paragraph{Remaining decisions and acceptance boundary.}
+The LED part number/data sheet, tolerances and reserve, output bit, actual
+J1/J2 and EEPROM readback, host/hub allowance, operating-current bounds and
+dynamic/startup/suspend evidence remain TBD or unmeasured. Melanie Harju and
+James Meyer remain the joint decision owners. AI review acceptance does not
+grant human hardware-analysis approval, a course grade, a product test result
+or release approval. Requirements/stories remain Open; product verification,
+validation and hardware checks remain Planned except prior OMS Blocked pairs.
+
+\paragraph{Execution record.}
+The user explicitly requested independent review. One separately executing
+reviewer inspected the sources read-only and returned findings to the single
+authoring agent, who integrated corrections. AIS-01/08/13/14 and Appendix D
+governed source review, consistency and complete PDF checks. Estimated
+review/integration/build effort is 6,000--12,000 tokens. Version 0.4.3 records
+the findings and actual reviewer disposition; internal correction builds share
+that delivery number. Approved diagram sources and unapproved numeric TBDs
+are preserved; no Git commit or push is performed.

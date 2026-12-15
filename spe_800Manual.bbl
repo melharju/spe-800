@@ -122,6 +122,49 @@ D.~Muresan, ``Spe800 week 04: Uml for software design,'' 2026, supplied slide
   \url{https://github.com/open-arsenal/oms/blob/726272bd0390982a759c91a9cf4e13b81c2b510b/docs_official/20_OMSC-SPC-013_RevB_LanguageAgnostic_CAL_Specification_DandD_v2_5.docx}
 \BIBentrySTDinterwordspacing
 
+\bibitem{SPE800MSE177}
+{D. Darian Muresan}, ``Software modeling, simulation, and execution: Student
+  edition v1.77.37701,'' supplied course PDF; Exercise 8.3, Sections 7.2.3 and
+  7.10.5, and Chapter 14; December 9, 2026.
+
+\bibitem{SPE800ADC0804}
+\BIBentryALTinterwordspacing
+{Texas Instruments}, ``Adc0801, adc0802, adc0803, adc0804, adc0805: 8-bit,
+  \textmu p-compatible, analog-to-digital converters,'' sNOSBI1C, revised June
+  2015, Sections 5, 6.3, 6.6 and 10; supplied edition. [Online]. Available:
+  \url{https://www.ti.com/lit/ds/symlink/adc0804-n.pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{SPE800UM245R105}
+\BIBentryALTinterwordspacing
+{Future Technology Devices International Limited}, ``Um245r usb--parallel fifo
+  development module datasheet,'' fT 000202, Version 1.05, Tables 4.1--4.3,
+  6.2--6.3, Figure 8.1 and Section 7; supplied edition. [Online]. Available:
+  \url{https://ftdichip.com/wp-content/uploads/2020/08/DS_UM245R.pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{SPE800SN74LS193}
+\BIBentryALTinterwordspacing
+{Texas Instruments}, ``Sn54192, sn54193, sn54ls192, sn54ls193, sn74192,
+  sn74193, sn74ls192, sn74ls193: Synchronous 4-bit up/down counters,'' sDLS074,
+  revised March 1988, printed page 8; SN74LS193 electrical column used for the
+  N package; supplied edition. [Online]. Available:
+  \url{https://www.ti.com/lit/ds/symlink/sn74ls193.pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{SPE800FT245R215}
+\BIBentryALTinterwordspacing
+{Future Technology Devices International Limited}, ``Ft245r usb fifo ic
+  datasheet,'' fT 000052, Version 2.15, Section 5.2 and USB power
+  configurations in Section 6; supplied edition. [Online]. Available:
+  \url{https://ftdichip.com/wp-content/uploads/2020/08/DS_FT245R.pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{SPE800TTL1988}
+{Texas Instruments}, ``1988 ttl logic standard ttl s/ls data book,'' supplied
+  1988 data-book scan; used as family-level supporting context, not as a
+  substitute for SDLS074 SN74LS193N electrical values.
+
 \bibitem{TectonicDocumentation}
 \BIBentryALTinterwordspacing
 {Tectonic Project}, ``The tectonic typesetting system: Command-line

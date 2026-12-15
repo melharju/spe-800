@@ -39,19 +39,22 @@
     "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\FT245R_Manuals\\FT245R_BitBangMode.pdf",
     "copy": "evidence/spe_800FTBitBang.pdf",
     "sha256": "8de646787ea8ea73a73536e5dfa82e4c0c3f8538d94f1d70cbdf43728df91cb6",
-    "authority": "Supplied course input; project obligations remain Candidate pending human acceptance"
+    "authority": "Supplied course input; project obligations remain Candidate pending human acceptance",
+    "confirmed_source_2026_12_12": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\FT245R_BitBangMode.pdf"
   },
   {
     "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\FT245R_Manuals\\FT245R_D2XX_Programmer's_Guide.pdf",
     "copy": "evidence/spe_800D2XX13.pdf",
     "sha256": "c6a73f711bded80457c3d851116fab9097ead281f73631b523ee6057e50fce71",
-    "authority": "Supplied course input; project obligations remain Candidate pending human acceptance"
+    "authority": "Supplied course input; project obligations remain Candidate pending human acceptance",
+    "confirmed_source_2026_12_12": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\FT245R_D2XX_Programmer's_Guide.pdf"
   },
   {
     "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\FT245R_Manuals\\FT245R_FIFO_Basics.pdf",
     "copy": "evidence/spe_800FTFIFO.pdf",
     "sha256": "724d663f553e86b25f91f7001f4f5e637b89feb3fb2665cfc90ca9fd8ced28ad",
-    "authority": "Supplied course input; project obligations remain Candidate pending human acceptance"
+    "authority": "Supplied course input; project obligations remain Candidate pending human acceptance",
+    "confirmed_source_2026_12_12": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\FT245R_FIFO_Basics.pdf"
   },
   {
     "source": "https://github.com/open-arsenal/oms/blob/726272bd0390982a759c91a9cf4e13b81c2b510b/docs_official/01_OMSC-VDD-001_RevM_VersionDescriptionDocument_DandD_v2_5.docx",
@@ -85,30 +88,41 @@
     "source": "C:\\Users\\luann\\Downloads\\mseManualStudent-V1.77.pdf",
     "copy": "evidence/spe_800StudentManual177.pdf",
     "sha256": "f5ec14411ccb19382c838e7745c4513ecb556ebc34b4259874520deefea88132",
-    "authority": "Supplied course input; exercise source retained for candidate analysis, not an approved project baseline"
+    "authority": "Supplied course input; exercise source retained for candidate analysis, not an approved project baseline",
+    "confirmed_source_2026_12_12": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\mseManualStudent-V1.77.pdf"
   },
   {
     "source": "C:\\Users\\luann\\Downloads\\DS_FT245R.pdf",
     "copy": "evidence/spe_800FT245RDataSheet.pdf",
     "sha256": "a550fef584d633eaf09202024a3b17d7808831a6c020aca2e8d4200e2d376911",
-    "authority": "Supplied manufacturer data sheet; candidate hardware evidence, not an approved project baseline"
+    "authority": "Supplied manufacturer data sheet; candidate hardware evidence, not an approved project baseline",
+    "confirmed_source_2026_12_12": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\DS_FT245R.pdf"
   },
   {
     "source": "C:\\Users\\luann\\Downloads\\DS_UM245R.pdf",
     "copy": "evidence/spe_800UM245RDataSheet.pdf",
     "sha256": "2cc42031f5470adbb198db60f5176a7706d24a7ad0d25c61119c2208467d08b4",
-    "authority": "Supplied manufacturer data sheet; candidate hardware evidence, not an approved project baseline"
+    "authority": "Supplied manufacturer data sheet; candidate hardware evidence, not an approved project baseline",
+    "confirmed_source_2026_12_12": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\DS_UM245R.pdf"
   },
   {
     "source": "C:\\Users\\luann\\Downloads\\adc0804-n.pdf",
     "copy": "evidence/spe_800ADC0804DataSheet.pdf",
     "sha256": "b6c1c25b7f733ef69269814b0ba5feeab7537178cf187c68a77b2efbe244eb39",
-    "authority": "Supplied manufacturer data sheet; candidate hardware evidence, not an approved project baseline"
+    "authority": "Supplied manufacturer data sheet; candidate hardware evidence, not an approved project baseline",
+    "confirmed_source_2026_12_12": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\adc0804-n.pdf"
   },
   {
     "source": "C:\\Users\\luann\\Downloads\\sn74ls193.pdf",
     "copy": "evidence/spe_800SN74LS193DataSheet.pdf",
     "sha256": "6eb02c68ae307527717f0f4f71139bf100d28881feca9615ef762ce92aea78c4",
-    "authority": "Supplied manufacturer data sheet; candidate hardware evidence, not an approved project baseline"
+    "authority": "Supplied manufacturer data sheet; candidate hardware evidence, not an approved project baseline",
+    "confirmed_source_2026_12_12": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\sn74ls193.pdf"
+  },
+  {
+    "source": "C:\\Users\\Melanie\\Documents\\NG_CLASS\\number4\\1988_TTL_Logic_Standard_TTL_S_LS_Data_Book.pdf",
+    "copy": "evidence/spe_800TTL1988DataBook.pdf",
+    "sha256": "24bb40279e0fbae1613906754fe1d0686142f06a9bb2f32e4990f6b9b100d97c",
+    "authority": "Supplied archive; family context only, no substituted part-specific limits"
   }
 ]
